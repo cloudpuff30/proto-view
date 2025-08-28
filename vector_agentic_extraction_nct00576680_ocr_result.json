@@ -1,0 +1,113 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 145,
+    "vector_db_stats": {
+      "total_chunks": 145,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.6666666666666666
+  },
+  "category_extractions": {
+    "demographics": {
+      "fields": {
+        "age_range": "<65 years",
+        "gender": null,
+        "population_type": "Patients with glioblastoma multiforme",
+        "sample_size": "32",
+        "health_status": "Newly diagnosed patients with glioblastoma multiforme"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Page 47",
+        "Page 61"
+      ],
+      "agent_reasoning": "The age range is mentioned as '<65 years' in the context. The population type is specified as 'Patients with glioblastoma multiforme'. The sample size is mentioned as '32'. The health status is mentioned as 'Newly diagnosed patients with glioblastoma multiforme'. However, the gender is not specified in the context."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": "objective response rate as determined by radiology review",
+        "secondary_endpoints": "response duration and progression-free survival",
+        "response_criteria": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
+        "endpoint_timing": "repeat studies that should be performed no less than 4 weeks after the criteria for response are first met",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "6 Efficacy assessments",
+        "6.1 Criteria for response",
+        "6.3 Confirmation Measurement/Duration of Response"
+      ],
+      "agent_reasoning": "The primary and secondary efficacy endpoints were clearly stated in the text. The response criteria were also explicitly mentioned as the RECIST guidelines. The timing for the endpoints was mentioned in the context of confirming a response. However, there was no clear mention of biomarker-related efficacy endpoints."
+    },
+    "study_design": {
+      "fields": {
+        "study_type": "Two-stage design",
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": "Two stages, with 17 patients in the first stage and 15 patients in the second stage"
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "The document provides information about the study type and study phases. However, it does not provide clear information about randomization, blinding, or control group."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients with poorly differentiated neuroendocrine carcinoma, high-grade neuroendocrine carcinoma, adenocarcinoid, goblet cell carcinoid, and small cell carcinoma are not eligible. Patients must have at least one measurable site of disease according to RECIST criteria that has not been previously irradiated. If the patient has had previous radiation, chemoembolization, or cryotherapy to the marker lesion(s), there must be evidence of progression since the radiation.",
+        "age_requirements": "Age ≥ 18 years.",
+        "performance_status": "ECOG performance status ≤ 2.",
+        "prior_therapy": "Minimum of two weeks since any major surgery, completion of radiation, or completion of all prior systemic anticancer therapy (adequately recovered from the acute toxicities of any prior therapy). Prior treatment with chemotherapy is allowed, with the exception of prior treatment with temozolomide or dacarbazine. No prior therapy with RAD001 or any other mTOR inhibitor.",
+        "lab_requirements": "Adequate bone marrow function as shown by: ANC ≥ 1.5 x 10^9 / L, Platelets ≥ 100 x 10^9 / L, Hgb>9 g / dL. Adequate liver function as shown by: serum bilirubin ≤ 1.5 x upper limit of normal (ULN), and serum transaminases activity ≤ 3 x ULN, with the exception of serum transaminases ( <5 x ULN) if the patient has liver metastases. Adequate renal function as shown by serum creatinine ≤ 1.5 x ULN. Fasting serum cholesterol ≤ 300 mg / dL OR ≤ 7.75 mmol / L AND fasting triglycerides ≤ 2.5 x ULN."
+      },
+      "confidence": 1.0,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "All the required fields were clearly mentioned in the provided context."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "Dose limiting toxicity is defined as drug-related toxicity according to the NCI CTCAE v3.0 during the first cycle of treatment leading to the following: - Grade 3 or higher non-hematologic toxicity (excluding nausea and/or vomiting). - Grade 3 or higher nausea/vomiting uncontrolled by aggressive antiemetic support. - Grade 3 or higher neutropenia or thrombocytopenia failing to revert to grade ≤ 2 (level at which cytotoxic treatment is permitted) in three weeks - Febrile neutropenia - Inability of the patient to take >75 % of the planned chemotherapy dose during the treatment period.",
+        "adr_reporting": "Information about all adverse events, whether volunteered by the subject, discovered by investigator questioning, or detected through physical examination, laboratory test or other means, will be collected and recorded and followed as appropriate. An adverse event is the appearance or worsening of any undesirable sign, symptom, or medical condition occurring after starting the study drug even if the event is not considered to be related to study drug.",
+        "safety_monitoring_frequency": "Safety assessments will consist of monitoring and recording all adverse events and serious adverse events, the regular monitoring of hematology, blood chemistry and urine values, regular measurement of vital signs and the performance of physical examinations. These assessments should be performed within ±2 days of the scheduled day of assessment except for adverse events that will be evaluated continuously through the study.",
+        "stopping_rules": "If a DLT is observed in 2 or more of the first 3 patients or of the total 6 patients during Cycle 1 of treatment, accrual to the trial will be suspended pending review of the events and revision of the protocol."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Page 18",
+        "Page 42",
+        "Page 46",
+        "Page 95"
+      ],
+      "agent_reasoning": "The document provides clear definitions and procedures for dose limiting toxicity, adverse drug reaction reporting, safety monitoring frequency, and stopping rules. However, it does not specify a primary safety endpoint."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": null,
+        "medication_exclusions": null,
+        "lab_exclusions": null,
+        "pregnancy_exclusions": null,
+        "other_exclusions": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "extraction_error"
+      ],
+      "agent_reasoning": "Extraction failed: Unterminated string starting at: line 6 column 9 (char 2731)"
+    }
+  }
+}

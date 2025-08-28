@@ -1,0 +1,128 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 63,
+    "vector_db_stats": {
+      "total_chunks": 63,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.85
+  },
+  "category_extractions": {
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": "OS, RFS, EFS, TRM, and RR",
+        "secondary_endpoints": "Infection and acute- chronic- GVHD",
+        "response_criteria": "Morphologic complete remission (CR), Cytogenetic complete remission (CRc), Molecular complete remission (CRm), Morphologic partial remission (PR), Treatment Failure",
+        "endpoint_timing": "Periodically according to the treatment schedule",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Analysis of Clinical Endpoints",
+        "Criteria for Evaluation: Chronic Myeloid Leukemia (CML)",
+        "Endpoint Definitions"
+      ],
+      "agent_reasoning": "The primary and secondary efficacy endpoints are clearly stated in the text. The response criteria are also clearly defined with different categories of remission and treatment failure. The timing of endpoint assessment is mentioned as periodic according to the treatment schedule. However, there is no mention of biomarker-related efficacy endpoints."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "Dose limiting toxicity (DLT) in a given patient is defined as: any grade 3 or 4 toxicity per the modified Bearman Scale (appendix X). Hematologic DLT is defined as: grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria.",
+        "adr_reporting": "Adverse events must be reported to the City of Hope DSMB and IRB according to definitions and guidelines at http://www.infosci.coh.org/gcrc/doc/dsmp.doc and http://resadmin.coh.org/doc/irb3810.doc which are defined below. SAE's will be monitored by the PMT. Less than serious adverse events will be reported only at the time of protocol continuation reports. All AE's occurring during the study will be recorded in the CRF. Grade 3, 4 toxicity will be reported to the IRB except Grade 3, 4 laboratory abnormalities which will be reported only if clinically significant.",
+        "safety_monitoring_frequency": "The frequency for the recording of toxicities are outlined in Appendix V and Appendix X.",
+        "stopping_rules": "Early Stopping Criteria: For each adverse outcome, stop if the cumulative number of patients reaches or exceeds the following limits: [Table of Early Stopping Criteria]"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "16.0 DATA AND SAFETY MONITORING PLAN",
+        "7.1 Dose limiting toxicity (DLT)",
+        "C. Adverse Events",
+        "Early Stopping Criteria"
+      ],
+      "agent_reasoning": "The document provides clear definitions for dose limiting toxicity and the reporting of adverse drug reactions. It also outlines the frequency of safety monitoring and provides a table for early stopping criteria. However, it does not specify a primary safety endpoint."
+    },
+    "demographics": {
+      "fields": {
+        "age_range": "older than 6 years and the upper age limit for this study is 55 years",
+        "gender": "All eligible patients from both genders",
+        "population_type": "patients with advanced hematological malignancies",
+        "sample_size": null,
+        "health_status": "Patients must have an ejection fracture of greater than or equal to 50%, serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min, a bilirubin of less than or equal to 1.5, SGOT and SGPT less than 5 times the upper limit of normal, FEV1 and DLCO should be greater than 50% of predicted normal value, Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "5.1.4",
+        "5.1.5",
+        "5.1.6",
+        "5.1.7",
+        "5.1.8",
+        "5.1.9",
+        "5.1.10",
+        "13.0 WOMEN AND MINORITIES GUIDELINES"
+      ],
+      "agent_reasoning": "The document provides clear information about the age range and gender of the participants. It also describes the health status requirements for the participants, including specific medical conditions and test results. The population type is specified as patients with advanced hematological malignancies. However, the document does not provide a specific sample size."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients must have documented acute myeloid leukemia not in first remission or second remission i.e. after failing remission induction therapy or in relapse or beyond second remission. Patients with chronic myeloid leukemia in blastic phase of the disease are also eligible. Patients with refractory anemia with excess blasts and in transformation will be eligible.",
+        "age_requirements": "Patients must have reached their 6th birthday and must not have passed their 55th birthday.",
+        "performance_status": null,
+        "prior_therapy": "Prior therapy with VP-16 and busulfan is allowed. Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days.",
+        "lab_requirements": "Patients must have an ejection fracture of greater than or equal to 50%. Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min. A bilirubin of less than or equal to 1.5. Patients should also have an SGOT and SGPT less than 5 times the upper limit of normal. FEV1 and DLCO should be greater than 50% of predicted normal value."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Context from relevant document sections",
+        "Page 15"
+      ],
+      "agent_reasoning": "The document provides clear information about the disease, age, prior therapy, and lab requirements for inclusion in the clinical trial. However, it does not provide specific information about the performance status requirements."
+    },
+    "study_design": {
+      "fields": {
+        "study_type": "Single center phase I/II trial",
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": "Phase I (dose escalation), Phase II (expanded enrollment at the MTD)"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.0 STUDY DESIGN AND RULES FOR DOSE ESCALATION",
+        "10.3 Phase II Monitoring"
+      ],
+      "agent_reasoning": "The study type is clearly stated as a single center phase I/II trial. The study phases are also clearly described as Phase I (dose escalation) and Phase II (expanded enrollment at the MTD). However, there is no clear information about randomization, blinding, or control group in the provided context."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Patients with a psychological or medical condition that the treating physician deems unacceptable to proceed to allogeneic bone marrow transplant. Patients who have previously undergone a blood/marrow transplant and now have relapsed disease. Prior radiation therapy/exposure that prevents the patient from receiving IMRT.",
+        "medication_exclusions": null,
+        "lab_exclusions": "Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min. A bilirubin of less than or equal to 1.5. Patients should also have an SGOT and SGPT less than 5 times the upper limit of normal. Pulmonary function tests including DLCO will be performed. FEV1 and DLCO should be greater than 50% of predicted normal value.",
+        "pregnancy_exclusions": "Is the patient currently pregnant or nursing? Patient must not be pregnant or nursing because of the teratogenic potential of the drugs/radiation in this study. Women/men of reproductive potential must have agreed to use an effective contraceptive method.",
+        "other_exclusions": "Patients must be older than 6 years and the upper age limit for this study is 55 years. A cardiac evaluation with electrocardiogram and MUGA or echocardiogram is required for all patients. Patients must have an ejection fracture of greater than or equal to 50%."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "5.2 Exclusion Criteria",
+        "5.1.4 Patients must be older than 6 years and the upper age limit for this study is 55 years",
+        "5.1.5 A cardiac evaluation with electrocardiogram and MUGA or echocardiogram is required for all patients",
+        "5.1.6 Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min",
+        "5.1.7 A bilirubin of less than or equal to 1.5",
+        "5.1.8 Pulmonary function tests including DLCO will be performed",
+        "5.1.9 Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days",
+        "5.1.10 A signed (IRB approved) informed consent document is required"
+      ],
+      "agent_reasoning": "The information was clearly stated in the document under the section of exclusion criteria. However, there was no clear mention of medication exclusions."
+    }
+  }
+}

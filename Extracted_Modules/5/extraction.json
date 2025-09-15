@@ -1,0 +1,529 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 37,
+    "vector_db_stats": {
+      "total_chunks": 37,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.4161290322580645
+  },
+  "category_extractions": {
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": "250 patients",
+        "power_calculation": "79%",
+        "primary_analysis": "Cox proportional hazards regression analysis",
+        "interim_analysis": null,
+        "significance_level": ".05 level"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "8.3 Correlation of Biomarkers with Clinical Outcome"
+      ],
+      "agent_reasoning": "Sample size, power calculation, primary analysis method, and significance level were clearly stated. Interim analysis plan was not mentioned."
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": "Phase I/II"
+      },
+      "confidence": 0.2,
+      "source_sections": [
+        "6.0 MEASUREMENT OF EFFECT",
+        "Phase I/II Trial Examining Dose-per-fraction Escalation using Intensity Modulated Radiation Therapy in the Treatment of Prostate Cancer"
+      ],
+      "agent_reasoning": "Only study phases were mentioned in the text. Other information is not provided."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": "A rate of 20% grade 2 or higher late rectal toxicity per patient follow-up year will be considered dose limiting",
+        "endpoint_timing": "Late toxicities will be scored >90 days from completion of therapy",
+        "biomarker_endpoints": "The percent labeling observed immunohistochemically with each biomarker studied will ultimately be analyzed for correlations with clinical outcome once sufficient clinical follow-up is achieved"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "8.3 Correlation of Biomarkers with Clinical Outcome"
+      ],
+      "agent_reasoning": "The document provides information on response criteria and endpoint timing, and mentions biomarker endpoints, but does not clearly define primary or secondary efficacy endpoints."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "No previous or concurrent cancers, other than localized basal cell or squamous cell skin carcinoma, unless continually disease free for at least 5 years",
+        "age_requirements": null,
+        "performance_status": "ECOG performance status 0-1",
+        "prior_therapy": "No prior pelvic irradiation, prostate brachytherapy, or bilateral orchiectomy. No previous or concurrent cytotoxic chemotherapy. No radical surgery or cryosurgery for prostate cancer",
+        "lab_requirements": null
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "The document provides clear information on disease requirements, performance status and prior therapy but does not mention age or lab requirements."
+    },
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": null,
+        "population_type": "prostate cancer patients",
+        "sample_size": null,
+        "health_status": "No previous or concurrent cancers, other than localized basal cell or squamous cell skin carcinoma, unless continually disease free for at least 5 years. No prior pelvic irradiation, prostate brachytherapy, or bilateral orchiectomy"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "6.0 MEASUREMENT OF EFFECT"
+      ],
+      "agent_reasoning": "The document mentions that the study is for prostate cancer patients and provides health status requirements, but does not provide information on age range, gender, or sample size."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "2.94 Gy",
+        "dose_escalation": "Fraction size dose escalation protocol",
+        "administration_route": null,
+        "dosing_frequency": "3 or 4 fx/week",
+        "dose_modifications": ">= 20% acute grade 3 or higher GI or GU toxicity will constitute a threshold toxicity level and will dictate a decrease in frequency of treatment by one treatment per week"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "5.3 Number of fractions per week and acute toxicities"
+      ],
+      "agent_reasoning": "Starting dose, dose escalation, dosing frequency and dose modifications were found in the text. Administration route was not mentioned."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": "A rate of $20 \\%$ grade 2 or higher late rectal toxicity per patient follow-up year",
+        "dose_limiting_toxicity": "A rate of $20 \\%$ grade 2 or higher late rectal toxicity per patient follow-up year",
+        "adr_reporting": "SAE'S will be phoned in to the Study Chairman at 608-263-8500 within one working day of the event. SAE's will be reported by the UW data managers to the DSMB and the Clinical Trials Monitoring Committee administrator within one business day of notification of SAE.",
+        "safety_monitoring_frequency": "Patients will be monitored after treatment at regular intervals",
+        "stopping_rules": "Study treatment will be stopped if: - The patient refuses the study treatment - The patient's physician feels that continuing the study treatments would not be in the patient's best interest. - The patient experiences severe treatment related toxicities as outlined in section 5.6.3. - There is clear evidence of progressive disease. - Treatment interruption more than 2 weeks."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "5.6.4 Quality of Life",
+        "5.7 Supportive Care",
+        "5.8 Duration of Therapy"
+      ],
+      "agent_reasoning": "All fields were clearly mentioned in the context."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": [
+          "p53",
+          "bcl-2",
+          "Ki-67"
+        ],
+        "collection_timing": null,
+        "analytical_methods": [
+          "Cox proportional hazards regression analysis"
+        ],
+        "biomarker_endpoints": null,
+        "correlative_studies": "Correlation of Biomarkers with Clinical Outcome"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "8.3 Correlation of Biomarkers with Clinical Outcome"
+      ],
+      "agent_reasoning": "Biomarker types and analytical methods were explicitly mentioned. Correlative studies were inferred from the context."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": null,
+        "site_centre_number": null,
+        "subject_identification": null,
+        "page_numbering": null,
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain any information related to the fields specified."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": null,
+        "secondary_endpoints": null,
+        "quality_of_life": null,
+        "diagnostic_tests": null,
+        "baseline_measurements": null,
+        "efficacy_assessments": "Late toxicities will be scored >90 days from completion of therapy. Cumulative toxicity rates will be updated every 6 months throughout the life of the protocol.",
+        "biomarker_collection": "The percent labeling observed immunohistochemically with each biomarker studied will ultimately be analyzed for correlations with clinical outcome once sufficient clinical follow-up is achieved. Three markers (p53, bcl-2, and Ki-67) will be analyzed for prognostic significance using a Cox proportional hazards regression analysis accounting for each of the 250 patients' follow-ups, and adjusting for pretreatment PSA and tumor grade."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "8.3 Correlation of Biomarkers with Clinical Outcome"
+      ],
+      "agent_reasoning": "Efficacy assessments and biomarker collection information were found but other fields were not mentioned in the context."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain information about any of the required fields."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "829-838"
+      ],
+      "agent_reasoning": "The provided context does not contain information about the CRF review approval process."
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": null,
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": null,
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about CRF safety modules is provided in the context."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": null,
+        "address_information": null,
+        "identification_fields": [
+          "name codes",
+          "sequence numbers"
+        ],
+        "eligibility_demographics": null,
+        "stratification_factors": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "1 / 11 / 06 Version 9"
+      ],
+      "agent_reasoning": "Only identification fields are mentioned in the text."
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": null,
+        "stakeholder_involvement": "UW data managers, DSMB and the Clinical Trials Monitoring Committee administrator",
+        "protocol_analysis": null,
+        "schedule_assessment": null,
+        "key_data_points": "SAE's, Quality of Life, Duration of Therapy, Biomarker Assessment"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.6.4 Quality of Life",
+        "5.7 Supportive Care",
+        "5.8 Duration of Therapy",
+        "5.9 Biomarker Assessment"
+      ],
+      "agent_reasoning": "Some fields are not mentioned in the context"
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": [
+          "No previous or concurrent cancers, other than localized basal cell or squamous cell skin carcinoma, unless continually disease free for at least 5 years",
+          "The absence of any co-morbid medical condition which would constitute a contraindication for radical radiotherapy",
+          "The absence of serious concurrent illness of psychological, familial, sociological, geographical or other concomitant conditions which do not permit adequate follow-up and compliance with the study protocol"
+        ],
+        "medication_exclusions": [
+          "No prior pelvic irradiation, prostate brachytherapy, or bilateral orchiectomy",
+          "No previous or concurrent cytotoxic chemotherapy",
+          "No current use of anticoagulation therapy, other than aspirin"
+        ],
+        "lab_exclusions": null,
+        "pregnancy_exclusions": null,
+        "other_exclusions": [
+          "No radical surgery or cryosurgery for prostate cancer"
+        ]
+      },
+      "confidence": 0.95,
+      "source_sections": [
+        "ECOG performance status $0-1$",
+        "No previous or concurrent cancers, other than localized basal cell or squamous cell skin carcinoma, unless continually disease free for at least 5 years",
+        "No prior pelvic irradiation, prostate brachytherapy, or bilateral orchiectomy",
+        "Gonadotropin-releasing hormone agonist (GnRH-a) use permitted (maximum of 6 months duration). Anti-androgen therapy permitted concurrently with GnRH-a. - No previous or concurrent cytotoxic chemotherapy",
+        "No radical surgery or cryosurgery for prostate cancer",
+        "The absence of any co-morbid medical condition which would constitute a contraindication for radical radiotherapy",
+        "The absence of serious concurrent illness of psychological, familial, sociological, geographical or other concomitant conditions which do not permit adequate follow-up and compliance with the study protocol. - No current use of anticoagulation therapy, other than aspirin. 4.0 REGISTRATION PROCEDURES"
+      ],
+      "agent_reasoning": "The document clearly states the medical and medication exclusions, but does not mention any lab, pregnancy or other exclusions."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": null,
+        "family_history": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "5.6.4 Quality of Life",
+        "5.7 Supportive Care",
+        "5.8 Duration of Therapy",
+        "5.9 Biomarker Assessment"
+      ],
+      "agent_reasoning": "The provided context does not contain information related to the requested fields."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": null,
+        "measurement_procedures": null,
+        "normal_ranges": null,
+        "measurement_frequency": null,
+        "equipment_requirements": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information related to the Crf Vital Signs Module."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": null,
+        "sample_collection": null,
+        "reference_ranges": null,
+        "lab_frequency": null,
+        "special_tests": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No relevant information found in the provided context"
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain information related to the Crf Death Module."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": "SAE'S will be phoned in to the Study Chairman at 608-263-8500 within one working day of the event. SAE's will be reported by the UW data managers to the DSMB and the Clinical Trials Monitoring Committee administrator within one business day of notification of SAE.",
+        "severity_grading": "Toxicity grading will be based on the FC-LENT grading criteria.",
+        "causality_assessment": null,
+        "reporting_timelines": "within one working day of the event",
+        "serious_ae_criteria": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.6.4 Quality of Life",
+        "5.7 Supportive Care",
+        "5.8 Duration of Therapy"
+      ],
+      "agent_reasoning": "Some fields were not clearly mentioned in the text."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": null,
+        "prohibited_medications": "No current use of anticoagulation therapy, other than aspirin.",
+        "dosing_information": "Gonadotropin-releasing hormone agonist (GnRH-a) use permitted (maximum of 6 months duration). Anti-androgen therapy permitted concurrently with GnRH-a.",
+        "medication_timing": null,
+        "drug_interactions": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4.0 REGISTRATION PROCEDURES"
+      ],
+      "agent_reasoning": "Found information about prohibited medications and dosing but not about medication tracking, timing or drug interactions."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": [
+          "History and physical examination",
+          "Weight",
+          "Performance status",
+          "PSA",
+          "CBC/platelets",
+          "Toxicity notation",
+          "QOL assessment",
+          "IPSS score"
+        ],
+        "abnormal_findings": "Toxicity notation",
+        "examination_frequency": "Pre-study, 4 weeks post-RT, 3 months post-RT, Subsequent follow-up every 3 months x 1 year post-treatment, every 4 months during years 2 - 3, every 6 months years 4-5 and then annually",
+        "targeted_assessments": [
+          "PSA",
+          "CBC/platelets",
+          "IPSS score"
+        ],
+        "examination_standards": "FC-LENT grading criteria"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Toxicity grading",
+        "Follow-up schedule and evaluations"
+      ],
+      "agent_reasoning": "All the fields were clearly mentioned in the document."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain any information related to ECG module."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information related to pharmacokinetics."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": "3D-ultrasound target localization system, portal imaging",
+        "imaging_frequency": null,
+        "image_assessment": null,
+        "imaging_standards": null,
+        "image_review": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "Currently at the University of Wisconsin Department of Radiation Oncology"
+      ],
+      "agent_reasoning": "Only imaging modalities were mentioned in the text."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": null,
+        "response_criteria": null,
+        "assessment_timing": null,
+        "measurement_procedures": "immunohistochemically measure the levels of p53, Bcl-2, and Ki-67 in pretreatment diagnostic biopsy specimens",
+        "assessment_standards": null
+      },
+      "confidence": 0.2,
+      "source_sections": [
+        "2.0 OBJECTIVES"
+      ],
+      "agent_reasoning": "Only measurement procedures were mentioned"
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": "paraffin tissue block containing tumor",
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": "analyzed for correlations with clinical outcome using a Cox proportional hazards regression analysis",
+        "collection_timing": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        1,
+        8.3
+      ],
+      "agent_reasoning": "Only the biomarker type and analysis method are mentioned"
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": null,
+        "progression_criteria": null,
+        "response_confirmation": null,
+        "evaluation_schedule": "Analyses for clinical tumor control and PSA disease free survival will be performed when median 5-year followup is obtained.",
+        "assessment_documentation": "Data will be collected for efficacy evaluation as stated in section 6.2 and 6.3."
+      },
+      "confidence": 0.4,
+      "source_sections": [
+        "6.0 MEASUREMENT OF EFFECT"
+      ],
+      "agent_reasoning": "Only evaluation schedule and assessment documentation were found"
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": "Questionnaires will be performed prior to treatment, one, two and three years after completion of treatment.",
+        "survival_endpoints": "A primary endpoint is Disease-Free Survival (DFS), as defined in Section 6.2.",
+        "follow_up_assessments": "Quality of life will be assessed by three separate questionnaires with special emphasis on bowel, bladder, and erectile function.",
+        "contact_procedures": "SAE'S will be phoned in to the Study Chairman at 608-263-8500 within one working day of the event. SAE's will be reported by the UW data managers to the DSMB and the Clinical Trials Monitoring Committee administrator within one business day of notification of SAE.",
+        "data_collection": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "8.2 Disease-free Survival",
+        "5.6.4 Quality of Life",
+        "SAE's Reporting"
+      ],
+      "agent_reasoning": "Most of the required fields were found in the text, but there was no explicit mention of follow-up data collection requirements."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": "ECOG performance status $0-1$, Gonadotropin-releasing hormone agonist (GnRH-a) use permitted (maximum of 6 months duration). Anti-androgen therapy permitted concurrently with GnRH-a.",
+        "exclusion_checklist": "No previous or concurrent cancers, other than localized basal cell or squamous cell skin carcinoma, unless continually disease free for at least 5 years, No prior pelvic irradiation, prostate brachytherapy, or bilateral orchiectomy, No previous or concurrent cytotoxic chemotherapy, No radical surgery or cryosurgery for prostate cancer, The absence of any co-morbid medical condition which would constitute a contraindication for radical radiotherapy, The absence of serious concurrent illness of psychological, familial, sociological, geographical or other concomitant conditions which do not permit adequate follow-up and compliance with the study protocol, No current use of anticoagulation therapy, other than aspirin.",
+        "eligibility_documentation": "Patients must have signed informed consent.",
+        "screening_procedures": "Patients are registered prior to any protocol treatment by faxing the registration page to 608-263-3526 and calling 608-263-8500. The UW data managers will verify eligibility, assign a case number, dose level, and confirm the number of fractions per week.",
+        "eligibility_timeline": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "4.0 REGISTRATION PROCEDURES"
+      ],
+      "agent_reasoning": "Most fields were found in the text, but the timeline for eligibility assessment was not mentioned."
+    }
+  }
+}

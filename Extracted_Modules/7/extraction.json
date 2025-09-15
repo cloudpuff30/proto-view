@@ -1,0 +1,588 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 176,
+    "vector_db_stats": {
+      "total_chunks": 176,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.5403225806451613
+  },
+  "category_extractions": {
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": null,
+        "significance_level": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about sample size, power calculation, primary analysis, interim analysis, or significance level."
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": [
+          "Core phase",
+          "Extension phase",
+          "Maintenance phase"
+        ]
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "2.3 Patient Registration and Treatment Randomization"
+      ],
+      "agent_reasoning": "Only study phases were mentioned but not in detail."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": null,
+        "adr_reporting": "All Adverse Events must be reported in routine study data submissions. AEs reported through CTEP-AERS must also be reported in routine study data submissions.",
+        "safety_monitoring_frequency": null,
+        "stopping_rules": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "8.2 Routine Adverse Event Reporting"
+      ],
+      "agent_reasoning": "Only information about adverse drug reaction reporting was found."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": "The frequency of interferon gamma-releasing T cells specific to CAP-1-6D, an HLA-A2 restricted epitope of CEA, or MUC-1 as measured by the ELISPOT assay",
+        "secondary_endpoints": null,
+        "response_criteria": "Measurable disease will include any lesion with clearly defined borders that can be measured with rulers or calipers on physical exam or radiographically on X-rays or Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) scans",
+        "endpoint_timing": null,
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.2.2 Assays for Immunologic Response",
+        "5.2.1 Criteria for Response Assessment"
+      ],
+      "agent_reasoning": "Primary efficacy endpoint and response criteria were clearly mentioned in the text. However, secondary endpoints, endpoint timing and biomarker endpoints were not found."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": null,
+        "dose_escalation": null,
+        "administration_route": "Injection under the skin",
+        "dosing_frequency": "Given as a separate injection for 4 days beginning on the same day as either vaccine",
+        "dose_modifications": "If you do experience bad side effects, modifications, which may include withholding additional treatments, may be made"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "PATIENT IDENTIFICATION",
+        "CONTINUATION SHEET",
+        "MEDICAL RECORD"
+      ],
+      "agent_reasoning": "The document provides information about the administration route, dosing frequency, and dose modifications, but does not provide clear information about the starting dose or dose escalation."
+    },
+    "demographics": {
+      "fields": {
+        "age_range": "18 years of age or greater",
+        "gender": null,
+        "population_type": "Patients with colorectal adenocarcinoma, non-colorectal carcinoma, breast and ovarian cancer",
+        "sample_size": "At least 10 patients on the non-colorectal carcinoma cohort",
+        "health_status": "Patients on the colorectal and non-colorectal cancer arms will be required to have: metastatic disease (measurable or evaluable), metastatic disease documented by biopsy but not evaluable by imaging (e.g. small volume peritoneal disease), and patients with surgically resected metastatic disease at high risk of relapse. For the ovarian and breast cancer arms, patients will be required to have evaluable disease."
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "PATIENT IDENTIFICATION CONSENT TO PARTICIPATE IN A CLINICAL RESEARCH STUDY (Continuation Sheet)"
+      ],
+      "agent_reasoning": "The document provides specific information about age, population type, sample size, and health status. However, there is no explicit mention of gender."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": [
+          "IFN- γ",
+          "CAP-1-6D",
+          "HLA-A2",
+          "CEA",
+          "MUC-1"
+        ],
+        "collection_timing": "All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment.",
+        "analytical_methods": [
+          "ELISPOT assay"
+        ],
+        "biomarker_endpoints": [
+          "the frequency of interferon gamma-releasing T cells specific to CAP-1-6D, an HLA-A2 restricted epitope of CEA, or MUC-1"
+        ],
+        "correlative_studies": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "5.2.2 Assays for Immunologic Response"
+      ],
+      "agent_reasoning": "The document provides information on the types of biomarkers, when they are collected, and how they are analyzed. However, it does not provide information on correlative studies."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": "04-C-0246",
+        "site_centre_number": null,
+        "subject_identification": "PATIENT IDENTIFICATION",
+        "page_numbering": "16 of 18 pages",
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Patient Registration and Treatment Randomization",
+        "PATIENT IDENTIFICATION"
+      ],
+      "agent_reasoning": "Study number and page numbering are clearly mentioned. Patient identification is mentioned but no specific format is given."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Patients with eczema or other eczematoid skin disorders; those with other acute, chronic or exfoliative skin conditions (e.g., atopic dermatitis, burns, impetigo, varicella zoster, severe acne, or other open rashes or wounds) until condition resolves; immunodeficient or immunosuppressed persons (by disease or therapy), including HIV infection.",
+        "medication_exclusions": null,
+        "lab_exclusions": null,
+        "pregnancy_exclusions": "Pregnant or nursing women",
+        "other_exclusions": "Patients on the colorectal adenocarcinoma cohort must be HLA-A2 positive. At least 10 patients on the non-colorectal carcinoma cohort must be HLA-A2 positive. Patients on the breast and ovarian arms are not required to be HLA-A2 positive. Patients will be required to have: metastatic disease (measurable or evaluable), metastatic disease documented by biopsy but not evaluable by imaging (e.g. small volume peritoneal disease), and patients with surgically resected metastatic disease at high risk of relapse. For the ovarian and breast cancer arms, patients will be required to have evaluable disease. Able to avoid close household contact (close household contacts are those who share housing or have close physical contact) for at least three weeks after recombinant vaccinia vaccination with persons with active or a history of eczema or other eczematoid skin disorders; those with other acute, chronic or exfoliative skin conditions (e.g., atopic dermatitis, burns, impetigo, varicella zoster, severe acne, or other open rashes or wounds) until condition resolves; pregnant or nursing women; children 3 years of age and under; and immunodeficient or immunosuppressed persons (by disease or therapy), including HIV infection."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Exclusion Criteria"
+      ],
+      "agent_reasoning": "The document provides clear exclusion criteria related to medical conditions, pregnancy, and other factors."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information related to CRF Template Library was found in the provided text."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about CRF review approval found in the provided text."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": null,
+        "secondary_endpoints": null,
+        "quality_of_life": null,
+        "diagnostic_tests": [
+          "CT and MRI"
+        ],
+        "baseline_measurements": "All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment.",
+        "efficacy_assessments": "The primary immunologic endpoint for evaluating the immune response will be the frequency of interferon gamma-releasing T cells specific to CAP-1-6D, an HLA-A2 restricted epitope of CEA, or MUC-1 as measured by the ELISPOT assay.",
+        "biomarker_collection": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "5.2.2 Assays for Immunologic Response"
+      ],
+      "agent_reasoning": "The document provides information on diagnostic tests, baseline measurements, and efficacy assessments, but does not provide clear information on primary endpoints, secondary endpoints, quality of life, or biomarker collection."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients on the colorectal adenocarcinoma cohort must be HLA-A2 positive. At least 10 patients on the non-colorectal carcinoma cohort must be HLA-A2 positive. Patients on the breast and ovarian arms are not required to be HLA-A2 positive. For the colorectal and non-colorectal cancer arms, patients will be required to have: metastatic disease (measurable or evaluable), metastatic disease documented by biopsy but not evaluable by imaging (e.g. small volume peritoneal disease), and patients with surgically resected metastatic disease at high risk of relapse. For the ovarian and breast cancer arms, patients will be required to have evaluable disease.",
+        "age_requirements": "18 years of age or greater",
+        "performance_status": "ECOG performance status of $0-1$",
+        "prior_therapy": "5-FU/LV with or without either irinotecan or oxaliplatin for the colorectal cancer arm, or either failed or not be a candidate for therapy of proven efficacy for their disease in the non-colorectal, breast, and ovarian cancer arms",
+        "lab_requirements": null
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "5-FU/LV with or without either irinotecan or oxaliplatin",
+        "18 years of age or greater",
+        "ECOG performance status of $0-1$"
+      ],
+      "agent_reasoning": "Most of the information is clearly stated in the context, but lab requirements are not mentioned."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": null,
+        "address_information": null,
+        "identification_fields": [
+          "Signature of Adult Patient/ Date",
+          "Signature of Parent(s)/ Guardian Date",
+          "Print Name",
+          "Signature of Investigator Date",
+          "Signature of Witness Date"
+        ],
+        "eligibility_demographics": [
+          "Beta-HCG for women of child-bearing age",
+          "patients, both male and female, should be willing to practice effective birth control during the study and four months following the last study treatment, unless they have had a prior hysterectomy or bilateral oopherectomy"
+        ],
+        "stratification_factors": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "2.3 Patient Registration and Treatment Randomization",
+        "PATIENT IDENTIFICATION"
+      ],
+      "agent_reasoning": "The document provides information on patient identification and eligibility demographics but lacks details on demographic fields, address information, and stratification factors."
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": null,
+        "stakeholder_involvement": null,
+        "protocol_analysis": "All patients in this study must be assessed for response to treatment, even if there are major treatment deviations. Each patient will be assigned one of the following categories: 1) complete response; 2) partial response; 3) stable disease; 4) progressive disease; and 5) not evaluable (early death from malignant disease, early death from toxicity, early death due to other causes, or unknown-not assessable, insufficient data).",
+        "schedule_assessment": "Baseline radiographic and immunologic studies should be obtained within 28 days of initiating treatment. Medical assessments: interim history (since last visit), vital signs, physical examination and ECOG performance status. Radiologic studies consisting of CT chest/abdomen/pelvis or MRI will be performed within 28 days prior to initiating treatment.",
+        "key_data_points": "Response to treatment, treatment deviations, complete response, partial response, stable disease, progressive disease, not evaluable, baseline radiographic and immunologic studies, interim history, vital signs, physical examination, ECOG performance status, radiologic studies, serum HIV antibody, serum Hepatitis B & C antibody, chemistry panel, apheresis, immunologic assays including ELISPOT assay."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.1.4 Treatment",
+        "5.1.5 Toxicity",
+        "5.1.6 Response",
+        "5.1.7 Drug Accountability Records",
+        "5.2 Response Criteria"
+      ],
+      "agent_reasoning": "The document provides information on protocol analysis, schedule assessment and key data points but lacks details on design team structure, design workflow and stakeholder involvement."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": "All Adverse Events must be reported in routine study data submissions. AEs reported through CTEP-AERS must also be reported in routine study data submissions. AML/MDS events must be reported via CTEP-AERS (in addition to routine AE reporting mechanisms).",
+        "severity_grading": "The descriptions and grading scales found in the revised NCI Common Terminology Criteria for Adverse Events (CTCAE) version 4.0 will be utilized for AE reporting.",
+        "causality_assessment": null,
+        "reporting_timelines": "All life-threatening events (Grades 4 and 5) and the first occurrence of any previously unknown reactions (regardless of grade) will be reported to Dr. James Gulley immediately by telephone.",
+        "serious_ae_criteria": "All life-threatening events (Grades 4 and 5) and the first occurrence of any previously unknown reactions (regardless of grade) will be reported."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "8.2 Routine Adverse Event Reporting",
+        "8.3 Secondary AML/MDS",
+        "8.1.3 CTCAE term (AE description) and grade"
+      ],
+      "agent_reasoning": "The document provides clear information on reporting fields, severity grading, reporting timelines, and serious AE criteria. However, it does not provide information on causality assessment."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": [
+          "Complete blood count plus differential and platelet count",
+          "Serum chemistries",
+          "Serum CEA",
+          "ANA titer, CD4:CD8 ratio, CD3, 4, 8 subsets",
+          "Beta-HCG for women of child-bearing age",
+          "Urinalysis",
+          "HIV test",
+          "Electrocardiogram (EKG)",
+          "Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI)",
+          "HLA-A2 profile",
+          "Hepatitis B and C",
+          "Document known prior vaccinia vaccination"
+        ],
+        "abnormal_findings": null,
+        "examination_frequency": null,
+        "targeted_assessments": null,
+        "examination_standards": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Laboratory studies (within 16 days before starting treatment)"
+      ],
+      "agent_reasoning": "The document lists several components of physical examination but does not provide information on the other fields."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": "Data will be CTMS monitored. The NCI/DCT Case Report Form and the NCI database will be used to report to CTEP.",
+        "prohibited_medications": "PANVAC ${ }^{mathrm{TM}}$-V (vaccinia) and PANVAC ${ }^{mathrm{TM}}$-F (fowlpox) may not be used outside the scope of this protocol",
+        "dosing_information": null,
+        "medication_timing": null,
+        "drug_interactions": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Clinical Protocol"
+      ],
+      "agent_reasoning": "Information about medication tracking and prohibited medications is present but no details about dosing, timing or drug interactions are provided."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "5.2.1 Criteria for Response Assessment"
+      ],
+      "agent_reasoning": "The provided text does not contain information related to the Crf Death Module."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": [
+          "smallpox (vaccinia) vaccination",
+          "allergic or severe reaction to vaccination",
+          "allergy to eggs or egg products",
+          "skin diseases or open wounds",
+          "history of altered immune function",
+          "HIV",
+          "eczema or a history of eczema or other eczematoid skin disorders",
+          "pregnant or nursing",
+          "immunosuppressed (by disease or therapy)",
+          "HIV infection",
+          "atopic dermatitis",
+          "autoimmune disease",
+          "autoimmune neutropenia",
+          "thrombocytopenia",
+          "hemolytic anemia",
+          "systemic lupus erythematous",
+          "Sjogren syndrome",
+          "scleroderma",
+          "myasthenia gravis",
+          "Goodpasture syndrome",
+          "Addison's disease",
+          "Hashimoto's Thyroiditis",
+          "active Graves' disease"
+        ],
+        "family_history": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "PATIENT IDENTIFICATION",
+        "CONTINUATION SHEET for either: NIH-2514-1 (10-84) NIH-2514-2 (10-84) P.A.: 09-25-0099"
+      ],
+      "agent_reasoning": "Concurrent conditions were listed but other fields were not mentioned"
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": null,
+        "measurement_procedures": "Measurable disease will include any lesion with clearly defined borders that can be measured with rulers or calipers on physical exam or radiographically on X-rays or Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) scans. Measurement of lesions by ultrasound is not generally recommended for obtaining reproducible tumor measurements but is acceptable.",
+        "normal_ranges": null,
+        "measurement_frequency": "All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment.",
+        "equipment_requirements": "CT and MRI are the best currently available and reproducible methods to measure target lesions selected for response assessment. Conventional CT and MRI should be performed with cuts of 10 mm or less in slice thickness contiguously. Spiral CT should be performed using a 5 mm contiguous reconstruction algorithm."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.2.1 Criteria for Response Assessment"
+      ],
+      "agent_reasoning": "The context provides information on measurement procedures and equipment requirements but lacks details on vital signs parameters, normal ranges, and specific measurement frequency."
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": "All expedited AE reports must also be sent to the local IRB according to local IRB policy and procedure. - All AEs reported via CTEP-AERS must also be reported via the routine AEs reporting defined by the protocol. - A list of agent-specific expected adverse events can be found in the Pharmaceutical section 9). In addition, all serious adverse events should be reported to OSP at NIH per their requirements. Adverse events may be reported by using the Adverse Event Reporting template available on the NIH OSP website at: http://osp.od.nih.gov/office-biotechnology-activities/biomedical-technologyassessment/hgt/gemcrisor by using the FDA Form 3500a. - All life-threatening events (Grades 4 and 5) and the first occurrence of any previously unknown reactions (regardless of grade) will be reported to Dr. James Gulley (Building 10, Room 5B52) immediately by telephone (301) 480-7164 or 301-496-1211 (after hours). 8.2 Routine Adverse Event Reporting",
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": "Laboratory studies (within 16 days before starting treatment) - Complete blood count plus differential and platelet count - Serum chemistries (Na+, K+, Cl-, CO 2, glucose, BUN, creatinine, albumin, calcium, magnesium, phosphorus, alkaline phosphatase, ALT, AST, total bilirubin, LDH) - with BUN and creatinine - Serum CEA, - ANA titer, CD4:CD8 ratio, CD3, 4, 8 subsets - Beta-HCG for women of child-bearing age (within 48 hours prior to day 1). In addition, patients, both male and female, should be willing to practice effective birth control during the study and four months following the last study treatment, unless they have had a prior hysterectomy or bilateral oopherectomy. C. Urinalysis D. HIV test within the past 8 weeks E. Electrocardiogram (EKG) within the past 28 days. F. Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) within the past 28 days. G. HLA-A2 profile H. Hepatitis B and C within the past 8 weeks I. Document known prior vaccinia vaccination (small pox vaccine).",
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": "Data will be CTMS monitored. The NCI/DCT Case Report Form and the NCI database will be used to report to CTEP."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Adverse Event Reporting",
+        "Laboratory Studies",
+        "Record Keeping"
+      ],
+      "agent_reasoning": "Extracted information for adverse events, vital signs and standard modules. Other fields not found in the context."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about ECG is provided in the context."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about pharmacokinetics is provided in the context."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": null,
+        "exclusion_checklist": null,
+        "eligibility_documentation": "Authorized staff must register an eligible candidate with NCI Central Registration Office (CRO) within 24 hours of signing the consent. A registration checklist from the Web site (http://home.ccr.cancer.gov/intra/eligibility/welcome.htm) must be completed and sent via encrypted email to: NCI Central Registration Office (HOIS) ncicentralregistrationl@mail.nih.gov.",
+        "screening_procedures": "Laboratory studies (within 16 days before starting treatment) - Complete blood count plus differential and platelet count - Serum chemistries - with BUN and creatinine - Serum CEA, - ANA titer, CD4:CD8 ratio, CD3, 4, 8 subsets - Beta-HCG for women of child-bearing age (within 48 hours prior to day 1). C. Urinalysis D. HIV test within the past 8 weeks E. Electrocardiogram (EKG) within the past 28 days. F. Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) within the past 28 days. G. HLA-A2 profile H. Hepatitis B and C within the past 8 weeks I. Document known prior vaccinia vaccination (small pox vaccine).",
+        "eligibility_timeline": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "2.3 Patient Registration and Treatment Randomization",
+        "6.6 Consent and Assent Process and Documentation"
+      ],
+      "agent_reasoning": "Extracted information about eligibility documentation and screening procedures from the provided context. Inclusion and exclusion checklists and eligibility timeline were not mentioned."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": "X-rays, Computerized Tomography (CT) of the chest/abdomen/pelvis, Magnetic Resonance Imaging (MRI) scans",
+        "imaging_frequency": "within the past 28 days",
+        "image_assessment": "Measurement of lesions by ultrasound, longest diameter only for all target lesions, photographs should be obtained at the time of each tumor measurement for visible lesions, the sum of all of these computed",
+        "imaging_standards": null,
+        "image_review": "At the time of each assessment of tumor response, the measurement of the longest diameter only for all target lesions should be obtained, and the sum of all of these computed"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "5.2.1 Criteria for Response Assessment",
+        "Laboratory studies (within 16 days before starting treatment)"
+      ],
+      "agent_reasoning": "The document provides information on imaging modalities, frequency, and assessment, but does not provide specific standards or review procedures."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": [
+          "Complete blood count plus differential and platelet count",
+          "Serum chemistries (Na+, K+, Cl-, CO2, glucose, BUN, creatinine, albumin, calcium, magnesium, phosphorus, alkaline phosphatase, ALT, AST, total bilirubin, LDH)",
+          "Serum CEA",
+          "ANA titer, CD4:CD8 ratio, CD3, 4, 8 subsets",
+          "Beta-HCG for women of child-bearing age",
+          "Urinalysis",
+          "HIV test",
+          "Electrocardiogram (EKG)",
+          "Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI)",
+          "HLA-A2 profile",
+          "Hepatitis B and C",
+          "Document known prior vaccinia vaccination (small pox vaccine)"
+        ],
+        "sample_collection": null,
+        "reference_ranges": null,
+        "lab_frequency": "within 16 days before starting treatment, within 48 hours prior to day 1, within the past 8 weeks, within the past 28 days",
+        "special_tests": [
+          "HIV test",
+          "Electrocardiogram (EKG)",
+          "Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI)",
+          "HLA-A2 profile",
+          "Hepatitis B and C",
+          "Document known prior vaccinia vaccination (small pox vaccine)"
+        ]
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "Laboratory studies"
+      ],
+      "agent_reasoning": "Most fields are clearly mentioned in the text, but sample collection and reference ranges are not specified."
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": "interferon gamma-releasing T cells specific to CAP-1-6D, an HLA-A2 restricted epitope of CEA, or MUC-1",
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": "ELISPOT assay",
+        "collection_timing": "All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.2.2 Assays for Immunologic Response",
+        "Methods of Measurement"
+      ],
+      "agent_reasoning": "The document mentions the type of biomarkers and the method of analysis, as well as the timing of collection, but does not provide information on the collection procedures or storage requirements."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": "ELISPOT assay for IFN- γ production",
+        "response_criteria": "Measurable disease will include any lesion with clearly defined borders that can be measured with rulers or calipers on physical exam or radiographically on X-rays or Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) scans. Measurement of lesions by ultrasound is not generally recommended for obtaining reproducible tumor measurements but is acceptable. Previously irradiated lesions (prior to study), malignant hepatomegaly and lesions visible on bone scan will not be considered measurable. The measure should consist of the longest diameter only for all target lesions.",
+        "assessment_timing": null,
+        "measurement_procedures": "Measurement of lesions by ultrasound, rulers or calipers on physical exam or radiographically on X-rays or Computerized Tomography (CT) of the chest/abdomen/pelvis, or Magnetic Resonance Imaging (MRI) scans.",
+        "assessment_standards": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "5.2.2 Assays for Immunologic Response",
+        "5.2.1 Criteria for Response Assessment"
+      ],
+      "agent_reasoning": "The document provides clear information on assessment methods and response criteria, and some details on measurement procedures, but does not provide information on assessment timing or standards."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": null,
+        "survival_endpoints": "All patients in this study must be assessed for response to treatment, even if there are major treatment deviations. Each patient will be assigned one of the following categories: 1) complete response; 2) partial response; 3) stable disease; 4) progressive disease; and 5) not evaluable",
+        "follow_up_assessments": null,
+        "contact_procedures": null,
+        "data_collection": "Treatment is given according to protocol (dated notes about doses given, complications, and clinical outcomes). Toxicity is assessed according to protocol (laboratory report slips, etc.). Response is assessed according to protocol (X-ray, scan, lab reports, date noted on clinical assessment, as appropriate). Drug Accountability Records are kept for each patient."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "5.2 Response Criteria",
+        "5.1.4 Treatment",
+        "5.1.5 Toxicity",
+        "5.1.6 Response",
+        "5.1.7 Drug Accountability Records"
+      ],
+      "agent_reasoning": "Survival endpoints and data collection procedures were found but other fields were not mentioned."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "Complete Response: Disappearance of all clinical and laboratory signs and symptoms of disease for a minimum of 4 weeks during which no new lesions may appear. Specifically, all tumor masses must disappear. There must be no cancer-associated deterioration in weight ( $>10 %$ ), performance status or symptoms. For bony metastases, CR means the re-calcification of all lytic lesions or the biopsyproven absence of tumor cells. Normalization of the bone scan is not necessary for the patient to be considered to have a CR; however, any worsening of the bone scan needs to be evaluated. Partial Response: A minimum of $30 %$ decrease in the sum of the longest diameter of target lesions, taking as reference the baseline sum longest diameter. If the bone scan was abnormal due to metastatic disease, it must show improvement; malignant hepatomegaly, if present, must decrease by $30 %$.",
+        "progression_criteria": "PD",
+        "response_confirmation": "In general, the patient's best response assignment will depend on the achievement of both measurement and confirmation criteria",
+        "evaluation_schedule": null,
+        "assessment_documentation": "Photographs (which include a centimeter scale, the date and the patient's initials in the photographed field) should be obtained at the time of each tumor measurement for visible lesions. At the time of each assessment of tumor response, the measurement of the longest diameter only for all target lesions should be obtained, and the sum of all of these computed."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "5.2.1 Criteria for Response Assessment"
+      ],
+      "agent_reasoning": "All fields except 'evaluation_schedule' were found in the text."
+    }
+  }
+}

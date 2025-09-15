@@ -1,0 +1,626 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 53,
+    "vector_db_stats": {
+      "total_chunks": 53,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.5064516129032258
+  },
+  "category_extractions": {
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": null,
+        "population_type": "household contacts ≤ 15 months old or household contact with known immunodeficiency",
+        "sample_size": null,
+        "health_status": "Allergy to measles vaccine or history of severe reaction to prior measles vaccination"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "3.29 f Exposure to household contacts",
+        "3.29 g Allergy to measles vaccine"
+      ],
+      "agent_reasoning": "Only population type and health status are mentioned"
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "$10^{4}$ TCID50",
+        "dose_escalation": "If any DLT is observed at dose level 1 and the total number of DLTs in this dose level is $<2 / 6$, dose will be escalated to the intermediate dose level of $3 \times 10^{5}$ TCID50",
+        "administration_route": "Administration in resection cavity",
+        "dosing_frequency": "Single bolus",
+        "dose_modifications": "Dose-limiting toxicity (DLT) will be defined as an adverse event attributed (definitely, probably, or possibly) to the study treatment and meeting the following criteria"
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "Dose Level",
+        "Agent",
+        "Treatment Arm B",
+        "For this protocol, dose-limiting toxicity (DLT)"
+      ],
+      "agent_reasoning": "All the required fields were found in the text, but the dosing frequency is not clearly specified."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": "The neurologic examination and the MRI and/or CT at each evaluation",
+        "endpoint_timing": "28 days after tumor resection and every 2 months thereafter until progression",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "10.313 Grade 5 AEs (Deaths)",
+        "11.0 Treatment Evaluation"
+      ],
+      "agent_reasoning": "The document provides information on response criteria and endpoint timing but lacks details on primary and secondary efficacy endpoints and biomarker-related efficacy endpoints."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": null,
+        "medication_exclusions": "Patients who develop measles will be removed from treatment",
+        "lab_exclusions": null,
+        "pregnancy_exclusions": null,
+        "other_exclusions": "Patients participating in Mayo Clinic Cancer Center Phase I Program clinical trials are not to be considered for enrollment in any other study involving a pharmacologic agent"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "9.2 Diagnosis of measles in this trial",
+        "9.5 Patients participating in Mayo Clinic Cancer Center Phase I Program clinical trials"
+      ],
+      "agent_reasoning": "The document mentions exclusion of patients who develop measles and those participating in other clinical trials"
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": "Patients will be accrued Arm A until MTD is determined for Arm A. Subsequent patients will then be accrued to Arm B. The treatment arms will NOT be open to accrual simultaneously.",
+        "blinding": null,
+        "control_group": "one animal received vehicle control on the same days",
+        "study_phases": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        17.0,
+        6.0
+      ],
+      "agent_reasoning": "The document provides information about the randomization process and control group but does not provide clear information about the study type, blinding strategy, or study phases."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": null,
+        "significance_level": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A",
+        "10.2 Expedited Adverse Event Reporting Requirements"
+      ],
+      "agent_reasoning": "The provided context does not contain information about sample size, power calculation, primary analysis, interim analysis, or significance level."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Recurrent Grade 3 or 4 glioma, including astrocytoma, oligodendroglioma or mixed glioma with histologic confirmation at initial diagnosis or recurrence",
+        "age_requirements": ">= 18 years",
+        "performance_status": null,
+        "prior_therapy": null,
+        "lab_requirements": "ANC >= 1500 / uL, PLT >= 100,000 / uL, Total bilirubin <= 1.5 x upper normal limit (ULN), AST <= 2 x ULN, Creatinine <= 2.0 x ULN, Hgb >= 9.0"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "3.11 Required Characteristics"
+      ],
+      "agent_reasoning": "The document provides clear information on disease, age and lab requirements. However, it does not mention performance status or prior therapy requirements."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "DLT is observed in at least 2 of 6 patients",
+        "adr_reporting": "Submit to the Cancer Center SAE Coordinator for further processing and to the Cancer Center CRO Safety inbox for IRB reporting",
+        "safety_monitoring_frequency": null,
+        "stopping_rules": "If DLTs are observed in ≥ 2 of 6 patients treated at dose level 0 in Arm A, no further doses will be evaluated the study will close to accrual"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.44",
+        "7.45",
+        "7.5",
+        "7.6",
+        "7.61"
+      ],
+      "agent_reasoning": "Some fields were not explicitly mentioned in the text"
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": null,
+        "site_centre_number": null,
+        "subject_identification": null,
+        "page_numbering": null,
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A",
+        "7.0 Protocol Treatment",
+        "16.24 Timed Endpoints"
+      ],
+      "agent_reasoning": "The provided context does not contain information related to any of the specified fields."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "4.2 Treatment Arm B"
+      ],
+      "agent_reasoning": "The provided context does not contain any information related to the CRF template library."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": "age",
+        "address_information": null,
+        "identification_fields": null,
+        "eligibility_demographics": ">= 18 years",
+        "stratification_factors": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "3.11 Required Characteristics"
+      ],
+      "agent_reasoning": "Only age is mentioned as a demographic field and eligibility criteria. No other information is provided."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": [
+          "CEA",
+          "Immunoglobulins",
+          "CD4 & CD8 counts",
+          "complement levels",
+          "Serum anti-measles IgG",
+          "LPA",
+          "IFN- γ ELISPOT",
+          "Anti-CEA antibodies"
+        ],
+        "collection_timing": [
+          "≤ 14 days prior to registration",
+          "Day 1",
+          "Day 3 ± 1 day",
+          "7 ± 2 days after resection",
+          "21 ± 2 days after resection",
+          "7 weeks after tumor resection ± 5 days",
+          "q 2 mo until prog",
+          "3 mo after prog",
+          "12 mo after prog and yearly thereafter"
+        ],
+        "analytical_methods": null,
+        "biomarker_endpoints": null,
+        "correlative_studies": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4.0 Test Schedule",
+        "4.1 Treatment Arm A",
+        "4.11 COHORT 1 (First 3 evaluable patients on Dose Level 1 only)",
+        "17.0 Pathology Considerations",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "Biomarker types and collection timing are clearly mentioned. Analytical methods, biomarker endpoints, and correlative studies are not mentioned."
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": "all toxicity information will be utilized in the analysis",
+        "medical_history_module": null,
+        "physical_examination_module": "History and exam, neurologic examination, wt, ECOG PS, vital signs (BP, pulse, temp), assessment of toxicity",
+        "vital_signs_module": "vital signs (BP, pulse, temp)",
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A",
+        "7.7 If a patient fails to complete the initial course of therapy"
+      ],
+      "agent_reasoning": "Some modules are clearly mentioned in the context but not all."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "Document History",
+        "Protocol Resources",
+        "Table of Contents",
+        "Adverse Event Expedited Report",
+        "16.21 Adverse Events Profile"
+      ],
+      "agent_reasoning": "The provided context does not contain information related to CRF review approval."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": null,
+        "secondary_endpoints": null,
+        "quality_of_life": null,
+        "diagnostic_tests": "Hematology group WBC, ANC, Lymphocyte count, Hgb, PLT, PT APTT, Chemistry group (Na, K, Ca, creatinine, AST, alkaline phosphatase, bilirubin total and direct, total protein, albumin), HIV blood test, Serum pregnancy, Tumor Measurement / Evaluation of indicator lesion (MRI or CT), CEA, Assessment of Immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels), Measles virus immunity Serum anti-measles IgG, LPA, IFN- γ ELISPOT, Anti-CEA antibodies, Assessment of viral shedding, Assessment of Viremia (PBMC), Tumor resection",
+        "baseline_measurements": null,
+        "efficacy_assessments": null,
+        "biomarker_collection": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "Diagnostic tests were clearly mentioned in the table provided in the context."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": null,
+        "family_history": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about medical history fields, prior therapy tracking, surgical history, concurrent conditions, or family history."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": "Adverse Event Expedited Report - Single Agent or Multiple Agents report form",
+        "severity_grading": "Grade 3, 4 and 5 AEs",
+        "causality_assessment": "Attribution to the study treatment or procedure",
+        "reporting_timelines": "Submit to the Cancer Center SAE Coordinator for further processing and to the Cancer Center CRO Safety inbox for IRB reporting",
+        "serious_ae_criteria": "Any death within 30 days of the patient's last study treatment or procedure regardless of attribution to the study treatment or procedure"
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "10.312",
+        "10.313",
+        "10.3131",
+        "10.3132"
+      ],
+      "agent_reasoning": "All fields were found in the document, but the reporting timelines are not specific."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": null,
+        "prohibited_medications": null,
+        "dosing_information": null,
+        "medication_timing": null,
+        "drug_interactions": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "19.0 Budget Considerations",
+        "20.0 References",
+        "10.3 Adverse events",
+        "10.31 Submit via appropriate MCCC Case Report forms",
+        "4.2 Treatment Arm B"
+      ],
+      "agent_reasoning": "The provided text does not contain information on medication tracking, prohibited medications, dosing information, medication timing, or drug interactions."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": [
+          "BP",
+          "pulse",
+          "temp"
+        ],
+        "measurement_procedures": null,
+        "normal_ranges": null,
+        "measurement_frequency": [
+          "14 days prior to registration",
+          "Day 3 ± 1 day",
+          "14 days after tumor resection ± 3 days",
+          "28 days after tumor resection ± 3 days",
+          "q 2 mo until prog",
+          "3 mo after prog",
+          "12 mo after prog and yearly thereafter"
+        ],
+        "equipment_requirements": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "Vital signs parameters and measurement frequency are clearly mentioned. Measurement procedures, normal ranges, and equipment requirements are not provided."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": "Any death within 30 days of the patient's last study treatment or procedure regardless of attribution to the study treatment or procedure. Any death more than 30 days after the patient's last study treatment or procedure that is felt to be at least possibly treatment related must also be submitted as a Grade 5 AE, with a CTCAE type and attribution assigned.",
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": "Notify the Cancer Center SAE Coordinator within 24 hours. Submit written report within 5 working days.",
+        "related_assessments": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "10.313 Grade 5 AEs (Deaths)",
+        "10.2 Expedited Adverse Event Reporting Requirements"
+      ],
+      "agent_reasoning": "The document provides information on death reporting and timeline but does not mention cause of death, autopsy requirements or related assessments."
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": null,
+        "stakeholder_involvement": null,
+        "protocol_analysis": null,
+        "schedule_assessment": "Tests and Procedures, Cycle 1, Day 1, Day 3 ± 1 day, 14 days after tumor resection ± 3 days, 28 days after tumor resection ± 3 days, q 2 mo until prog, 3 mo after prog 13, 12 mo after prog 13 and yearly 14 thereafter 14",
+        "key_data_points": "History and exam, neurologic examination 1, wt, ECOG PS, vital signs (BP, pulse, temp), assessment of toxicity, Height, Hematology group WBC, ANC, Lymphocyte count, Hgb, PLT, PT APTT, Chemistry group (Na, K, Ca, creatinine, AST, alkaline phosphatase, bilirubin total and direct, total protein, albumin), HIV blood test R, Serum pregnancy 2, Tumor Measurement / Evaluation of indicator lesion (MRI or CT4,11 ), CEA 3, R, Assessment of Immune competence 6 (Immunoglobulins, CD4 & CD8 counts, complement levels), Measles virus immunity R Serum anti-measles IgG, LPA 8, IFN- γ ELISPOT, Anti-CEA antibodies R, Assessment of viral shedding 7, R, Assessment of Viremia (PBMC) 8, R, Tumor resection"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "Schedule of assessments and key data points were found but other fields were not mentioned in the text."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No ECG related information found in the provided context."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "The provided context does not contain information related to pharmacokinetics."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": "MRI or CT",
+        "imaging_frequency": "28 days after tumor resection and every 2 months thereafter until progression",
+        "image_assessment": "The neurologic examination and the MRI and/or CT at each evaluation will be scored",
+        "imaging_standards": null,
+        "image_review": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "10.312 Grade 3 and 4 AEs regardless of attribution to the study treatment or procedure",
+        "11.0 Treatment Evaluation",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "The document mentions the types of imaging used (MRI or CT) and the frequency of imaging. It also mentions that the images will be scored, but does not provide specific standards or review procedures."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": [
+          "History and exam",
+          "neurologic examination",
+          "wt",
+          "ECOG PS",
+          "vital signs (BP, pulse, temp)",
+          "assessment of toxicity",
+          "Height",
+          "Hematology group WBC, ANC, Lymphocyte count, Hgb, PLT",
+          "PT APTT",
+          "Chemistry group (Na, K, Ca, creatinine, AST, alkaline phosphatase, bilirubin total and direct, total protein, albumin)",
+          "HIV blood test",
+          "Serum pregnancy",
+          "Tumor Measurement / Evaluation of indicator lesion (MRI or CT)",
+          "CEA",
+          "Assessment of Immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels)",
+          "Measles virus immunity Serum anti-measles IgG",
+          "LPA, IFN- γ ELISPOT",
+          "Anti-CEA antibodies",
+          "Assessment of viral shedding",
+          "Assessment of Viremia (PBMC)",
+          "Tumor resection"
+        ],
+        "abnormal_findings": [
+          "Adverse events/Symptoms"
+        ],
+        "examination_frequency": "14 days prior to registration, Day 1, Day 3 ± 1 day, 14 days after tumor resection ± 3 days, 28 days after tumor resection ± 3 days, q 2 mo until prog, 3 mo after prog, 12 mo after prog and yearly thereafter",
+        "targeted_assessments": [
+          "neurologic examination",
+          "Assessment of Immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels)",
+          "Tumor Measurement / Evaluation of indicator lesion (MRI or CT)",
+          "Assessment of viral shedding",
+          "Assessment of Viremia (PBMC)"
+        ],
+        "examination_standards": "Common Terminology Criteria for Adverse Events (CTCAE) v3.0 grading"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A",
+        "10.3 Adverse events to be graded at each evaluation and pretreatment symptoms/conditions to be evaluated at baseline per Common Terminology Criteria for Adverse Events (CTCAE) v3.0 grading unless otherwise stated in the table below:"
+      ],
+      "agent_reasoning": "The document provides clear information on the components, frequency, targeted assessments, and standards of the physical examination. Abnormal findings are mentioned in the context of adverse events/symptoms."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": null,
+        "survival_endpoints": "Time to disease progression and survival will be reported using standard Kaplan-Meier estimation method.",
+        "follow_up_assessments": null,
+        "contact_procedures": null,
+        "data_collection": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "16.23 Response Profile"
+      ],
+      "agent_reasoning": "Only survival endpoints information is found in the given text."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": "3.111 >= 18 years. 3.112 Recurrent Grade 3 or 4 glioma, including astrocytoma, oligodendroglioma or mixed glioma with histologic confirmation at initial diagnosis or recurrence. 3.113 Candidate for gross total or subtotal resection. 3.114 Adequate hematologic, renal and hepatic function tests as indicated by the following laboratory values obtained <= 14 days prior to registration: - ANC >= 1500 / uL - PLT >= 100,000 / uL - Total bilirubin <= 1.5 x upper normal limit (ULN) - AST <= 2 x ULN - Creatinine <= 2.0 x ULN - Hgb >= 9.0 gm / dL - PT and aPTT <= 1.3 x ULN 3.115 Ability to provide informed consent. 3.116 ECOG performance status (PS) 0,1 or 2 . 3.117 Anti-measles virus immunity",
+        "exclusion_checklist": null,
+        "eligibility_documentation": "Central pathology review is mandatory prior to study entry to confirm eligibility.",
+        "screening_procedures": "Tests and Procedures <= 14 days prior to registration",
+        "eligibility_timeline": "14 days prior to registration"
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "3.1 Treatment",
+        "3.11 Required Characteristics",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A",
+        "17.0 Pathology Considerations"
+      ],
+      "agent_reasoning": "The document provides clear inclusion criteria and screening procedures, but does not provide any exclusion criteria."
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": [
+          "WBC",
+          "ANC",
+          "Lymphocyte count",
+          "Hgb",
+          "PLT",
+          "PT APTT",
+          "Chemistry group (Na, K, Ca, creatinine, AST, alkaline phosphatase, bilirubin total and direct, total protein, albumin)",
+          "HIV blood test",
+          "Serum pregnancy",
+          "Tumor Measurement / Evaluation of indicator lesion",
+          "CEA",
+          "Assessment of Immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels)",
+          "Measles virus immunity (Serum anti-measles IgG)",
+          "LPA, IFN- γ ELISPOT",
+          "Anti-CEA antibodies",
+          "Assessment of viral shedding",
+          "Assessment of Viremia (PBMC)"
+        ],
+        "collection_procedures": "Tumor resection",
+        "storage_requirements": null,
+        "analysis_methods": [
+          "IHC for expression of the measles virus N protein",
+          "in situ hybridization",
+          "Vero cell overlay",
+          "TUNEL assay",
+          "H & E"
+        ],
+        "collection_timing": "Cycle 1"
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "The biomarker types, collection procedures, analysis methods and collection timing were clearly stated in the document. However, the storage requirements were not mentioned."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": "Patients should be re-evaluated at 28 days after tumor resection and every 2 months thereafter until progression. If objective response is observed, a confirmatory scan is required at 4 weeks after the objective response.",
+        "response_criteria": "The neurologic examination and the MRI and/or CT at each evaluation will be scored as follows: NEURO EXAM STATUS (compared to pre-Rx exam) - Better: must be on stable or decreasing dose of steroids. Same: failure to qualify for better or worse. Worse: includes patients requiring increasing steroid dose to remain stable. MRI AND/OR CT ASSESSMENT (compared to pretreatment scan for bidimensionally measurable disease): CR= total disappearance of all tumor with patient off corticosteroids or only on adrenal replacement maintenance. PR= ≥ 50 % reduction in product of perpendicular diameters of contrast enhancement or mass with no new lesions with the patient being on stable or decreased steroid dose.",
+        "assessment_timing": "28 days after tumor resection and every 2 months thereafter until progression",
+        "measurement_procedures": "MRI and/or CT",
+        "assessment_standards": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "10.312 Grade 3 and 4 AEs regardless of attribution to the study treatment or procedure",
+        "11.0 Treatment Evaluation",
+        "11.1 Response criteria"
+      ],
+      "agent_reasoning": "The document provides clear information on assessment methods, response criteria, assessment timing, and measurement procedures. However, it does not mention any standardized efficacy assessment protocols."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "NEURO EXAM STATUS (compared to pre-Rx exam): Better: must be on stable or decreasing dose of steroids. Same: failure to qualify for better or worse. Worse: includes patients requiring increasing steroid dose to remain stable. MRI AND/OR CT ASSESSMENT (compared to pretreatment scan for bidimensionally measurable disease): CR= total disappearance of all tumor with patient off corticosteroids or only on adrenal replacement maintenance. PR= ≥ 50 % reduction in product of perpendicular diameters of contrast enhancement or mass with no new lesions with the patient being on stable or decreased steroid dose.",
+        "progression_criteria": null,
+        "response_confirmation": "If objective response is observed, a confirmatory scan is required at 4 weeks after the objective response.",
+        "evaluation_schedule": "Patients should be re-evaluated at 28 days after tumor resection and every 2 months thereafter until progression.",
+        "assessment_documentation": "Submit via appropriate MCCC Case Report forms (i.e., paper or electronic, as applicable) the following AEs experienced by a patient and not specified in Section 10.3. Grade 1 and 2 AEs deemed possibly, probably, or definitely related to the study treatment or procedure."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "10.312 Grade 3 and 4 AEs",
+        "10.313 Grade 5 AEs (Deaths)",
+        "11.0 Treatment Evaluation",
+        "11.1 Response criteria",
+        "10.3 Adverse events to be graded at each evaluation",
+        "10.31 Submit via appropriate MCCC Case Report forms"
+      ],
+      "agent_reasoning": "Most fields were found but progression criteria was not clearly stated."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": "Hematology group WBC, ANC, Lymphocyte count, Hgb, PLT, PT, APTT, Chemistry group (Na, K, Ca, creatinine, AST, alkaline phosphatase, bilirubin total and direct, total protein, albumin), HIV blood test, Serum pregnancy, Tumor Measurement / Evaluation of indicator lesion (MRI or CT), CEA, Assessment of immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels), Measles virus immunity Serum anti-measles IgG, LPA, IFN- γ ELISPOT, Anti-CEA antibodies, Assessment of viral shedding, Assessment of Viremia (PBMC), Tumor resection",
+        "sample_collection": "14 days prior to registration, Day 1, Day 3 ± 1 day, 7 ± 2 days after resection, 21 ± 2 days after resection, 7 weeks after tumor resection ± 5 days, q 2 mo until prog, 3 mo after prog, 12 mo after prog and yearly thereafter",
+        "reference_ranges": null,
+        "lab_frequency": "14 days prior to registration, Day 1, Day 3 ± 1 day, 7 ± 2 days after resection, 21 ± 2 days after resection, 7 weeks after tumor resection ± 5 days, q 2 mo until prog, 3 mo after prog, 12 mo after prog and yearly thereafter",
+        "special_tests": "HIV blood test, Serum pregnancy, Tumor Measurement / Evaluation of indicator lesion (MRI or CT), CEA, Assessment of immune competence (Immunoglobulins, CD4 & CD8 counts, complement levels), Measles virus immunity Serum anti-measles IgG, LPA, IFN- γ ELISPOT, Anti-CEA antibodies, Assessment of viral shedding, Assessment of Viremia (PBMC), Tumor resection"
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "17.0 Pathology Considerations",
+        "4.0 Test Schedule",
+        "4.1 Treatment Arm A",
+        "4.11 COHORT 1 (First 3 evaluable patients on Dose Level 1 only)",
+        "4.12 NON-COHORT 1 PATIENTS ON ARM A"
+      ],
+      "agent_reasoning": "All the fields except reference ranges are mentioned in the context."
+    }
+  }
+}

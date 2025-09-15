@@ -1,0 +1,593 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 58,
+    "vector_db_stats": {
+      "total_chunks": 58,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.43870967741935485
+  },
+  "category_extractions": {
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "hepatotoxicity and rash",
+        "adr_reporting": null,
+        "safety_monitoring_frequency": null,
+        "stopping_rules": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "Only dose limiting toxicity was found"
+    },
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": null,
+        "population_type": null,
+        "sample_size": null,
+        "health_status": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "Clofarabine Investigator's Brochure",
+        "DATA COLLECTION FORM SCHEDULE",
+        "16.1 Quality Assurance",
+        "16.2 Data and Safety Monitoring"
+      ],
+      "agent_reasoning": "The provided text does not contain information about age range, gender, population type, sample size, or health status."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": null,
+        "significance_level": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "11.2.2 Serious Adverse Experience (SAE)",
+        "11.3 Serious Adverse Experience Reporting Requirements",
+        "Appendix 1"
+      ],
+      "agent_reasoning": "The provided context does not contain information about sample size, power calculation, primary analysis, interim analysis, or significance level."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "New York Heart Association class III/IV congestive heart failure, Patients seropositive for infection with Human Immunodeficiency virus (HIV-1), Concurrent active malignancy requiring therapy (other than a synchronous T/NKcell NHL), Other serious or life-threatening condition(s) deemed unacceptable by the principal investigator",
+        "medication_exclusions": "Receipt of systemic corticosteroids within 7 days of study treatment, unless patient has been taking a continuous dose of no more than $10 mg/$ day of prednisone for at least 1 month",
+        "lab_exclusions": null,
+        "pregnancy_exclusions": null,
+        "other_exclusions": null
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Exclusion criteria"
+      ],
+      "agent_reasoning": "The document clearly mentions medical and medication exclusions but does not mention any lab, pregnancy or other exclusions"
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "Clofarabine Investigator's Brochure. ILEX Products, Inc 22 July 2003; Version 3. 27. Clofarabine IND. 2004. 28. Clofarabine Investigator's Brochure. ILEX Products, Inc 2004, December; Version 3. 29. Cheson BD, Horning SJ, Coiffier B, et al. Report of an international workshop to standardize response criteria for non-Hodgkin's lymphomas. NCI Sponsored International Working Group. J Clin Oncol 1999;17(4):1244. Sponsor: Memorial Sloan-Kettering Cancer Center IRB Protocol",
+        "16.1 Quality Assurance",
+        "16.2 Data and Safety Monitoring"
+      ],
+      "agent_reasoning": "The provided text does not contain information about the study type, randomization, blinding, control group, or study phases."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_timing": null,
+        "analytical_methods": null,
+        "biomarker_endpoints": null,
+        "correlative_studies": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "12.2 Response Criteria",
+        "DATA COLLECTION FORM SCHEDULE",
+        "16.1 Quality Assurance"
+      ],
+      "agent_reasoning": "The provided text does not contain information on biomarker types, collection timing, analytical methods, biomarker endpoints, or correlative studies."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients must have a diagnosis of T- or NK-cell NHL with one of the following subtypes: Blastic NK cell lymphoma; NK/T-cell lymphoma/leukemia; Adult T-cell lymphoma/leukemia; T-cell PLL; T-lymphoblastic lymphoma; Peripheral T-cell lymphoma, not otherwise specified; Angioimmunoblastic T-cell lymphoma; Anaplastic large cell lymphoma; transformed mycosis fungoides; Subcutaneous panniculitis-like T-cell lymphoma; Nasal T/NK cell lymphoma; Enteropathy-type T-cell lymphoma; Hepatosplenic γ/δ T-cell lymphoma.",
+        "age_requirements": null,
+        "performance_status": "New York Heart Association class III/IV congestive heart failure",
+        "prior_therapy": "Patients must have been previously treated with cytotoxic chemotherapy and/or monoclonal antibody and be without a standard curative treatment option. Patients must be off any other therapy such as interferon, antibody therapy, retinoids, or other non-chemotherapeutic treatments for ≥ 3 weeks prior to beginning treatment on study.",
+        "lab_requirements": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "6.1 CRITERIA FOR SUBJECT ELIGIBILITY",
+        "6.2 Subject Inclusion Criteria"
+      ],
+      "agent_reasoning": "Extracted information for disease requirements, performance status, and prior therapy. No clear information on age requirements and lab requirements."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": "Complete Remission (CR): - No clinical, radiographic or diagnostic evidence of disease. - No disease related symptoms. - Abnormal biochemical values (eg. LDH) clearly attributable to lymphoma must have normalized. - Lymph nodes, nodal masses regressed to 'normal' size: - If >1.5 cm before treatment, regressed to ≤ 1.5 cm in GTD. - If 1.1 to 1.5 cm before treatment, regressed to ≤ 1 cm in GTD (or >75 % in SPD). - Spleen and all previously enlarged organs decreased in size. Spleen must not be palpable on exam - Bone marrow free of disease on repeat aspirate and biopsy if initially positive. - Normalization of PET scans.",
+        "endpoint_timing": "Assessment following every 2 cycles of clofarabine",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "12.2 Response Criteria",
+        "14.2 Study Endpoints"
+      ],
+      "agent_reasoning": "Response criteria and endpoint timing are clearly stated. Primary efficacy endpoint, secondary endpoints and biomarker endpoints are not mentioned."
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": "Serious Adverse Experience Reporting Requirements",
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": null,
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": "Patients seropositive for infection with Human Immunodeficiency virus (HIV-1) are excluded from the study because of the potential for serious infectious complications associated with a T-cell suppressive therapy in these patients.",
+        "standard_modules": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "11.2.2 Serious Adverse Experience (SAE)",
+        "11.3 Serious Adverse Experience Reporting Requirements",
+        "7.0 RECRUITMENT PLAN"
+      ],
+      "agent_reasoning": "Only adverse events and inclusion/exclusion criteria modules are mentioned"
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain information related to CRF review approval."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": "To determine the maximum tolerated dose of intravenous clofarabine using the schedule outlined above in patients with relapsed T- and NK-cell lymphomas",
+        "secondary_endpoints": "To determine the response rate at this defined dose",
+        "quality_of_life": null,
+        "diagnostic_tests": null,
+        "baseline_measurements": [
+          "Demographic, Disease, Med. History, Prior Treatments",
+          "Pathology Reports",
+          "Radiology Reports"
+        ],
+        "efficacy_assessments": null,
+        "biomarker_collection": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "14.2 Study Endpoints",
+        "DATA COLLECTION FORM SCHEDULE"
+      ],
+      "agent_reasoning": "Endpoints and baseline measurements are clearly mentioned. Other fields are not found in the text."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": "An AE is defined as any untoward medical occurrence in a patient administered a pharmaceutical product which does not necessarily have a causal relationship or association with the treatment. Laboratory abnormalities should only be recorded as AE's if they are associated with clinical sequelae and/or require an intervention.",
+        "severity_grading": null,
+        "causality_assessment": null,
+        "reporting_timelines": null,
+        "serious_ae_criteria": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "11.2 Definitions of AE's"
+      ],
+      "agent_reasoning": "Only adverse event reporting fields are mentioned in the text."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": [
+          "Disease",
+          "Med. History",
+          "Prior Treatments"
+        ],
+        "address_information": null,
+        "identification_fields": null,
+        "eligibility_demographics": [
+          "New York Heart Association class III/IV congestive heart failure",
+          "Patients seropositive for infection with Human Immunodeficiency virus (HIV-1)",
+          "Concurrent active malignancy requiring therapy",
+          "Receipt of systemic corticosteroids within 7 days of study treatment",
+          "Other serious or life-threatening condition(s)"
+        ],
+        "stratification_factors": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.0 RECRUITMENT PLAN",
+        "8.1 PRETREATMENT EVALUATION",
+        "DATA COLLECTION FORM SCHEDULE"
+      ],
+      "agent_reasoning": "Demographic fields and eligibility demographics are mentioned but address information, identification fields and stratification factors are not mentioned."
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": "Blank case report forms will be sent to the data managers at each site (for photocopying and use). These forms and the required source documentation must be submitted to MSKCC in a timely fashion. When a patient goes off-study all CRFs are required to be sent to MSKCC no later than 4 weeks after the off-study date.",
+        "stakeholder_involvement": "Data managers at each site",
+        "protocol_analysis": null,
+        "schedule_assessment": "Please see Appendix 1 for schedule of data collection forms",
+        "key_data_points": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "The document provides information on the workflow and stakeholder involvement in the CRF design process, as well as the schedule assessment. However, it does not provide information on the design team structure, protocol analysis, or key data points."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": [
+          "Demographic, Disease, Med. History, Prior Treatments",
+          "Pathology Reports",
+          "Radiology Reports",
+          "Treatment and Treatment Modification Form",
+          "Physical Exam"
+        ],
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": [
+          "height, weight, and vitals",
+          "Laboratory Form and Original Reports",
+          "Toxicity Form",
+          "Concomitment Medication Form",
+          "Hospitalization Form",
+          "Patient Status and Outcome Form"
+        ],
+        "template_customization": "Forms to be submitted within two weeks of registration Cycle: To be completed after each cycle and submitted every 4 weeks Off-Study: To be submitted within 4 weeks of the protocol completion."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "DATA COLLECTION FORM SCHEDULE"
+      ],
+      "agent_reasoning": "Extracted information about internal templates and standard modules library from the provided tables. Template customization details were inferred from the schedule."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "4 mg/m^2/day",
+        "dose_escalation": "Dose escalation will proceed as follows: Accelerated titration design - The next patient will be treated at the next dose level, if the patient does not have either: 1) a grade 2 non-hematologic toxicity, or 2) a delay in the recovery of platelets or neutrophils at the day $22 \\pm 2$ day evaluation. If the above criteria have not been met, the next patient will be enrolled at the same dose level using the standard titration design. Standard titration design - If none of the initial three patients in a cohort experience dose-limiting toxicity (DLT), then a new cohort of three patients will be treated at the next higher dose level. If one of the three patients in a cohort experiences DLT, then up to three additional patients will be treated at the same dose level. Escalation will continue if only one of the six patients experiences DLT. If two or more patients in a cohort experience DLT, then the maximum tolerated dose (MTD) will have been exceeded, and no further dose escalations will occur.",
+        "administration_route": null,
+        "dosing_frequency": "Cycles will be repeated as early as day $22 \\pm$ 2 days or up to 2 weeks later (or $36 \\pm 2$ days) if the patient meets retreatment criteria",
+        "dose_modifications": "If two or more patients in a cohort experience DLT, then the maximum tolerated dose (MTD) will have been exceeded, and no further dose escalations will occur."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "14.4 Dose-Escalation of clofarabine",
+        "Table 9.0 Dose Escalation Schema",
+        "9.4 Supportive Medication (standard)"
+      ],
+      "agent_reasoning": "The starting dose, dose escalation, dosing frequency, and dose modifications were explicitly mentioned in the text. The administration route was not found."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": null,
+        "measurement_procedures": null,
+        "normal_ranges": null,
+        "measurement_frequency": null,
+        "equipment_requirements": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about the CRF Vital Signs Module."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": "06-065A(4)",
+        "site_centre_number": null,
+        "subject_identification": null,
+        "page_numbering": null,
+        "case_book_structure": "Blank case report forms will be sent to the data managers at each site (for photocopying and use). These forms and the required source documentation must be submitted to MSKCC in a timely fashion",
+        "visit_identification": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "DATA COLLECTION FORM SCHEDULE",
+        "16.1 Quality Assurance"
+      ],
+      "agent_reasoning": "Only the study number and case book structure were found in the text."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information related to death module found in the provided context."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": [
+          "New York Heart Association class III/IV congestive heart failure",
+          "Patients seropositive for infection with Human Immunodeficiency virus (HIV-1)",
+          "Concurrent active malignancy requiring therapy (other than a synchronous T/NKcell NHL)",
+          "Receipt of systemic corticosteroids within 7 days of study treatment",
+          "Other serious or life-threatening condition(s) deemed unacceptable by the principal investigator"
+        ],
+        "family_history": null
+      },
+      "confidence": 0.4,
+      "source_sections": [
+        "11.2.2 Serious Adverse Experience (SAE)",
+        "11.2.3 Expected Adverse Experience",
+        "11.2.4 Unexpected Adverse Experience",
+        "11.3 Serious Adverse Experience Reporting Requirements",
+        "7.0 RECRUITMENT PLAN"
+      ],
+      "agent_reasoning": "Only concurrent conditions were mentioned in the context."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about ECG module was found in the provided text."
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": null,
+        "collection_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "DATA COLLECTION FORM SCHEDULE",
+        "Response Criteria",
+        "Quality Assurance"
+      ],
+      "agent_reasoning": "The provided text does not contain information about biomarker types, collection procedures, storage requirements, analysis methods, or collection timing."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": [
+          "Bone marrow biopsy for histology and immunohistochemistry",
+          "Chest X-ray",
+          "EKG",
+          "Echocardiogram or MUGA",
+          "CT scan of the chest, abdomen and pelvis",
+          "CT scan or MRI of relevant extranodal sites not included in chest, abdomen, and pelvis",
+          "PET scan",
+          "HIV test",
+          "Hepatitis B surface antigen and antibody",
+          "Hepatitis C antibody",
+          "HTLV-1 antibody"
+        ],
+        "abnormal_findings": [
+          "No clinical, radiographic or diagnostic evidence of disease",
+          "No disease related symptoms",
+          "Abnormal biochemical values (eg. LDH) clearly attributable to lymphoma must have normalized",
+          "Lymph nodes, nodal masses regressed to 'normal' size",
+          "Spleen and all previously enlarged organs decreased in size",
+          "Spleen must not be palpable on exam",
+          "Bone marrow free of disease on repeat aspirate and biopsy if initially positive",
+          "Normalization of PET scans"
+        ],
+        "examination_frequency": "Following every 2 cycles of clofarabine",
+        "targeted_assessments": [
+          "Bone lesions",
+          "leptomeningeal disease",
+          "ascites",
+          "pleural/pericardial effusions",
+          "lymphoma cutis/pulmonis",
+          "inflammatory breast disease",
+          "abdominal masses (not followed by CT or MRI)",
+          "cystic lesions"
+        ],
+        "examination_standards": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "DATA COLLECTION FORM SCHEDULE",
+        "Response Criteria",
+        "Pre-treatment Procedures"
+      ],
+      "agent_reasoning": "The document provides detailed information about the components of the examination, abnormal findings, frequency of examination, and targeted assessments, but does not provide information about examination standards."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about pharmacokinetics."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": "CBC with differential, comprehensive profile, phosphorous, uric acid, LDH, PT and PTT, Urinalysis, Urine or serum pregnancy test, Bone marrow biopsy for histology and immunohistochemistry, Chest X-ray, EKG, Echocardiogram or MUGA, CT scan of the chest, abdomen and pelvis, CT scan or MRI of relevant extranodal sites not included in chest, abdomen, and pelvis, PET scan, HIV test, Hepatitis B surface antigen and antibody, Hepatitis C antibody, HTLV-1 antibody, CBC with differential, Cr, AST, ALT, Alk Phos, Bili",
+        "sample_collection": null,
+        "reference_ranges": null,
+        "lab_frequency": "Assessment following every 2 cycles of clofarabine",
+        "special_tests": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Appendix 1",
+        "12.2 Response Criteria",
+        "9.2 Pre-treatment Procedures"
+      ],
+      "agent_reasoning": "Lab parameters and frequency are mentioned but no information on sample collection, reference ranges or special tests"
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": null,
+        "prohibited_medications": null,
+        "dosing_information": "Acyclovir 400 mg po bid or the renally adjusted equivalent will be administered as prophylaxis against Herpes Zoster. Darbepoietin or erythropoietin may be administered as per hospital policy. Discontinuation of either of these medications or increasing the dose is based on standard dose and response criteria. Growth colony stimulation factor should be administered beginning 24-72 hours after the conclusion of each 3 day treatment cycle. The type and dose of the growth colony stimulation factor will be determined as per hospital policy.",
+        "medication_timing": "PCP prophylaxis will begin with the first cycle of chemotherapy. It will begin with the first cycle of chemotherapy. Growth colony stimulation factor should be administered beginning 24-72 hours after the conclusion of each 3 day treatment cycle.",
+        "drug_interactions": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "9.5 Re-treatment criteria",
+        "9.4 Supportive Medication (standard)"
+      ],
+      "agent_reasoning": "The document provides information on dosing and medication timing but lacks details on medication tracking, prohibited medications, and drug interactions."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": [
+          "Chest X-ray",
+          "EKG",
+          "Echocardiogram or MUGA",
+          "CT scan of the chest, abdomen and pelvis",
+          "CT scan or MRI of relevant extranodal sites not included in chest, abdomen, and pelvis",
+          "PET scan"
+        ],
+        "imaging_frequency": "Following every 2 cycles of clofarabine",
+        "image_assessment": "Response criteria will be based on assessment following every 2 cycles of clofarabine",
+        "imaging_standards": null,
+        "image_review": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "12.2 Response Criteria",
+        "DATA COLLECTION FORM SCHEDULE",
+        "9.2 Pre-treatment Procedures"
+      ],
+      "agent_reasoning": "Imaging modalities, frequency and assessment procedures are mentioned but no specific standards or review procedures are provided"
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": "Patients must have a diagnosis of T- or NK-cell NHL with one",
+        "exclusion_checklist": "Patients seropositive for infection with Human Immunodeficiency virus (HIV-1) are excluded from the study because of the potential for serious infectious complications associated with a T-cell suppressive therapy in these patients. - Concurrent active malignancy requiring therapy (other than a synchronous T/NKcell NHL). - Receipt of systemic corticosteroids within 7 days of study treatment, unless patient has been taking a continuous dose of no more than $10 \\mathrm{mg} /$ day of prednisone for at least 1 month. - Other serious or life-threatening condition(s) deemed unacceptable by the principal investigator.",
+        "eligibility_documentation": "Please note copies of source documentation confirming eligibility for patients enrolling at outside institutions must be provided to the MSKCC CTO registrar at the time of registration. Please fax to 212-557-0786 and PPR 646-735-0008/0003.",
+        "screening_procedures": "Potential research subjects will be identified by a member of the patient's treatment team, the protocol investigator, or research team at Memorial Sloan-Kettering Cancer Center (MSKCCLead Center), University of Rochester Medical Center, and The Cleveland Clinic. If the investigator is a member of the treatment team, $\\mathrm{s} / \\mathrm{he}$ will screen their patient's medical records for suitable research study participants and discuss the study and their potential for enrolling in the research study. Potential subjects contacted by their treating physician will be referred to the investigator/research staff of the study.",
+        "eligibility_timeline": "Within 2 weeks prior to starting on protocol"
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "6.1 CRITERIA FOR SUBJECT ELIGIBILITY",
+        "6.2 Subject Inclusion Criteria",
+        "7.0 RECRUITMENT PLAN",
+        "8.1 PRETREATMENT EVALUATION"
+      ],
+      "agent_reasoning": "The document provides clear information about the inclusion and exclusion criteria, eligibility documentation, screening procedures and timeline for eligibility assessment."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": null,
+        "survival_endpoints": null,
+        "follow_up_assessments": [
+          "weekly cbc with differential in the first cycle; then evaluation every 1 - 2 weeks, as indicated",
+          "weekly comprehensive profile in the first cycle; then evaluation every 1 - 2 weeks, as indicated"
+        ],
+        "contact_procedures": null,
+        "data_collection": "When a patient goes off-study all CRFs are required to be sent to MSKCC no later than 4 weeks after the off-study date."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "9.6 Interim Laboratory Evaluation",
+        "DATA COLLECTION FORM SCHEDULE"
+      ],
+      "agent_reasoning": "Some information was found but not all"
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": null,
+        "response_criteria": "Response criteria will be based on assessment following every 2 cycles of clofarabine. The criteria are as follows (GTD $=$ Greatest Transverse Diameter; SPD $=$ Sum of the Products of the Greatest Diameter): 12.2.1 Complete Remission (CR): - No clinical, radiographic or diagnostic evidence of disease. - No disease related symptoms. - Abnormal biochemical values (eg. LDH) clearly attributable to lymphoma must have normalized. - Lymph nodes, nodal masses regressed to 'normal' size: - If $>1.5 \\mathrm{~cm}$ before treatment, regressed to $\\leq 1.5 \\mathrm{~cm}$ in GTD. - If 1.1 to 1.5 cm before treatment, regressed to $\\leq 1 \\mathrm{~cm}$ in GTD (or $>75 \\%$ in SPD). - Spleen and all previously enlarged organs decreased in size. Spleen must not be palpable on exam - Bone marrow free of disease on repeat aspirate and biopsy if initially positive. - Normalization of PET scans.",
+        "assessment_timing": "Assessment following every 2 cycles of clofarabine",
+        "measurement_procedures": "Bone marrow free of disease on repeat aspirate and biopsy if initially positive. - Normalization of PET scans.",
+        "assessment_standards": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "12.2 Response Criteria",
+        "Table 10.0 Study Calendar"
+      ],
+      "agent_reasoning": "The document provides information on response criteria and assessment timing, and some details on measurement procedures, but does not provide clear information on assessment methods or standards."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "Response criteria will be based on assessment following every 2 cycles of clofarabine. The criteria are as follows (GTD $=$ Greatest Transverse Diameter; SPD $=$ Sum of the Products of the Greatest Diameter): 12.2.1 Complete Remission (CR): - No clinical, radiographic or diagnostic evidence of disease. - No disease related symptoms. - Abnormal biochemical values (eg. LDH) clearly attributable to lymphoma must have normalized. - Lymph nodes, nodal masses regressed to \"normal\" size: - If $>1.5 \\mathrm{~cm}$ before treatment, regressed to $\\leq 1.5 \\mathrm{~cm}$ in GTD. - If 1.1 to 1.5 cm before treatment, regressed to $\\leq 1 \\mathrm{~cm}$ in GTD (or $>75 \\%$ in SPD). - Spleen and all previously enlarged organs decreased in size. Spleen must not be palpable on exam - Bone marrow free of disease on repeat aspirate and biopsy if initially positive. - Normalization of PET scans.",
+        "progression_criteria": null,
+        "response_confirmation": null,
+        "evaluation_schedule": "Response criteria will be based on assessment following every 2 cycles of clofarabine.",
+        "assessment_documentation": "Blank case report forms will be sent to the data managers at each site (for photocopying and use). These forms and the required source documentation must be submitted to MSKCC in a timely fashion (please see Appendix 1 for schedule of data collection forms). When a patient goes off-study all CRFs are required to be sent to MSKCC no later than 4 weeks after the off-study date. Participating sites must fax case report forms (212) 557-0787 to the attention of the RSA. Forms can also be mailed or emailed to the address below."
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "12.2 Response Criteria",
+        "16.1 Quality Assurance"
+      ],
+      "agent_reasoning": "The context provides clear information about response categories, evaluation schedule, and assessment documentation, but does not mention progression criteria or response confirmation."
+    }
+  }
+}

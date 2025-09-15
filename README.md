@@ -18,6 +18,8 @@ A sophisticated vector-based multi-agent AI system for extracting structured inf
 - 💰 **Cost Efficient**: Minimal API usage by sending only relevant chunks
 
 ### **Extraction Categories**
+
+#### **Clinical Protocol Categories**
 1. **Demographics** - Age, gender, population characteristics
 2. **Adverse Events** - Safety monitoring, toxicity criteria
 3. **Efficacy Endpoints** - Primary/secondary outcomes
@@ -28,6 +30,34 @@ A sophisticated vector-based multi-agent AI system for extracting structured inf
 8. **Safety Monitoring** - Safety assessment plans
 9. **Statistical Analysis** - Statistical methods, sample size
 10. **Biomarkers** - Biomarker assessments, correlative studies
+
+#### **CRF Development Process Categories**
+11. **CRF Header Information** - Study/site/subject identification, case book structure
+12. **CRF Safety Modules** - Demographics, adverse events, medical history, vital signs, death reporting
+13. **CRF Efficacy Modules** - Primary/secondary endpoints, QOL assessments, diagnostic tests
+14. **CRF Design Process** - Design team structure, workflow, protocol analysis, key data points
+15. **CRF Template Library** - Internal/EDC templates, standardization, therapeutic area customization
+16. **CRF Review & Approval** - Stakeholder review, comment incorporation, final approval workflow
+
+#### **Individual CRF Module Categories** (Detailed Module Extraction)
+17. **CRF Demographic Module** - Demographic data fields, address, patient identification
+18. **CRF Adverse Events Module** - AE reporting fields, severity grading, causality assessment
+19. **CRF Medical History Module** - Medical history, prior therapy, surgical history documentation
+20. **CRF Physical Examination Module** - Physical exam components, abnormal findings documentation
+21. **CRF Vital Signs Module** - Vital signs parameters, measurement procedures, equipment
+22. **CRF Concomitant Medications Module** - Medication tracking, prohibited drugs, drug interactions
+23. **CRF Death Module** - Death reporting procedures, cause determination, timeline
+24. **CRF Inclusion/Exclusion Module** - Eligibility checklist, screening procedures, verification
+
+#### **Assessment and Procedure CRF Modules** (Advanced Clinical Assessments)
+25. **CRF Laboratory Tests Module** - Lab parameters, reference ranges, testing frequency
+26. **CRF ECG Module** - ECG procedures, parameters, timing, interpretation requirements
+27. **CRF Imaging Studies Module** - Imaging modalities, frequency, assessment procedures
+28. **CRF Biomarker Collection Module** - Biomarker types, collection, storage, analysis methods
+29. **CRF Pharmacokinetics Module** - PK sampling, parameters, analysis methods
+30. **CRF Efficacy Assessments Module** - Efficacy methods, criteria, timing, procedures
+31. **CRF Response Evaluation Module** - Response criteria, progression, confirmation requirements
+32. **CRF Follow-up/Survival Module** - Follow-up schedule, survival endpoints, tracking
 
 ## 🛠️ Installation
 

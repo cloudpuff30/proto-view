@@ -1,0 +1,598 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 85,
+    "vector_db_stats": {
+      "total_chunks": 85,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.3435483870967742
+  },
+  "category_extractions": {
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": null,
+        "population_type": null,
+        "sample_size": null,
+        "health_status": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information on the required fields."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": null,
+        "age_requirements": null,
+        "performance_status": "ECOG Performance Status Scale and Karnofsky Performance Scale",
+        "prior_therapy": null,
+        "lab_requirements": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Performance Status Criteria"
+      ],
+      "agent_reasoning": "Only performance status requirements are mentioned"
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": "Phase 1, Phase 2"
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "The document mentions Phase 1 and Phase 2 studies but does not provide information on study type, randomization, blinding, or control group."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": "Percent tumor growth inhibition (TGI) calculated as ((1-(T / C)) * 100",
+        "endpoint_timing": "At the first measurement after the end of treatment",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Phase 2 and 3 Trials Utilizing an Agent under a CTEP IND: AdEERS Reporting Requirements for Adverse Events That Occur Within 30 Days",
+        "In Vivo Activity"
+      ],
+      "agent_reasoning": "The document provides information on the response criteria and endpoint timing, but does not provide clear information on the primary and secondary efficacy endpoints or biomarker-related efficacy endpoints."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": "35 evaluable patients",
+        "power_calculation": "90% power to detect a true response rate of at least 30%",
+        "primary_analysis": null,
+        "interim_analysis": "If no more than 1 response were observed among the initial 12 patients, the study would be terminated early and declared negative.",
+        "significance_level": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "STATISTICAL CONSIDERATIONS",
+        "12.1 Study Design/Endpoints",
+        "12.2 Sample Size/Accrual Rate"
+      ],
+      "agent_reasoning": "The sample size and power calculation are clearly stated. Interim analysis is also mentioned but primary analysis and significance level are not specified."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "50 mg once weekly",
+        "dose_escalation": "up to 1600 mg daily",
+        "administration_route": null,
+        "dosing_frequency": "continuous treatment, 4 weeks on/ 1 week off, 3 weeks on / 1 week off, and 1 week on/ 1 week off",
+        "dose_modifications": "400 mg bid was selected as the recommended dose for Phase 2"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "Starting dose, dose escalation, dosing frequency, and dose modifications were explicitly mentioned. Administration route was not found."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": [
+          "VEGFR-2",
+          "VEGFR-3",
+          "PDGFR-β",
+          "Flt-3",
+          "c-KIT",
+          "p38 α"
+        ],
+        "collection_timing": null,
+        "analytical_methods": null,
+        "biomarker_endpoints": null,
+        "correlative_studies": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "In Vivo Activity"
+      ],
+      "agent_reasoning": "Only types of biomarkers are mentioned."
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": null,
+        "stakeholder_involvement": null,
+        "protocol_analysis": null,
+        "schedule_assessment": null,
+        "key_data_points": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain information related to the CRF design process."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": [
+          "Patients with any history or evidence of a bleeding diathesis",
+          "Patients with known dihydropyrimidine dehydrogenase deficiency",
+          "Patients with known brain metastases",
+          "HIV-positive patients receiving combination anti-retroviral therapy",
+          "Any swallowing dysfunction leading to difficulty taking the investigational therapy or capecitabine"
+        ],
+        "medication_exclusions": [
+          "Patients may not have received prior chemotherapy",
+          "Prior treatment with BAY 43-9006 (sorafenib)",
+          "Patients on therapeutic anticoagulation with coumarins (e.g. warfarin)"
+        ],
+        "lab_exclusions": [
+          "Patients must have normal organ and marrow function as defined below"
+        ],
+        "pregnancy_exclusions": [
+          "women of child-bearing potential and men must agree to use adequate contraception",
+          "Should a woman become pregnant or suspect she is pregnant while participating in this study, she should inform her treating physician immediately",
+          "Because there is an unknown but potential risk for adverse events in nursing infants secondary to treatment of the mother with BAY 43-9006, breastfeeding should be discontinued if the mother is treated with BAY 43-9006"
+        ],
+        "other_exclusions": [
+          "Ability to understand and the willingness to sign a written informed consent document"
+        ]
+      },
+      "confidence": 0.95,
+      "source_sections": [
+        "3.1.8",
+        "3.1.9",
+        "3.2 Exclusion Criteria"
+      ],
+      "agent_reasoning": "The document clearly outlines the exclusion criteria under various categories"
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": null,
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": null,
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain any information related to the CRF safety modules."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": null,
+        "secondary_endpoints": null,
+        "quality_of_life": null,
+        "diagnostic_tests": null,
+        "baseline_measurements": null,
+        "efficacy_assessments": null,
+        "biomarker_collection": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "APPENDIX A"
+      ],
+      "agent_reasoning": "The provided context does not contain information related to any of the required fields."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "If a DLT is observed in 1 of 3 subjects, then a total of 6 subjects will complete 2 cycles prior to opening the next cohort. If <2 of the 6 subjects experience a DLT, dose escalation can continue. However, if ≥2 of 6 subjects experience a DLT, then the maximum tolerated dose (MTD) has been exceeded.",
+        "adr_reporting": null,
+        "safety_monitoring_frequency": null,
+        "stopping_rules": "If grade 4 neutropenia or thrombocytopenia develops in any given cycle, all therapy should be held with the exception of BAY 43-9006, which may be continued at current dose."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "6.4.2 Grade 4 Neutropenia/Thrombocytopenia",
+        "5. PHASE I DOSE"
+      ],
+      "agent_reasoning": "The context provides clear information on dose limiting toxicity and stopping rules, but lacks details on primary safety endpoint, ADR reporting, and safety monitoring frequency."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": null,
+        "site_centre_number": null,
+        "subject_identification": null,
+        "page_numbering": null,
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "Audits",
+        "Standard Language to Be Incorporated into All Protocols Involving Agent(s) Covered by a Clinical Trials Agreement (CTA) or a Cooperative Research and Development Agreement (CRADA)",
+        "Data Reporting",
+        "CTEP Multicenter Guidelines",
+        "Procedures for Central Patient Registration"
+      ],
+      "agent_reasoning": "The provided text does not contain information related to the required fields."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about any of the requested fields."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain information about CRF review approval."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": null,
+        "address_information": null,
+        "identification_fields": "Patient Identification (grant number, institution number, sequence number)",
+        "eligibility_demographics": null,
+        "stratification_factors": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "Procedures for Central Patient Registration"
+      ],
+      "agent_reasoning": "Only patient identification fields were mentioned"
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": null,
+        "family_history": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "11.2 Data Reporting",
+        "11.3 CTEP Multicenter Guidelines",
+        "Procedures for Central Patient Registration",
+        "Responsibility of the Protocol Chair"
+      ],
+      "agent_reasoning": "The provided text does not contain information related to the required fields."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": null,
+        "measurement_procedures": null,
+        "normal_ranges": null,
+        "measurement_frequency": null,
+        "equipment_requirements": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "Version 2.4, December 21, 2011¹"
+      ],
+      "agent_reasoning": "The provided context does not contain information about vital signs parameters, measurement procedures, normal ranges, measurement frequency, or equipment requirements."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "11.2 Data Reporting",
+        "11.3 CTEP Multicenter Guidelines",
+        "Procedures for Central Patient Registration",
+        "Responsibility of the Protocol Chair"
+      ],
+      "agent_reasoning": "The provided text does not contain information on death reporting, cause of death, autopsy requirements, death timeline, or related assessments."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The context does not provide any information about ECG procedures, parameters, timing, interpretation, or abnormalities."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": "Concurrent meds",
+        "prohibited_medications": null,
+        "dosing_information": null,
+        "medication_timing": "Wk 1 - Wk 12",
+        "drug_interactions": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Pre-Study",
+        "Wk 1",
+        "Wk 2",
+        "Wk 3",
+        "Wk 4",
+        "Wk 5",
+        "Wk 6",
+        "Wk 7",
+        "Wk 8",
+        "Wk 9",
+        "Wk 10",
+        "Wk 11",
+        "Wk 12",
+        "Off Study"
+      ],
+      "agent_reasoning": "Medication tracking and timing are mentioned in the table, but no specific information on prohibited medications, dosing information, or drug interactions is provided."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": null,
+        "abnormal_findings": [
+          "Blood bilirubin increased",
+          "Creatinine increased",
+          "INR increased",
+          "Lipase increased",
+          "Lymphocyte count decreased",
+          "Platelet count decreased",
+          "Serum amylase increased",
+          "Weight loss",
+          "White blood cell decreased",
+          "Anorexia",
+          "Hyperglycemia",
+          "Hypoalbuminemia",
+          "Hypocalcemia",
+          "Hyponatremia",
+          "Hypophosphatemia",
+          "Arthralgia",
+          "Back pain",
+          "Pain in extremity",
+          "Headache",
+          "Cough",
+          "Dyspnea",
+          "Alopecia",
+          "Dry skin"
+        ],
+        "examination_frequency": null,
+        "targeted_assessments": null,
+        "examination_standards": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Version 2.4, December 21, 2011¹"
+      ],
+      "agent_reasoning": "The document lists abnormal findings but does not provide information on the other fields."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": null,
+        "exclusion_checklist": null,
+        "eligibility_documentation": "The first page and the signature page of the Informed Consent will be sent via fax to the Coordinating Center as well as the eligibility criteria and a one page registration form.",
+        "screening_procedures": "Patients must be screened for eligibility and then registered with the Coordinating Center by calling 718 904-2730 or via fax to 718 822-0335.",
+        "eligibility_timeline": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Procedures for Central Patient Registration"
+      ],
+      "agent_reasoning": "The document provides information on eligibility documentation and screening procedures but does not provide information on inclusion and exclusion checklists or eligibility timeline."
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": null,
+        "collection_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain any information related to the Crf Biomarker Collection Module."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information on pharmacokinetic sampling, parameters, sample handling, analysis methods, or timing."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": [
+          "Blood bilirubin",
+          "Cholesterol",
+          "Creatinine",
+          "GGT",
+          "INR",
+          "bicarbonate, serum",
+          "Lipase",
+          "Lymphocyte count",
+          "Neutrophil count",
+          "Platelet count",
+          "Serum amylase",
+          "Weight",
+          "White blood cell",
+          "Anorexia",
+          "Hypercalcemia",
+          "Hyperglycemia",
+          "Hyperkalemia",
+          "Hypernatremia",
+          "Hyperuricemia",
+          "Hypoalbuminemia",
+          "Hypocalcemia",
+          "Hypoglycemia",
+          "Hypokalemia",
+          "Hyponatremia",
+          "Hypophosphatemia",
+          "Arthralgia",
+          "Back pain",
+          "Bone pain"
+        ],
+        "sample_collection": null,
+        "reference_ranges": null,
+        "lab_frequency": null,
+        "special_tests": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "APPENDIX A"
+      ],
+      "agent_reasoning": "List of laboratory parameters found but no information on sample collection, reference ranges, lab frequency, or special tests."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": "CT, MRI, x-ray, spiral CT scan, color photography",
+        "imaging_frequency": null,
+        "image_assessment": "Measurements should be taken and recorded in metric notation using a ruler or calipers. All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment. The same method of assessment and the same technique should be used to characterize each identified and reported lesion at baseline and during follow-up.",
+        "imaging_standards": "Response and progression will be evaluated in this study using the new international criteria proposed by the Response Evaluation Criteria in Solid Tumors (RECIST) Committee [JNCI 92(3):205-216, 2000].",
+        "image_review": "Final determination of response categorization will be determined by independent radiographic review."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "10.1.4 Non-target lesions",
+        "10.2 Guidelines for Evaluation of Measurable Disease",
+        "Definitions",
+        "10.1.1 Measurable disease"
+      ],
+      "agent_reasoning": "All fields except imaging frequency were found in the text."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": null,
+        "severity_grading": "The following table should be used for grading hand/foot syndrome: 1 - Numbness, dysesthesia/paresthesia, tingling, or painless swelling or erythema, Discomfort which does not disrupt normal activities; 2 - Painful erythema, with swelling, Discomfort which affects activities of daily living; 3 - Moist desquamation, ulceration, blistering, severe pain, Severe discomfort, unable to work or perform activities of daily living",
+        "causality_assessment": null,
+        "reporting_timelines": null,
+        "serious_ae_criteria": "If a patient develops gemcitabine-induced pulmonary toxicity with ≥ Grade 3 dyspnea, gemcitabine should be discontinued and further protocol therapy terminated. For any other grade 3 or 4 non-hematologic, drug-related toxicity not listed in Sections 6.2- 6.8, except for alopecia and isolated anemia, all therapy should be held and that cycle of therapy considered complete. If grade 4 mucositis or diarrhea develops in a given cycle, all therapy should be held and that cycle of therapy considered complete. If GI perforation occurs, the patient must be taken off therapy completely."
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "6.8 Pulmonary Toxicity",
+        "6.9 Unspecified Grade 3 or 4 Toxicities",
+        "6.10 Dose Modification for Obese Patients",
+        "6.6.3 Grade 4 mucositis and diarrhea",
+        "6.6.4 GI Perforation (NOS)",
+        "6.7 Skin Toxicity"
+      ],
+      "agent_reasoning": "Severity grading and serious AE criteria were found but other fields were not mentioned."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "The best overall response is the best response recorded from the start of the treatment until disease progression/recurrence (taking as reference for progressive disease the smallest measurements recorded since the treatment started). The patient's best response assignment will depend on the achievement of both measurement and confirmation criteria.",
+        "progression_criteria": "Patients with a global deterioration of health status requiring discontinuation of treatment without objective evidence of disease progression at that time should be classified as having 'symptomatic deterioration.'",
+        "response_confirmation": null,
+        "evaluation_schedule": null,
+        "assessment_documentation": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Definitions",
+        "10.1.1 Measurable disease",
+        "10.1.2 Non-measurable disease",
+        "10.1.3 Target lesions",
+        "10.3.3 Evaluation of best overall response"
+      ],
+      "agent_reasoning": "Only response categories and progression criteria were found in the text."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": "Target lesions should be selected on the basis of their size (lesions with the longest diameter) and their suitability for accurate repeated measurements (either by imaging techniques or clinically). A sum of the longest diameter (LD) for all target lesions will be calculated and reported as the baseline sum LD. The baseline sum LD will be used as reference by which to characterize the objective tumor response.",
+        "response_criteria": null,
+        "assessment_timing": "All baseline evaluations should be performed as closely as possible to the beginning of treatment and never more than 4 weeks before the beginning of the treatment.",
+        "measurement_procedures": "All measurements should be taken and recorded in metric notation using a ruler or calipers.",
+        "assessment_standards": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "12.1 Study Design/Endpoints",
+        "12.4 Analysis of Secondary Endpoints",
+        "10.1.4 Non-target lesions",
+        "10.2 Guidelines for Evaluation of Measurable Disease"
+      ],
+      "agent_reasoning": "Some fields are not explicitly mentioned in the context."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": "Subjects who continue on BAY 43-9006 alone will continue with weekly follow up until resolution of toxicities attributable to chemotherapy (gemcitabine and capecitabine) to ≤ Gr 1. Following resolution of chemotherapy-atributable toxicities to ≤ Gr 1, investigators may elect to lengthen the interval between study visits to a maximum of 4 weeks provided that study drugattributable non-hematologic toxicities are stable at Gr ≤ 1. Other study procedures should continue, but for those subjects on single-agent sorafenib with disease control past 12 cycles and non-hematologic toxicities stable at Gr ≤ 1, study procedures may be performed every 4 weeks. Radiographic evaluation should continue every 3 cycles",
+        "survival_endpoints": null,
+        "follow_up_assessments": "Radiographic evaluation",
+        "contact_procedures": "Registration will be done centrally by the Phase II Coordinating Center. Patients must be screened for eligibility and then registered with the Coordinating Center by calling 718 904-2730 or via fax to 718 822-0335.",
+        "data_collection": "This study will be monitored by the Clinical Data Update System (CDUS) version 3.0. Cumulative CDUS data will be submitted quarterly to CTEP by electronic means. Reports are due January 31, April 30, July 31, and October 31."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "Document sections"
+      ],
+      "agent_reasoning": "Most of the fields were found in the text, but survival endpoints were not mentioned."
+    }
+  }
+}

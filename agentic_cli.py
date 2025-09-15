@@ -28,7 +28,31 @@ def list_available_categories():
         "dosing_regimen": "Drug dosing, administration schedule",
         "safety_monitoring": "Safety assessments, monitoring plans",
         "statistical_analysis": "Statistical methods, sample size",
-        "biomarkers": "Biomarker assessments, correlative studies"
+        "biomarkers": "Biomarker assessments, correlative studies",
+        "crf_header_information": "Study/site/subject identification, case book structure",
+        "crf_safety_modules": "Demographics, adverse events, medical history, vital signs",
+        "crf_efficacy_modules": "Primary/secondary endpoints, QOL, diagnostic tests",
+        "crf_design_process": "Design team, workflow, protocol analysis, key data points",
+        "crf_template_library": "Internal/EDC templates, standardization, customization",
+        "crf_review_approval": "Stakeholder review, comment incorporation, final approval",
+
+        "crf_demographic_module": "Demographic data fields, address, identification",
+        "crf_adverse_events_module": "AE reporting fields, severity grading, causality",
+        "crf_medical_history_module": "Medical history, prior therapy, surgical history",
+        "crf_physical_examination_module": "Physical exam components, abnormal findings",
+        "crf_vital_signs_module": "Vital signs parameters, measurement procedures",
+        "crf_concomitant_medications_module": "Medication tracking, prohibited drugs",
+        "crf_death_module": "Death reporting procedures, cause determination",
+        "crf_inclusion_exclusion_module": "Eligibility checklist, screening procedures",
+
+        "crf_laboratory_tests_module": "Lab tests, parameters, reference ranges, frequency",
+        "crf_ecg_module": "ECG procedures, parameters, timing, interpretation",
+        "crf_imaging_studies_module": "Imaging modalities, frequency, assessment procedures",
+        "crf_biomarker_collection_module": "Biomarker types, collection, storage, analysis",
+        "crf_pharmacokinetics_module": "PK sampling, parameters, analysis methods",
+        "crf_efficacy_assessments_module": "Efficacy methods, criteria, timing, procedures",
+        "crf_response_evaluation_module": "Response criteria, progression, confirmation",
+        "crf_follow_up_survival_module": "Follow-up schedule, survival endpoints, tracking"
     }
     
     for i, (category, description) in enumerate(category_descriptions.items(), 1):
@@ -66,8 +90,11 @@ def display_results_summary(results: dict):
     if "extraction_metadata" in results:
         metadata = results["extraction_metadata"]
         print(f"System Type: {metadata.get('system_type', 'basic')}")
-        print(f"Categories: {len(metadata.get('categories_found', []))}")
+        processed_cats = metadata.get('categories_processed', [])
+        print(f"Categories Processed: {len(processed_cats)}")
         print(f"Overall Confidence: {metadata.get('overall_confidence', 0.0):.2f}")
+        if len(processed_cats) > 8:
+            print(f"Categories: {', '.join(processed_cats[:8])}... (+{len(processed_cats)-8} more)")
     
     # Show category results
     if "category_extractions" in results:

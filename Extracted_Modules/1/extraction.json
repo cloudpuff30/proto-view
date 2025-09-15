@@ -1,0 +1,557 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 58,
+    "vector_db_stats": {
+      "total_chunks": 58,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.4048387096774193
+  },
+  "category_extractions": {
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information about the study design."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": null,
+        "significance_level": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The context does not provide information on the required fields."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Active infections requiring antibiotics",
+        "medication_exclusions": null,
+        "lab_exclusions": null,
+        "pregnancy_exclusions": "Pregnant or lactating women",
+        "other_exclusions": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "6.3 Subject Exclusion Criteria"
+      ],
+      "agent_reasoning": "Medical and pregnancy exclusions are clearly stated"
+    },
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": "Not pregnant or lactating",
+        "population_type": "Patients with adequate organ and marrow function",
+        "sample_size": null,
+        "health_status": "Patients with primarily blood or marrow based disease, evaluable patients will be eligible"
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Phase I eligibility criteria",
+        "Phase II eligibility criteria",
+        "6.3 Subject Exclusion Criteria"
+      ],
+      "agent_reasoning": "No clear information on age range, sample size. Gender and health status are mentioned but not explicitly."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": "Response and progression of disease will be evaluated in this study using a modification of the international criteria proposed by the Cheson et al. [29].",
+        "endpoint_timing": null,
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "12.0 CRITERIA FOR THERAPEUTIC RESPONSE/OUTCOME ASSESSMENT"
+      ],
+      "agent_reasoning": "Only response criteria is mentioned in the context."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_timing": null,
+        "analytical_methods": null,
+        "biomarker_endpoints": null,
+        "correlative_studies": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The document does not provide information on biomarkers."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": null,
+        "site_centre_number": null,
+        "subject_identification": "MSKCC Clinical Research Database (CRDB) patient number",
+        "page_numbering": null,
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "16.1 Quality Assurance",
+        "16.2 Data and Safety Monitoring",
+        "15.3 Protocol Patient Number",
+        "15.4 Randomization"
+      ],
+      "agent_reasoning": "Only subject identification information was found in the text."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "4 mg/m^2/day",
+        "dose_escalation": "Dose escalation follows a scheme where the next patient can be treated at the next higher dose level if 0 of 1 subjects experience DLT. If 1 of 1 subjects experience DLT, the trial converts to standard titration with this dose level and enrolls 2 more subjects at this dose level. In standard titration, if 0 of 3 subjects experience DLT, the next cohort of 3 subjects is treated at the next higher dose level. If 1 of 3 subjects experience DLT, 3 more subjects are treated at that same dose level. If 2 or more of 3 subjects experience DLT, dose escalation stops and the dose level is considered the Maximum Administered Dose (MAD).",
+        "administration_route": null,
+        "dosing_frequency": "5 consecutive days",
+        "dose_modifications": "Dose modifications are based on the number of subjects experiencing DLT at a given dose level. If 2 or more of 3 subjects experience DLT, dose escalation stops and the dose level is considered the Maximum Administered Dose (MAD)."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "Starting dose, dose escalation, dosing frequency, and dose modifications were clearly mentioned. Administration route was not found."
+    },
+    "adverse_events": {
+      "fields": {
+        "primary_safety_endpoint": null,
+        "dose_limiting_toxicity": "If only three patients were treated at a dose level under consideration as the MTD, then up to three additional patients will be accrued. If no more than one of the six patients at that dose level experience DLT, then that dose level will be confirmed as the MTD. If two or more patients in that cohort experience DLT, then the previous dose level will be studied in the same fashion.",
+        "adr_reporting": "For all SAEs occurring during the study, within 30 days of the last administration of study drug, or prior to alternative therapy (whichever occurs first), the investigator must submit follow-up reports to Genzyme regarding the patient's subsequent course until the SAE has subsided, or until the condition stabilizes (in the case of persistent impairment), the patient receives alternative treatment, or the patient dies.",
+        "safety_monitoring_frequency": null,
+        "stopping_rules": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "4. An explanation of how the SAE was handled",
+        "11.4 SAE Followup",
+        "12.0 CRITERIA FOR THERAPEUTIC RESPONSE/OUTCOME ASSESSMENT",
+        "Accelerated Titration"
+      ],
+      "agent_reasoning": "The document provides clear information on dose limiting toxicity and adverse drug reaction reporting but does not provide information on primary safety endpoint, safety monitoring frequency, and stopping rules."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": null,
+        "secondary_endpoints": null,
+        "quality_of_life": null,
+        "diagnostic_tests": "PET, CT, MRI, x-ray",
+        "baseline_measurements": null,
+        "efficacy_assessments": "Response and progression of disease will be evaluated in this study using a modification of the international criteria proposed by the Cheson et al.",
+        "biomarker_collection": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "12.1.1 Measurable disease",
+        "12.0 CRITERIA FOR THERAPEUTIC RESPONSE/OUTCOME ASSESSMENT"
+      ],
+      "agent_reasoning": "Only diagnostic tests and efficacy assessments are mentioned in the context"
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": null,
+        "design_workflow": null,
+        "stakeholder_involvement": "Data managers at each site, the study team",
+        "protocol_analysis": null,
+        "schedule_assessment": "Weekly registration reports, routine data quality reports, random-sample data quality and protocol compliance audits",
+        "key_data_points": "Patient accruals, completeness of registration data, missing data, inconsistencies, accrual rates, extext and accuracy of evaluations and follow-up"
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "16.1 Quality Assurance",
+        "16.2 Data and Safety Monitoring",
+        "15.3 Protocol Patient Number",
+        "15.4 Randomization"
+      ],
+      "agent_reasoning": "Details about stakeholder involvement and schedule assessment are present, but information about design team structure, design workflow, protocol analysis, and key data points is not explicitly mentioned."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": null,
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information on CRF review approval."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain any information related to the CRF template library."
+    },
+    "crf_safety_modules": {
+      "fields": {
+        "demographic_module": null,
+        "adverse_events_module": null,
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": null,
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information on any of the specified CRF safety modules."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients must have evaluable disease. For the phase II portion of the trial, patients must have measurable disease defined as any nodal site or mass lesion ≥ 1.5 cm in longest transverse diameter on physical exam or computed tomography scan or a measurable extranodal site >1 cm. For patients with primarily blood or marrow based disease, evaluable patients will be eligible.",
+        "age_requirements": null,
+        "performance_status": null,
+        "prior_therapy": null,
+        "lab_requirements": "Phase I eligibility criteria: Absolute neutrophil count ≥ 1,500/uL, Platelets ≥ 100,000/uL, Serum creatinine ≤ 1.0 mg/dL or estimated GFR > 60 mL/min, Total bilirubin ≤ 2.0 X normal institutional limits, AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal. Phase II eligibility criteria: Absolute neutrophil count ≥ 500/uL, Platelets ≥ 50,000/uL, Serum creatinine < 2.0 mg/dL, Total bilirubin ≤ 2.0 X normal institutional limits, AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal."
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "12.2.2 Complete Remission/unconfirmed (CRU)",
+        "12.2.3 Partial Remission (PR)",
+        "Phase I eligibility criteria",
+        "Phase II eligibility criteria"
+      ],
+      "agent_reasoning": "The disease requirements and lab requirements are clearly stated in the context. However, there is no mention of age requirements, performance status, or prior therapy."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information related to the Crf Death Module fields."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": null,
+        "measurement_procedures": null,
+        "normal_ranges": null,
+        "measurement_frequency": null,
+        "equipment_requirements": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain information related to the Crf Vital Signs Module."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": null,
+        "address_information": "Memorial Sloan-Kettering Cancer Center\nClinical Trials Office\nHanna Weissbrot\n633 Third Avenue - 15th floor\nNew York, NY 10017\nweissbrh@mskcc.org",
+        "identification_fields": [
+          "Registering Individual [Last, First Name]",
+          "Patient's Full Name [Last, First Name]",
+          "Patient MRN"
+        ],
+        "eligibility_demographics": null,
+        "stratification_factors": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "16.2 Data and Safety Monitoring",
+        "15.3 Protocol Patient Number"
+      ],
+      "agent_reasoning": "Address information and some identification fields are present but no specific demographic fields, eligibility demographics or stratification factors are mentioned."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": "Relevant history and physical exam",
+        "prior_therapy_tracking": null,
+        "surgical_history": null,
+        "concurrent_conditions": "New York Heart Association class III/IV congestive heart failure, Patients seropositive for infection with Human Immunodeficiency virus (HIV-1), Concurrent active malignancy requiring therapy (other than a synchronous T/NKcell NHL), Receipt of systemic corticosteroids within 7 days of study treatment, Other serious or life-threatening condition(s)",
+        "family_history": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.0 RECRUITMENT PLAN",
+        "8.1 PRETREATMENT EVALUATION"
+      ],
+      "agent_reasoning": "Relevant medical history and concurrent conditions were found in the text, but no information about prior therapy tracking, surgical history, or family history was provided."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": [
+          "height",
+          "weight",
+          "vitals",
+          "ECOG"
+        ],
+        "abnormal_findings": null,
+        "examination_frequency": "Baseline, every cycle, off study",
+        "targeted_assessments": null,
+        "examination_standards": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "DATA COLLECTION FORM SCHEDULE"
+      ],
+      "agent_reasoning": "Physical examination components and frequency are mentioned in the data collection form schedule. No information about abnormal findings, targeted assessments, or examination standards."
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The document does not contain any information related to ECG."
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": null,
+        "collection_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about biomarker collection module is provided in the text."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": null,
+        "sample_handling": null,
+        "pk_analysis": null,
+        "pk_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information related to pharmacokinetics found in the provided context."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": [
+          "Chest Xray",
+          "Tumor imaging",
+          "Echo or MUGA",
+          "EKG"
+        ],
+        "imaging_frequency": null,
+        "image_assessment": null,
+        "imaging_standards": null,
+        "image_review": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "16.1 Quality Assurance",
+        "16.2 Data and Safety Monitoring"
+      ],
+      "agent_reasoning": "Imaging modalities are mentioned but no information about frequency, assessment, standards, or review is provided."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": null,
+        "prohibited_medications": null,
+        "dosing_information": "PCP prophylaxis will begin with the first cycle of chemotherapy. - Acyclovir 400 mg po bid or the renally adjusted equivalent will be administered as prophylaxis against Herpes Zoster. It will begin with the first cycle of chemotherapy. - Darbepoietin or erythropoietin may be administered as per hospital policy. Discontinuation of either of these medications or increasing the dose is based on standard dose and response criteria. - Growth colony stimulation factor should be administered beginning 24-72 hours after the conclusion of each 3 day treatment cycle. The type and dose of the growth colony stimulation factor will be determined as per hospital policy.",
+        "medication_timing": "PCP prophylaxis will begin with the first cycle of chemotherapy. - Acyclovir 400 mg po bid or the renally adjusted equivalent will be administered as prophylaxis against Herpes Zoster. It will begin with the first cycle of chemotherapy. - Darbepoietin or erythropoietin may be administered as per hospital policy. Discontinuation of either of these medications or increasing the dose is based on standard dose and response criteria. - Growth colony stimulation factor should be administered beginning 24-72 hours after the conclusion of each 3 day treatment cycle. The type and dose of the growth colony stimulation factor will be determined as per hospital policy.",
+        "drug_interactions": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "9.5 Re-treatment criteria"
+      ],
+      "agent_reasoning": "Found information on dosing and medication timing but not on tracking, prohibited medications or drug interactions."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": [
+          "A description of the SAE",
+          "An explanation of how the SAE was handled",
+          "A description of the subject's condition",
+          "Indication if the subject remains on the study",
+          "Indication if the event is considered related to the treatment (drug, device, intervention)",
+          "Indication if an amendment will need to be made to the protocol and/or consent form as a result of the SAE",
+          "Name of the site and person reporting the event"
+        ],
+        "severity_grading": null,
+        "causality_assessment": "Indication if the event is considered related to the treatment (drug, device, intervention)",
+        "reporting_timelines": "For all SAEs occurring during the study, within 30 days of the last administration of study drug, or prior to alternative therapy (whichever occurs first), the investigator must submit follow-up reports to Genzyme regarding the patient's subsequent course until the SAE has subsided, or until the condition stabilizes (in the case of persistent impairment), the patient receives alternative treatment, or the patient dies.",
+        "serious_ae_criteria": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "4. An explanation of how the SAE was handled",
+        "5. A description of the subject's condition",
+        "6. Indication if the subject remains on the study",
+        "7. Indication if the event is considered related to the treatment (drug, device, intervention)",
+        "8. Indication if an amendment will need to be made to the protocol and/or consent form as a result of the SAE",
+        "9. Name of the site and person reporting the event",
+        "11.4 SAE Followup",
+        "12.0 CRITERIA FOR THERAPEUTIC RESPONSE/OUTCOME ASSESSMENT"
+      ],
+      "agent_reasoning": "The document provides clear information on AE reporting fields and timelines, and some information on causality assessment. However, it does not provide clear information on severity grading or serious AE criteria."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": "Response and progression of disease will be evaluated in this study using a modification of the international criteria proposed by the Cheson et al.",
+        "response_criteria": "Measurable lesions are defined as those that can be accurately measured in at least one dimension (longest diameter to be recorded) as ≥ 15 mm with conventional techniques (PET, CT, MRI, x-ray). All tumor measurements must be recorded in millimeters (or decimal fractions of centimeters).",
+        "assessment_timing": null,
+        "measurement_procedures": "Measurable lesions are defined as those that can be accurately measured in at least one dimension (longest diameter to be recorded) as ≥ 15 mm with conventional techniques (PET, CT, MRI, x-ray). All tumor measurements must be recorded in millimeters (or decimal fractions of centimeters).",
+        "assessment_standards": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "12.0 CRITERIA FOR THERAPEUTIC RESPONSE/OUTCOME ASSESSMENT",
+        "12.1.1 Measurable disease"
+      ],
+      "agent_reasoning": "The document provides information on assessment methods and measurement procedures, but does not provide clear information on assessment timing or standards."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": [
+          "Absolute neutrophil count",
+          "Platelets",
+          "Serum creatinine",
+          "Total bilirubin",
+          "AST (SGOT)/ALT (SGPT)",
+          "Cbc with differential",
+          "Serum chemistry",
+          "LDH",
+          "Coagulation profile",
+          "urinalysis",
+          "Beta-HCG",
+          "Viral serologies",
+          "EKG",
+          "Echo or MUGA",
+          "Chest Xray",
+          "Tumor imaging",
+          "Bone marrow biopsy"
+        ],
+        "sample_collection": null,
+        "reference_ranges": [
+          "Absolute neutrophil count ≥ 1,500/uL",
+          "Platelets ≥ 100,000/uL",
+          "Serum creatinine ≤ 1.0 mg/dL or estimated GFR > 60 mL/min",
+          "Total bilirubin ≤ 2.0 X normal institutional limits",
+          "AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal",
+          "Absolute neutrophil count ≥ 500/uL",
+          "Platelets ≥ 50,000/uL",
+          "Serum creatinine < 2.0 mg/dL",
+          "Total bilirubin ≤ 2.0 X normal institutional limits",
+          "AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal"
+        ],
+        "lab_frequency": null,
+        "special_tests": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Context from relevant document sections"
+      ],
+      "agent_reasoning": "Extracted laboratory parameters and reference ranges from the context. Sample collection, lab frequency, and special tests information not found."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": "Following each course of clofarabine (every 2 cycles); End of study; Following 2 cycles of clofarabine; Following 4 cycles of clofarabine",
+        "survival_endpoints": null,
+        "follow_up_assessments": "CT scan of chest/abdomen/pelvis; CT scan or MRI of relevant extranodal sites not included in the CT of the chest/abdomen/pelvis; PET scan; Bone Marrow biopsy; Echocardiogram",
+        "contact_procedures": null,
+        "data_collection": "For all SAEs occurring during the study, within 30 days of the last administration of study drug, or prior to alternative therapy, the investigator must submit follow-up reports to Genzyme regarding the patient's subsequent course until the SAE has subsided, or until the condition stabilizes, the patient receives alternative treatment, or the patient dies"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "9.6 Interim Laboratory Evaluation",
+        "9.7 Restaging",
+        "9.7 Treatment beyond 2 cycles",
+        "SAE Followup"
+      ],
+      "agent_reasoning": "Follow-up schedule and assessments are clearly mentioned. Data collection procedures are also mentioned but not survival endpoints and contact procedures."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": "Phase I eligibility criteria: Absolute neutrophil count ≥ 1,500/uL, Platelets ≥ 100,000/uL, Serum creatinine ≤ 1.0 mg/dL or estimated GFR > 60 mL/min, Total bilirubin ≤ 2.0 X normal institutional limits, AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal. Phase II eligibility criteria: Absolute neutrophil count ≥ 500/uL, Platelets ≥ 50,000/uL, Serum creatinine < 2.0 mg/dL, Total bilirubin ≤ 2.0 X normal institutional limits, AST (SGOT)/ALT (SGPT) ≤ 2.5 X institutional upper limit of normal.",
+        "exclusion_checklist": "Active infections requiring antibiotics, Pregnant or lactating women, New York Heart Association class III/IV congestive heart failure, Patients seropositive for infection with Human Immunodeficiency virus (HIV-1), Concurrent active malignancy requiring therapy, Receipt of systemic corticosteroids within 7 days of study treatment.",
+        "eligibility_documentation": "copies of source documentation confirming eligibility for patients enrolling at outside institutions must be provided to the MSKCC CTO registrar at the time of registration",
+        "screening_procedures": "Potential research subjects will be identified by a member of the patient's treatment team, the protocol investigator, or research team at Memorial Sloan-Kettering Cancer Center (MSKCCLead Center), University of Rochester Medical Center, and The Cleveland Clinic.",
+        "eligibility_timeline": null
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "Phase I eligibility criteria",
+        "Phase II eligibility criteria",
+        "6.3 Subject Exclusion Criteria",
+        "7.0 RECRUITMENT PLAN"
+      ],
+      "agent_reasoning": "Extracted information for inclusion and exclusion criteria, eligibility documentation, and screening procedures. No clear timeline for eligibility assessment was found."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "Complete Remission/unconfirmed (CRU): Patients meeting the above criteria for CR with the following exceptions: - Residual node mass of >1.5 cm in GTD regressed by >75 % in SPD - Individual nodes previously confluent regressed by >75 % in SPD - Indeterminate bone marrow (increased number or size of lymphoid aggregates without cytologic or architectural atypia.). Partial Remission (PR): - ≥ 50 % decrease in SPD of the six largest dominant nodes/nodal masses. - No increase in size of other nodes, liver or spleen. - Splenic and hepatic nodes regressed at least 50 % in SPD - No new sites of disease. - Bone marrow and organs other than the spleen and liver cannot be considered for evaluation for PR because involvement at these sites is considered evaluable but not measurable. PET negative Partial Remission (PET- PR): - Patient meets above criteria for PR with resolution of previous PET positive lesions. Stable Disease (SD): - Patients who have achieved less than a partial remission but who have not developed findings consistent with progressive disease. Progressive Disease (PD): - In patients previously CR, Cru, PR or SD.",
+        "progression_criteria": "Progressive Disease (PD): - In patients previously CR, Cru, PR or SD.",
+        "response_confirmation": null,
+        "evaluation_schedule": null,
+        "assessment_documentation": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "12.2.2 Complete Remission/unconfirmed (CRU):",
+        "12.2.3 Partial Remission (PR)",
+        "12.2.4 PET negative Partial Remission (PET- PR)",
+        "12.2.4 Stable Disease (SD)",
+        "12.2.5 Progressive Disease (PD)"
+      ],
+      "agent_reasoning": "Response categories and progression criteria are clearly defined. Other fields are not mentioned."
+    }
+  }
+}

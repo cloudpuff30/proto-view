@@ -13,101 +13,530 @@
       "efficacy_endpoints",
       "inclusion_criteria",
       "exclusion_criteria",
-      "study_design"
+      "study_design",
+      "dosing_regimen",
+      "statistical_analysis",
+      "biomarkers",
+      "crf_header_information",
+      "crf_safety_modules",
+      "crf_efficacy_modules",
+      "crf_design_process",
+      "crf_template_library",
+      "crf_review_approval",
+      "crf_demographic_module",
+      "crf_adverse_events_module",
+      "crf_medical_history_module",
+      "crf_physical_examination_module",
+      "crf_vital_signs_module",
+      "crf_concomitant_medications_module",
+      "crf_death_module",
+      "crf_inclusion_exclusion_module",
+      "crf_laboratory_tests_module",
+      "crf_ecg_module",
+      "crf_imaging_studies_module",
+      "crf_biomarker_collection_module",
+      "crf_pharmacokinetics_module",
+      "crf_efficacy_assessments_module",
+      "crf_response_evaluation_module",
+      "crf_follow_up_survival_module"
     ],
     "extraction_approach": "parallel",
-    "overall_confidence": 0.6666666666666666
+    "overall_confidence": 0.5
   },
   "category_extractions": {
-    "demographics": {
+    "statistical_analysis": {
       "fields": {
-        "age_range": "<65 years",
-        "gender": null,
-        "population_type": "Patients with glioblastoma multiforme",
         "sample_size": "32",
-        "health_status": "Newly diagnosed patients with glioblastoma multiforme"
+        "power_calculation": "0.95",
+        "primary_analysis": "estimate the response rate and provide the associated $95 \\%$ confidence interval",
+        "interim_analysis": null,
+        "significance_level": "0.18"
       },
-      "confidence": 0.7,
+      "confidence": 0.85,
       "source_sections": [
         "Page 47",
-        "Page 61"
+        "Page 46"
       ],
-      "agent_reasoning": "The age range is mentioned as '<65 years' in the context. The population type is specified as 'Patients with glioblastoma multiforme'. The sample size is mentioned as '32'. The health status is mentioned as 'Newly diagnosed patients with glioblastoma multiforme'. However, the gender is not specified in the context."
-    },
-    "efficacy_endpoints": {
-      "fields": {
-        "primary_efficacy_endpoint": "objective response rate as determined by radiology review",
-        "secondary_endpoints": "response duration and progression-free survival",
-        "response_criteria": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
-        "endpoint_timing": "repeat studies that should be performed no less than 4 weeks after the criteria for response are first met",
-        "biomarker_endpoints": null
-      },
-      "confidence": 0.9,
-      "source_sections": [
-        "6 Efficacy assessments",
-        "6.1 Criteria for response",
-        "6.3 Confirmation Measurement/Duration of Response"
-      ],
-      "agent_reasoning": "The primary and secondary efficacy endpoints were clearly stated in the text. The response criteria were also explicitly mentioned as the RECIST guidelines. The timing for the endpoints was mentioned in the context of confirming a response. However, there was no clear mention of biomarker-related efficacy endpoints."
+      "agent_reasoning": "Most of the information was clearly stated in the text."
     },
     "study_design": {
       "fields": {
-        "study_type": "Two-stage design",
+        "study_type": null,
         "randomization": null,
         "blinding": null,
         "control_group": null,
-        "study_phases": "Two stages, with 17 patients in the first stage and 15 patients in the second stage"
+        "study_phases": "First stage with 17 patients, second stage with additional 15 patients"
       },
       "confidence": 0.5,
       "source_sections": [
-        "Context from relevant document sections"
+        "Page 47",
+        "Page 46"
       ],
-      "agent_reasoning": "The document provides information about the study type and study phases. However, it does not provide clear information about randomization, blinding, or control group."
+      "agent_reasoning": "Only the study phases could be extracted from the text"
+    },
+    "demographics": {
+      "fields": {
+        "age_range": null,
+        "gender": null,
+        "population_type": null,
+        "sample_size": "32",
+        "health_status": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "The proposed design is based on the following criteria:"
+      ],
+      "agent_reasoning": "Only sample size is mentioned in the document."
     },
     "inclusion_criteria": {
       "fields": {
-        "disease_requirements": "Patients with poorly differentiated neuroendocrine carcinoma, high-grade neuroendocrine carcinoma, adenocarcinoid, goblet cell carcinoid, and small cell carcinoma are not eligible. Patients must have at least one measurable site of disease according to RECIST criteria that has not been previously irradiated. If the patient has had previous radiation, chemoembolization, or cryotherapy to the marker lesion(s), there must be evidence of progression since the radiation.",
-        "age_requirements": "Age ≥ 18 years.",
-        "performance_status": "ECOG performance status ≤ 2.",
-        "prior_therapy": "Minimum of two weeks since any major surgery, completion of radiation, or completion of all prior systemic anticancer therapy (adequately recovered from the acute toxicities of any prior therapy). Prior treatment with chemotherapy is allowed, with the exception of prior treatment with temozolomide or dacarbazine. No prior therapy with RAD001 or any other mTOR inhibitor.",
-        "lab_requirements": "Adequate bone marrow function as shown by: ANC ≥ 1.5 x 10^9 / L, Platelets ≥ 100 x 10^9 / L, Hgb>9 g / dL. Adequate liver function as shown by: serum bilirubin ≤ 1.5 x upper limit of normal (ULN), and serum transaminases activity ≤ 3 x ULN, with the exception of serum transaminases ( <5 x ULN) if the patient has liver metastases. Adequate renal function as shown by serum creatinine ≤ 1.5 x ULN. Fasting serum cholesterol ≤ 300 mg / dL OR ≤ 7.75 mmol / L AND fasting triglycerides ≤ 2.5 x ULN."
+        "disease_requirements": null,
+        "age_requirements": null,
+        "performance_status": "Performance status will be assessed using the Eastern Cooperative Oncology Group (ECOG) perfomance status scale",
+        "prior_therapy": "Prior treatment with any investigational drug within the preceding 4 weeks",
+        "lab_requirements": "Fasting serum cholesterol ≤ 300 mg / dL OR ≤ 7.75 mmol / L AND fasting triglycerides ≤ 2.5 x ULN. In cases where one or both of these thresholds are exceeded, the patient can only be included after initiation of appropriate lipid lowering medication"
       },
-      "confidence": 1.0,
+      "confidence": 0.9,
       "source_sections": [
-        "Context from relevant document sections"
+        "7.3.5 Performance status",
+        "Page 45",
+        "Page 20"
       ],
-      "agent_reasoning": "All the required fields were clearly mentioned in the provided context."
+      "agent_reasoning": "All the information was explicitly stated in the text except for disease and age requirements"
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": [
+          "response duration",
+          "progression-free survival"
+        ],
+        "response_criteria": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
+        "endpoint_timing": null,
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Important secondary endpoints are response duration and progression-free survival. 6.1 Criteria for response",
+        "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines will be employed in this study."
+      ],
+      "agent_reasoning": "Secondary endpoints and response criteria are clearly mentioned. Other fields are not found in the context."
+    },
+    "biomarkers": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_timing": null,
+        "analytical_methods": null,
+        "biomarker_endpoints": null,
+        "correlative_studies": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain any information related to biomarkers."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "5 mg daily for RAD001 - Cohort 1, 10 mg daily for RAD001 - Cohort 2, 150 mg/m^2 daily for Temozolomide",
+        "dose_escalation": null,
+        "administration_route": null,
+        "dosing_frequency": "Continuous for RAD001, Days 1-7; 15-21 for Temozolomide",
+        "dose_modifications": "Dose reductions for hematologic toxicity, when grade 3 toxicities occurred, RAD001 was held until toxicity resolved to grade 1, and RAD001 was resumed at the initial dose of 5 mg per day"
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "Page 23",
+        "Page 24"
+      ],
+      "agent_reasoning": "The document provides clear information on starting doses, dosing frequency, and dose modifications, but does not provide information on dose escalation or administration route."
+    },
+    "crf_header_information": {
+      "fields": {
+        "study_number": null,
+        "site_centre_number": null,
+        "subject_identification": null,
+        "page_numbering": null,
+        "case_book_structure": null,
+        "visit_identification": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "The proposed design is based on the following criteria",
+        "10.2 Statistical analysis",
+        "11.1 General Guidelines for DF/HCC and DF/PCC Institutions",
+        "3.1 Organizational Structure"
+      ],
+      "agent_reasoning": "The provided text does not contain information related to any of the required fields."
     },
     "adverse_events": {
       "fields": {
         "primary_safety_endpoint": null,
-        "dose_limiting_toxicity": "Dose limiting toxicity is defined as drug-related toxicity according to the NCI CTCAE v3.0 during the first cycle of treatment leading to the following: - Grade 3 or higher non-hematologic toxicity (excluding nausea and/or vomiting). - Grade 3 or higher nausea/vomiting uncontrolled by aggressive antiemetic support. - Grade 3 or higher neutropenia or thrombocytopenia failing to revert to grade ≤ 2 (level at which cytotoxic treatment is permitted) in three weeks - Febrile neutropenia - Inability of the patient to take >75 % of the planned chemotherapy dose during the treatment period.",
-        "adr_reporting": "Information about all adverse events, whether volunteered by the subject, discovered by investigator questioning, or detected through physical examination, laboratory test or other means, will be collected and recorded and followed as appropriate. An adverse event is the appearance or worsening of any undesirable sign, symptom, or medical condition occurring after starting the study drug even if the event is not considered to be related to study drug.",
-        "safety_monitoring_frequency": "Safety assessments will consist of monitoring and recording all adverse events and serious adverse events, the regular monitoring of hematology, blood chemistry and urine values, regular measurement of vital signs and the performance of physical examinations. These assessments should be performed within ±2 days of the scheduled day of assessment except for adverse events that will be evaluated continuously through the study.",
-        "stopping_rules": "If a DLT is observed in 2 or more of the first 3 patients or of the total 6 patients during Cycle 1 of treatment, accrual to the trial will be suspended pending review of the events and revision of the protocol."
+        "dose_limiting_toxicity": "The maximum tolerated dose (MTD) is defined as the highest dose level at which less than $33 \\%$ of the patients experience a DLT. If a DLT is observed in 2 or more of the first 3 patients or of the total 6 patients in a dose level during cycle 1 of treatment, that dose level will be considered to be above the maximum tolerated dose (MTD). The dose one level lower will be declared as the MTD, if a DLT is observed in 1 or less patient of the total 6 patients in the dose level. If 2 or more patients have experienced a DLT at the first dose level, the investigator, medical monitor, and Sponsor may discuss to add a dose level at $50 \\%$ of the first level.",
+        "adr_reporting": "Adverse Event Report Form | Within 10 days of the last day of the cycle",
+        "safety_monitoring_frequency": null,
+        "stopping_rules": null
       },
-      "confidence": 0.9,
+      "confidence": 0.6,
       "source_sections": [
-        "Page 18",
-        "Page 42",
-        "Page 46",
-        "Page 95"
+        "Clinically significant treatment related toxicity",
+        "Page 49"
       ],
-      "agent_reasoning": "The document provides clear definitions and procedures for dose limiting toxicity, adverse drug reaction reporting, safety monitoring frequency, and stopping rules. However, it does not specify a primary safety endpoint."
+      "agent_reasoning": "The document provides clear information on dose limiting toxicity and adverse drug reaction reporting, but does not provide information on primary safety endpoint, safety monitoring frequency, or stopping rules."
     },
-    "exclusion_criteria": {
+    "crf_safety_modules": {
       "fields": {
-        "medical_exclusions": null,
-        "medication_exclusions": null,
-        "lab_exclusions": null,
-        "pregnancy_exclusions": null,
-        "other_exclusions": null
+        "demographic_module": null,
+        "adverse_events_module": "Number (\\%) of Patients with Adverse Events: All and Severe/Life Threatening (Incidence of 5\\% or Greater)",
+        "medical_history_module": null,
+        "physical_examination_module": null,
+        "vital_signs_module": null,
+        "concomitant_medications_module": null,
+        "death_module": null,
+        "inclusion_exclusion_module": null,
+        "standard_modules": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Page 63",
+        "Page 64"
+      ],
+      "agent_reasoning": "Only adverse events module data is present in the context"
+    },
+    "crf_design_process": {
+      "fields": {
+        "design_team_structure": "The DF/HCC QACT will develop a set of electronic case report forms (eCRFs). The CRCs designated at each institution will enter data on the eCRFs, and data will be reviewed by the Overall PI.",
+        "design_workflow": null,
+        "stakeholder_involvement": "The QACT will collect, manage, and monitor data for this study.",
+        "protocol_analysis": null,
+        "schedule_assessment": "The schedule for completion and submission of case report forms (paper or electronic) to the QACT",
+        "key_data_points": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "9.1 Data collection",
+        "12.1 Data Reporting",
+        "12.1.2 Data Submission"
+      ],
+      "agent_reasoning": "The document provides information on the design team structure and stakeholder involvement, and mentions a schedule for data submission, but does not provide a detailed workflow, protocol analysis or key data points."
+    },
+    "crf_efficacy_modules": {
+      "fields": {
+        "primary_endpoints": "response rate",
+        "secondary_endpoints": "response duration and progression-free survival",
+        "quality_of_life": null,
+        "diagnostic_tests": null,
+        "baseline_measurements": "sum of the longest diameter (LD) for all target lesions",
+        "efficacy_assessments": "Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
+        "biomarker_collection": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "10.2 Statistical analysis",
+        "6.1 Criteria for response"
+      ],
+      "agent_reasoning": "Some fields were not mentioned in the provided context."
+    },
+    "crf_template_library": {
+      "fields": {
+        "internal_templates": null,
+        "edc_templates": null,
+        "sponsor_requirements": null,
+        "therapeutic_area_templates": null,
+        "standard_modules_library": null,
+        "template_customization": null
       },
       "confidence": 0.0,
       "source_sections": [
-        "extraction_error"
+        "Page 63",
+        "Page 64"
       ],
-      "agent_reasoning": "Extraction failed: Unterminated string starting at: line 6 column 9 (char 2731)"
+      "agent_reasoning": "The provided context does not contain information related to any of the fields."
+    },
+    "crf_demographic_module": {
+      "fields": {
+        "demographic_fields": null,
+        "address_information": null,
+        "identification_fields": null,
+        "eligibility_demographics": null,
+        "stratification_factors": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "10.2 Statistical analysis",
+        "11 Registration Procedures",
+        "12 Data and Safety Monitoring",
+        "12.1 Data Reporting",
+        "12.1.1 Method",
+        "12.1.2 Data Submission"
+      ],
+      "agent_reasoning": "The provided text does not contain any information related to demographic fields, address information, identification fields, eligibility demographics, or stratification factors."
+    },
+    "crf_review_approval": {
+      "fields": {
+        "review_team_composition": "The DF/HCC Data and Safety Monitoring Committee (DSMC) is composed of clinical specialists with experience in oncology and who have no direct relationship with the study.",
+        "stakeholder_review_process": null,
+        "comment_incorporation": null,
+        "draft_version_iterations": null,
+        "sponsor_review_process": null,
+        "final_approval_workflow": null
+      },
+      "confidence": 0.2,
+      "source_sections": [
+        "12 Data and Safety Monitoring"
+      ],
+      "agent_reasoning": "Only the review team composition is mentioned in the provided context."
+    },
+    "crf_medical_history_module": {
+      "fields": {
+        "medical_history_fields": null,
+        "prior_therapy_tracking": "Prior treatment with any investigational drug within the preceding 4 weeks.",
+        "surgical_history": null,
+        "concurrent_conditions": "Chronic treatment with systemic steroids or another immunosuppressive agent, with the exception of patients receiving physiologic steroid replacement for adrenal insufficiency or other similar condition",
+        "family_history": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Exclusion criteria"
+      ],
+      "agent_reasoning": "Only prior therapy tracking and concurrent conditions were found in the text."
+    },
+    "crf_vital_signs_module": {
+      "fields": {
+        "vital_signs_parameters": "height (first visit), pulse, blood pressure, respiration rate, temperature and weight",
+        "measurement_procedures": "Blood pressure, pulse and respiration rate should be measured on patients after at least 3 minutes in the sitting position",
+        "normal_ranges": null,
+        "measurement_frequency": null,
+        "equipment_requirements": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.3.3 Vital signs"
+      ],
+      "agent_reasoning": "Vital signs parameters and measurement procedures are clearly mentioned. Normal ranges, measurement frequency, and equipment requirements are not provided."
+    },
+    "crf_adverse_events_module": {
+      "fields": {
+        "ae_reporting_fields": [
+          "Subjects Reporting any Adverse Event",
+          "Body as a Whole - General Disorders",
+          "Central and Peripheral Nervous System Disorders",
+          "Disorders of the Eye",
+          "Disorders of the Immune System",
+          "Gastro-Intestinal System Disorders",
+          "Injury and Poisoning",
+          "Musculo-Skeletal System Disorders",
+          "Platelet, Bleeding and Clotting Disorders",
+          "Psychiatric Disorders",
+          "Respiratory System Disorders",
+          "Skin and Subcutaneous Tissue Disorders"
+        ],
+        "severity_grading": "Grade ≥ 3",
+        "causality_assessment": null,
+        "reporting_timelines": null,
+        "serious_ae_criteria": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Page 63",
+        "Page 64"
+      ],
+      "agent_reasoning": "Adverse event reporting fields and severity grading are mentioned but no information on causality assessment, reporting timelines, or serious adverse event criteria."
+    },
+    "crf_death_module": {
+      "fields": {
+        "death_reporting": null,
+        "cause_of_death": null,
+        "autopsy_requirements": null,
+        "death_timeline": null,
+        "related_assessments": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information related to death module found in the provided context."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Uncontrolled brain or leptomeningeal metastases, including patients who continue to require glucocorticoids for brain or leptomeningeal metastases. Other malignancies within the past 3 years except for adequately treated carcinoma of the cervix or basal or squamous cell carcinomas of the skin.",
+        "medication_exclusions": "Prior treatment with any investigational drug within the preceding 4 weeks. Chronic treatment with systemic steroids or another immunosuppressive agent, with the exception of patients receiving physiologic steroid replacement for adrenal insufficiency or other similar conditions. Patients should not receive immunization with attenuated live vaccines during study period or within 1 week of study entry. No other investigational therapy should be given to patients. No chronic treatment with systemic steroids or another immunosuppressive agent. No anticancer agents other than the study medications administered as part of this study protocol should be given to patients. If such agents are required for a patient then the patient must first be withdrawn from the study. No live vaccines should be administered to patient due to immunosuppressant potential of RAD001. Drugs or substances known to be inhibitors or inducers of the isoenzyme CYP3A cannot be administered in association with RAD001 as these can alter metabolism. Strong inhibitors or inducers of the isoenzyme CYP3A cannot be administered as systemic therapy.",
+        "lab_exclusions": "Fasting serum cholesterol ≤ 300 mg / dL OR ≤ 7.75 mmol / L AND fasting triglycerides ≤ 2.5 x ULN.",
+        "pregnancy_exclusions": "Women of childbearing potential must have a negative serum pregnancy test within 14 days of the administration of the first study treatment. Women must not be lactating.",
+        "other_exclusions": "Signed informed consent to participate in the study must be obtained from patients after they have been fully informed of the nature and potential risks by the investigator (or his/her designee) with the aid of written information."
+      },
+      "confidence": 1.0,
+      "source_sections": [
+        "Page 20",
+        "Page 33",
+        "Page 34",
+        "Page 32"
+      ],
+      "agent_reasoning": "All the exclusion criteria are clearly mentioned in the context."
+    },
+    "crf_concomitant_medications_module": {
+      "fields": {
+        "medication_tracking": null,
+        "prohibited_medications": "Prior treatment with any investigational drug within the preceding 4 weeks. Chronic treatment with systemic steroids or another immunosuppressive agent, with the exception of patients receiving physiologic steroid replacement for adrenal insufficiency or other similar conditions. Patients should not receive immunization with attenuated live vaccines during study period or within 1 week of study entry.",
+        "dosing_information": null,
+        "medication_timing": null,
+        "drug_interactions": null
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "Exclusion criteria"
+      ],
+      "agent_reasoning": "Only prohibited medications were mentioned in the text."
+    },
+    "crf_physical_examination_module": {
+      "fields": {
+        "examination_components": "height (first visit), pulse, blood pressure, respiration rate, temperature and weight, general appearance, skin, neck, including thyroid, eyes, ears, nose, throat, lungs, heart, abdomen, back, lymph nodes, extremities and basic nervous system",
+        "abnormal_findings": "Significant findings made after the start of study drug which meet the definition of an Adverse Event must be recorded",
+        "examination_frequency": null,
+        "targeted_assessments": "Assessment of secretory proteins, chromogranin A, gastrin, VIP, or other secretory proteins depending on tumor type",
+        "examination_standards": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "7.3.3 Vital signs",
+        "7.3.4 Physical examination"
+      ],
+      "agent_reasoning": "The document provides details on the components of the physical examination and abnormal findings, but does not specify the frequency or standards of the examination."
+    },
+    "crf_laboratory_tests_module": {
+      "fields": {
+        "laboratory_parameters": "serum glucose and lipid measurements, assessment of secretory proteins, chromogranin A, gastrin, VIP",
+        "sample_collection": "patients should be fasting at the time of the blood sampling",
+        "reference_ranges": null,
+        "lab_frequency": null,
+        "special_tests": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "7.3.3 Vital signs",
+        "Page 45",
+        "Page 65"
+      ],
+      "agent_reasoning": "Some laboratory parameters and sample collection procedures are mentioned but not all fields are present"
+    },
+    "crf_ecg_module": {
+      "fields": {
+        "ecg_procedures": null,
+        "ecg_parameters": null,
+        "ecg_timing": null,
+        "ecg_interpretation": null,
+        "ecg_abnormalities": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No information about ECG module found in the provided context."
+    },
+    "crf_imaging_studies_module": {
+      "fields": {
+        "imaging_modalities": "CT scan, chest X-ray",
+        "imaging_frequency": "bi-monthly",
+        "image_assessment": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
+        "imaging_standards": null,
+        "image_review": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "6.1 Criteria for response",
+        "4.4.7 Management of non-infectious pneumonitis"
+      ],
+      "agent_reasoning": "Some fields are not clearly mentioned in the context"
+    },
+    "crf_biomarker_collection_module": {
+      "fields": {
+        "biomarker_types": null,
+        "collection_procedures": null,
+        "storage_requirements": null,
+        "analysis_methods": null,
+        "collection_timing": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "10.2 Statistical analysis",
+        "11 Registration Procedures",
+        "11.1 General Guidelines for DF/HCC and DF/PCC Institutions"
+      ],
+      "agent_reasoning": "The context does not provide information on any of the required fields."
+    },
+    "crf_inclusion_exclusion_module": {
+      "fields": {
+        "inclusion_checklist": "Fasting serum cholesterol ≤ 300 mg / dL OR ≤ 7.75 mmol / L AND fasting triglycerides ≤ 2.5 x ULN. Women of childbearing potential must have a negative serum pregnancy test within 14 days of the administration of the first study treatment. Women must not be lactating. Both men and women of childbearing potential must be advised of the importance of using effective birth control measures during the course of the study. Signed informed consent to participate in the study must be obtained from patients after they have been fully informed of the nature and potential risks by the investigator (or his/her designee) with the aid of written information.",
+        "exclusion_checklist": "Prior treatment with any investigational drug within the preceding 4 weeks. Chronic treatment with systemic steroids or another immunosuppressive agent, with the exception of patients receiving physiologic steroid replacement for adrenal insufficiency or other similar conditions. Patients should not receive immunization with attenuated live vaccines during study period or within 1 week of study entry. Uncontrolled brain or leptomeningeal metastases, including patients who continue to require glucocorticoids for brain or leptomeningeal metastases. Other malignancies within the past 3 years except for adequately treated carcinoma of the cervix or basal or squamous cell carcinomas of the skin.",
+        "eligibility_documentation": "Eligibility criteria are checked on a protocol-specific eligibility checklist and faxed to the DF/HCC QACT prior to registration on protocol. The checklist and informed consent document are reviewed by a DF/HCC QACT Protocol Registrar before the participant can be registered on a protocol.",
+        "screening_procedures": null,
+        "eligibility_timeline": null
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "12",
+        "13",
+        "14",
+        "Exclusion criteria",
+        "9.2.1 Eligibility Checklist"
+      ],
+      "agent_reasoning": "Extracted inclusion and exclusion checklists, and eligibility documentation from the text. Screening procedures and eligibility timeline not found."
+    },
+    "crf_follow_up_survival_module": {
+      "fields": {
+        "follow_up_schedule": "Every Cycle, Cycles 1-6, Every 2 cycles, End",
+        "survival_endpoints": null,
+        "follow_up_assessments": "History, Physical Exam, Vital Signs, Weight, ECOG PS, Hematology, Serum Chemistry, Serum Lipid Profile, Radiologic Assessment of Tumor Burden, Secretory proteins, serum chromogranin, Prior/concomitant medication, Adverse events",
+        "contact_procedures": "The QACT Registrar will send an email confirmation of the registration and/or randomization to the person initiating the registration immediately following the registration and/or randomization.",
+        "data_collection": "Eligibility Checklist, On Study Form, Baseline Assessment Form, Treatment Form, Adverse Event Report Form, Response Assessment Form, Off Treatment/Off Study Form, Follow up/Survival Form"
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "Evaluation and visit schedule",
+        "Page 38",
+        "Page 49"
+      ],
+      "agent_reasoning": "All fields except survival endpoints were found in the document."
+    },
+    "crf_efficacy_assessments_module": {
+      "fields": {
+        "assessment_methods": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines",
+        "response_criteria": "Complete response (CR): complete disappearance of all target lesions, confirmed by repeat assessments at no less than 4 weeks after the criteria for response are first met. Partial response (PR): at least a 30% decrease in the sum of the longest diameter of target lesions, taking as reference the baseline sum longest diameter.",
+        "assessment_timing": null,
+        "measurement_procedures": "Target lesions are defined as metastatic lesions that are bidirectionally measurable with one diameter measuring at least 2 cm (or 1 cm with spiral CT scan). All lesions up to a maximum of 10 lesions representative of all involved organs should be identified as target lesions and will be recorded and measured at baseline. A sum of the longest diameter (LD) for all target lesions will be calculated and reported as the baseline sum LD.",
+        "assessment_standards": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "6.1 Criteria for response",
+        "Guidelines for Evaluation of Measurable Disease"
+      ],
+      "agent_reasoning": "The document provides clear information on the assessment methods, response criteria, and measurement procedures but does not provide information on assessment timing and standards."
+    },
+    "crf_response_evaluation_module": {
+      "fields": {
+        "response_categories": "The Response Evaluation Criteria in Solid Tumors (RECIST) guidelines will be employed in this study. For the purposes of this study, target lesions are defined as metastatic lesions that are bidirectionally measurable with one diameter measuring at least 2 cm (or 1 cm with spiral CT scan). All lesions up to a maximum of 10 lesions representative of all involved organs should be identified as target lesions and will be recorded and measured at baseline. Target lesions should be selected on the basis of their size (lesions with the longest diameter) and their suitability for accurate repetitive measurements",
+        "progression_criteria": null,
+        "response_confirmation": null,
+        "evaluation_schedule": "Response Assessment Form | Within 10 days of the completion of the cycle required for response evaluation",
+        "assessment_documentation": "The schedule for completion and submission of case report forms (paper or electronic) to the QACT is as follows: Eligibility Checklist | Complete prior to registration with QACT, On Study Form | Within 14 days of registration, Baseline Assessment Form | Within 14 days of registration, Treatment Form | Within 10 days of the last day of the cycle, Adverse Event Report Form | Within 10 days of the last day of the cycle, Response Assessment Form | Within 10 days of the completion of the cycle required for response evaluation, Off Treatment/Off Study Form | Within 14 days of completing treatment or being taken off study for any reason, Follow up/Survival Form | Within 14 days of the protocol defined follow up visit date or call"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "12 Data and Safety Monitoring",
+        "Page 49",
+        "Page 39"
+      ],
+      "agent_reasoning": "Extracted information for response categories, evaluation schedule and assessment documentation. No clear information for progression criteria and response confirmation."
+    },
+    "crf_pharmacokinetics_module": {
+      "fields": {
+        "pk_sampling": null,
+        "pk_parameters": "The pharmacokinetic parameters derived for RAD001 given weekly are summarized in Table 4.5. The area under the blood concentration-time curve (AUC) is dose-proportional over the dose range tested while maximum blood concentration Cmax appears to plateau at dose levels higher than 20 mg. The terminal half-life in cancer patients averaged 30 hours. Inter-patient variability is moderate with the coefficient of variation (CV) of approximately 50%. A high-fat meal altered the absorption of RAD001 with 1.3 hour delay in tmax a 60% reduction in Cmax and a 16% reduction in AUC. In whole blood, approximately 80% of RAD001 is contained in red blood cells. Of the fraction of drug contained in plasma, 74% is protein-bound. The apparent distribution volume ( Vz / F ) after a single dose was 4.7 L / kg. RAD001 is eliminated by metabolism, mainly by hydroxylation, then excreted into the feces >80%. RAD001 is mainly metabolized by CYP3A4 in the liver and to some extent in the intestinal wall.",
+        "sample_handling": null,
+        "pk_analysis": "Pharmacokinetic/pharmacodynamic modeling based on inhibition in a peripheral biomarker (S6 kinase inhibition in peripheral blood mononuclear cells)",
+        "pk_timing": "Cmax was achieved by 1 to 2 hours post dose."
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "RAD001 Investigator's Brochure 2005",
+        "4.5.1.3 RAD001 Pharmacodynamic studies"
+      ],
+      "agent_reasoning": "The context provides information about the PK parameters, PK analysis and PK timing but does not mention anything about PK sampling and sample handling."
     }
   }
 }

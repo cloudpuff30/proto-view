@@ -28,31 +28,12 @@ def list_available_categories():
         "dosing_regimen": "Drug dosing, administration schedule",
         "safety_monitoring": "Safety assessments, monitoring plans",
         "statistical_analysis": "Statistical methods, sample size",
-        "biomarkers": "Biomarker assessments, correlative studies",
-        "crf_header_information": "Study/site/subject identification, case book structure",
-        "crf_safety_modules": "Demographics, adverse events, medical history, vital signs",
-        "crf_efficacy_modules": "Primary/secondary endpoints, QOL, diagnostic tests",
-        "crf_design_process": "Design team, workflow, protocol analysis, key data points",
-        "crf_template_library": "Internal/EDC templates, standardization, customization",
-        "crf_review_approval": "Stakeholder review, comment incorporation, final approval",
-
-        "crf_demographic_module": "Demographic data fields, address, identification",
-        "crf_adverse_events_module": "AE reporting fields, severity grading, causality",
-        "crf_medical_history_module": "Medical history, prior therapy, surgical history",
-        "crf_physical_examination_module": "Physical exam components, abnormal findings",
-        "crf_vital_signs_module": "Vital signs parameters, measurement procedures",
-        "crf_concomitant_medications_module": "Medication tracking, prohibited drugs",
-        "crf_death_module": "Death reporting procedures, cause determination",
-        "crf_inclusion_exclusion_module": "Eligibility checklist, screening procedures",
-
-        "crf_laboratory_tests_module": "Lab tests, parameters, reference ranges, frequency",
-        "crf_ecg_module": "ECG procedures, parameters, timing, interpretation",
-        "crf_imaging_studies_module": "Imaging modalities, frequency, assessment procedures",
-        "crf_biomarker_collection_module": "Biomarker types, collection, storage, analysis",
-        "crf_pharmacokinetics_module": "PK sampling, parameters, analysis methods",
-        "crf_efficacy_assessments_module": "Efficacy methods, criteria, timing, procedures",
-        "crf_response_evaluation_module": "Response criteria, progression, confirmation",
-        "crf_follow_up_survival_module": "Follow-up schedule, survival endpoints, tracking"
+        "vital_signs": "Blood pressure, pulse, temperature, respiratory rate, etc.",
+        "concomitant_medications": "Prohibited/allowed medications, restrictions, interactions",
+        "medical_history": "Prior conditions, surgical history, disease history, substance use",
+        "laboratory_tests": "CBC, chemistry, liver/renal function, urinalysis, coagulation",
+        "pharmacokinetics": "PK sampling schedule, Cmax, AUC, drug concentration levels",
+        "ecg": "ECG type, timing, QT/QTc monitoring, parameters, abnormalities"
     }
     
     for i, (category, description) in enumerate(category_descriptions.items(), 1):
@@ -64,14 +45,21 @@ def list_available_categories():
     print("  python agentic_cli.py protocol.md --output results.json")
 
 
-def run_vector_extraction(file_path: str, categories: list = None):
-    """Run vector-based agentic extraction using the same vector DB as metadata extraction."""
+def run_vector_extraction(file_path: str, categories: list = None, save_vdb_path: str = None):
+    """Run vector-based agentic extraction and optionally persist the vector DB locally."""
     
     print(f"🔍 Running Vector-based Agentic Extraction on: {Path(file_path).name}")
     print("-" * 60)
     
     coordinator = VectorAgenticCoordinator()
     results = coordinator.process_file(file_path, categories)
+    
+    if save_vdb_path:
+        try:
+            coordinator.vector_db.save(save_vdb_path)
+            print(f"💾 Vector DB saved to: {save_vdb_path}")
+        except Exception as e:
+            print(f"❌ Failed to save vector DB: {e}")
     
     return results
 
@@ -105,27 +93,29 @@ def display_results_summary(results: dict):
             
             if "fields" in data:
                 fields = data["fields"]
-                found_fields = [k for k, v in fields.items() if v is not None and v != ""]
-                total_fields = len(fields)
                 confidence = data.get("confidence", 0.0)
-                
-                print(f"     Fields Found: {len(found_fields)}/{total_fields}")
                 print(f"     Confidence: {confidence:.2f}")
-                
-                # Show found fields
-                for field_name in found_fields[:3]:  # Show first 3 found fields
-                    value = fields[field_name]
-                    if isinstance(value, str) and len(value) > 60:
-                        value = value[:60] + "..."
-                    print(f"     ✓ {field_name}: {value}")
-                
-                if len(found_fields) > 3:
-                    print(f"     ... and {len(found_fields) - 3} more fields")
-                    
-                # Show reasoning if available
-                if "reasoning" in data and data["reasoning"]:
-                    reasoning = data["reasoning"][:100] + "..." if len(data["reasoning"]) > 100 else data["reasoning"]
-                    print(f"     Reasoning: {reasoning}")
+
+                # Special formatting for AE/ConMed Q&A agent output (show full answers)
+                if category in ("adverse_events", "concomitant_medications") and isinstance(fields, dict) and "qa" in fields:
+                    qa_list = fields.get("qa", [])
+                    for item in qa_list:
+                        print(f"     - Q: {item.get('question', '')}")
+                        print(f"       A: {item.get('answer', '')}")
+                        if item.get('sources'):
+                            print(f"       Sources: {', '.join(item.get('sources', []))}")
+                        print(f"       (conf: {item.get('confidence', 0.0):.2f})")
+                else:
+                    found_fields = [k for k, v in fields.items() if v is not None and v != ""]
+                    total_fields = len(fields)
+                    print(f"     Fields Found: {len(found_fields)}/{total_fields}")
+                    for field_name in found_fields[:3]:
+                        value = fields[field_name]
+                        if isinstance(value, str) and len(value) > 60:
+                            value = value[:60] + "..."
+                        print(f"     ✓ {field_name}: {value}")
+                    if len(found_fields) > 3:
+                        print(f"     ... and {len(found_fields) - 3} more fields")
     
     # Show validation results for advanced extraction
     if "validation_results" in results:
@@ -195,6 +185,11 @@ Examples:
     )
     
     parser.add_argument(
+        '--save-vdb',
+        help='Directory to save the vector database (FAISS index and chunks)'
+    )
+    
+    parser.add_argument(
         '--list-categories',
         action='store_true',
         help='List all available extraction categories'
@@ -250,7 +245,7 @@ Examples:
     
     try:
         # Run vector-based extraction
-        results = run_vector_extraction(args.file_path, categories)
+        results = run_vector_extraction(args.file_path, categories, save_vdb_path=args.save_vdb)
         
         # Display results
         if not args.quiet:

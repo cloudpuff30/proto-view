@@ -1,0 +1,597 @@
+{
+  "extraction_metadata": {
+    "system_type": "vector_agentic",
+    "document_chunks": 84,
+    "vector_db_stats": {
+      "total_chunks": 84,
+      "embedding_dimension": 1536,
+      "index_type": "FlatIP"
+    },
+    "categories_processed": [
+      "demographics",
+      "adverse_events",
+      "efficacy_endpoints",
+      "inclusion_criteria",
+      "exclusion_criteria",
+      "study_design",
+      "dosing_regimen",
+      "safety_monitoring",
+      "statistical_analysis",
+      "vital_signs",
+      "concomitant_medications",
+      "medical_history",
+      "laboratory_tests",
+      "pharmacokinetics",
+      "ecg"
+    ],
+    "extraction_approach": "parallel",
+    "overall_confidence": 0.5109523809523809
+  },
+  "category_extractions": {
+    "demographics": {
+      "fields": {
+        "age_range": ">= 12 and <= 40 years",
+        "gender": "Male or non-pregnant, nonlactating female",
+        "race": null,
+        "ethnicity": null,
+        "population_type": "Subjects presenting with a clinical diagnosis of acne vulgaris",
+        "sample_size": "Approximately 1100 Subjects",
+        "health_status": "clinical diagnosis of acne vulgaris"
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "4. STUDY POPULATION",
+        "4.1 Number of Subjects",
+        "4.2 Inclusion Criteria"
+      ],
+      "agent_reasoning": "Most information was explicitly stated in the text."
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": null,
+        "dose_escalation": null,
+        "administration_route": "At home",
+        "dosing_frequency": null,
+        "dose_modifications": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "8.5 Administration of Investigational Product"
+      ],
+      "agent_reasoning": "Only administration route is mentioned"
+    },
+    "study_design": {
+      "fields": {
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": [
+          "Screening and Baseline",
+          "First Interim",
+          "Second Interim",
+          "End of Treatment"
+        ]
+      },
+      "confidence": 0.5,
+      "source_sections": [
+        "3.1 STUDY VISIT SCHEDULE"
+      ],
+      "agent_reasoning": "Only the study phases were mentioned in the document."
+    },
+    "safety_monitoring": {
+      "fields": {
+        "monitoring_frequency": null,
+        "safety_labs": null,
+        "clinical_assessments": [
+          "Subjects who have had an SAE must be followed clinically until all parameters (including laboratory) have either returned to normal or are stabilized."
+        ],
+        "imaging_safety": null,
+        "monitoring_committee": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        64
+      ],
+      "agent_reasoning": "Only clinical assessments were mentioned in the context."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Subjects presenting with a clinical diagnosis of acne vulgaris",
+        "age_requirements": "Male or non-pregnant, nonlactating female aged ≥ 12 and ≤ 40 years",
+        "performance_status": null,
+        "prior_therapy": null,
+        "lab_requirements": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "4. STUDY POPULATION",
+        "4.2 Inclusion Criteria"
+      ],
+      "agent_reasoning": "Disease and age requirements are clearly mentioned. Performance status, prior therapy, and lab requirements are not specified."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": "The two-sided, $90 %$ confidence interval on the test/reference ratio of the mean percent change from baseline to week 12 in each lesion type",
+        "secondary_endpoints": null,
+        "response_criteria": "Bioequivalence will be established if the $90 %$ confidence intervals for the ratio of test/reference means, for both inflammatory and non-inflammatory lesion counts, are contained within the interval $[0.80,1.25]$ for the per protocol (PP) population.",
+        "endpoint_timing": "baseline to week 12",
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "7."
+      ],
+      "agent_reasoning": "Primary efficacy endpoint, response criteria and endpoint timing were clearly mentioned. Secondary endpoints and biomarker endpoints were not found."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": null,
+        "significance_level": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "STUDY VISITS",
+        "STUDY TREATMENT, DESCRIPTION AND ALLOCATION",
+        "STATISTICAL METHODS",
+        "STUDY VISIT SCHEDULE"
+      ],
+      "agent_reasoning": "The provided context does not contain information about sample size, power calculation, primary analysis, interim analysis, or significance level."
+    },
+    "vital_signs": {
+      "fields": {
+        "blood_pressure": null,
+        "pulse": null,
+        "temperature": null,
+        "respiratory_rate": null,
+        "oxygen_saturation": null,
+        "weight": "The Subject's body weight will also be measured while the Subject is lightly clothed (e.g., no coat or shoes)",
+        "height": "Height will be measured without shoes",
+        "bmi": "Obesity = BMI ≥ 30"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Obesity = BMI ≥ 30",
+        "Physical Examination"
+      ],
+      "agent_reasoning": "Specific measurements for vital signs are not provided, only the methods of measurement."
+    },
+    "pharmacokinetics": {
+      "fields": {
+        "pk_sampling_schedule": null,
+        "pk_parameters": null,
+        "sample_collection": null,
+        "sample_processing": null,
+        "pk_analysis_methods": null,
+        "sparse_sampling": null,
+        "pk_objectives": null,
+        "drug_levels": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "STUDY VISITS",
+        "STUDY TREATMENT, DESCRIPTION AND ALLOCATION",
+        "STATISTICAL METHODS"
+      ],
+      "agent_reasoning": "The provided text does not contain information on pharmacokinetics."
+    },
+    "ecg": {
+      "fields": {
+        "ecg_type": null,
+        "ecg_timing": null,
+        "ecg_parameters": null,
+        "qtc_monitoring": null,
+        "ecg_abnormalities": null,
+        "triplicate_ecgs": null,
+        "central_reading": null,
+        "ecg_equipment": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "No ECG information found in the provided text."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Stuffy or runny nose, sore throat, shortness of breath (difficulty breathing), cough, low energy or tiredness, muscle or body aches, headache, chills or shivering, feeling hot or feverish, vomiting, diarrhoea, loss of sense of taste and smell. Participants who, in the judgment of the investigator, are at higher risk for acquiring COVID-19 (e.g.: use of mass transportation, relevant demographics). Individuals currently working in occupations with high risk of exposure to SARS-CoV-2 (e.g., healthcare worker, emergency response personnel).",
+        "medication_exclusions": "Any topical products applied to face, other than the assigned study treatment. Medicated soaps used on the face. Neuromuscular blocking agents. Androgen receptor blockers (e.g. spironolactone, Flutamide etc.). Oral retinoids, therapeutic vitamin A supplements of greater than 10,000 units/day (multivitamins are allowed). Systemic treatment for acne vulgaris.",
+        "lab_exclusions": null,
+        "pregnancy_exclusions": "Women with a history of tubal ligation are still considered females of childbearing potential and must complete a urine pregnancy test. If following initiation of study treatment, it is subsequently discovered that a study Subject is pregnant or may have been pregnant at the time of Investigational Product exposure, the Investigational Product will be permanently discontinued.",
+        "other_exclusions": null
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Exclusion Criteria"
+      ],
+      "agent_reasoning": "The document provides clear information on medical, medication, and pregnancy exclusions. However, it does not mention any lab or other exclusions."
+    },
+    "laboratory_tests": {
+      "fields": {
+        "hematology_tests": null,
+        "chemistry_tests": null,
+        "coagulation_tests": null,
+        "urinalysis": null,
+        "serology_tests": {
+          "hCG": "Pregnancy testing will also be performed at every study visit and the results of all pregnancy tests (positive or negative) will be documented."
+        },
+        "reference_ranges": null,
+        "test_frequency": "Pregnancy testing will also be performed at every study visit",
+        "fasting_requirements": null,
+        "sample_handling": null
+      },
+      "confidence": 0.3,
+      "source_sections": [
+        "LIST OF ABBREVIATIONS",
+        "STUDY VISITS"
+      ],
+      "agent_reasoning": "Only serology tests and test frequency were mentioned in the context."
+    },
+    "medical_history": {
+      "fields": {
+        "prior_medical_conditions": "Obesity = BMI ≥ 30",
+        "surgical_history": null,
+        "prior_therapy": [
+          "intralesional steroids",
+          "X-ray therapy",
+          "androgen receptor blockers (e.g. spironolactone, Flutamide etc.)",
+          "systemic steroids",
+          "systemic antibiotics",
+          "systemic treatment for acne vulgaris",
+          "systemic anti-inflammatory agents",
+          "drugs that lower the immune system",
+          "topical steroids",
+          "topical retinoids",
+          "topical acne treatments",
+          "topical anti-inflammatory agents",
+          "topical antibiotics",
+          "abradants",
+          "peels containing glycolic or other acids",
+          "washes or soaps, containing glycolic ac"
+        ],
+        "disease_history": null,
+        "family_history": null,
+        "cancer_history": null,
+        "cardiovascular_history": null,
+        "psychiatric_history": null,
+        "substance_use": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "Obesity = BMI ≥ 30",
+        "Subjects who have used any of the following treatments within 1 month prior to baseline or during the study",
+        "Subjects who have used any of the following treatments within 2 weeks prior to baseline or during the study"
+      ],
+      "agent_reasoning": "Extracted prior medical conditions and therapies from the text. Other fields not found."
+    },
+    "concomitant_medications": {
+      "fields": {
+        "prohibited_medications": [
+          "androgen receptor blockers (e.g. spironolactone, Flutamide etc.)",
+          "systemic steroids",
+          "systemic antibiotics",
+          "systemic treatment for acne vulgaris",
+          "systemic anti-inflammatory agents",
+          "drugs that lower the immune system",
+          "topical steroids",
+          "topical retinoids",
+          "topical acne treatments",
+          "topical anti-inflammatory agents",
+          "topical antibiotics",
+          "abradants",
+          "peels containing glycolic or other acids",
+          "washes or soaps, containing glycolic acid",
+          "alpha-hydroxy acids",
+          "sulfacetamide sodium",
+          "non-mild facial cleansers, moisturizers that contained retinol",
+          "Systemic antibiotics known to impact on the severity of facial acne vulgaris",
+          "systemic anti-acne drugs",
+          "systemic retinoids",
+          "systemic steroids/corticosteroids",
+          "Systemic anti-inflammatory agents",
+          "Immunosuppressive drugs",
+          "Antipruritic, including antihistamines",
+          "Use of hormonal contraceptives",
+          "cryodestruction or chemodestruction",
+          "dermabrasion",
+          "photodynamic therapy",
+          "acne surgery",
+          "intralesional steroids",
+          "x-ray therapy",
+          "tanning booths, sunbathing, or excessive exposure to the sun",
+          "new cosmetics or new cleansers"
+        ],
+        "allowed_medications": [
+          "systemic antibiotics not known to impact the severity of facial acne vulgaris (e.g., penicillins)",
+          "acetaminophen"
+        ],
+        "medication_restrictions": [
+          "Use of hormonal contraceptives should not be initiated or changed during the study"
+        ],
+        "washout_period": "1 month for certain treatments, 2 weeks for others, 6 months for oral retinoids",
+        "drug_interactions": null,
+        "rescue_medications": null,
+        "documentation_requirements": null,
+        "medication_timing": [
+          "Antipruritic, including antihistamines, within 24 hours of study visits"
+        ]
+      },
+      "confidence": 0.9,
+      "source_sections": [
+        "Document sections"
+      ],
+      "agent_reasoning": "The document provides clear information on prohibited and allowed medications, washout periods, medication restrictions and timing."
+    },
+    "adverse_events": {
+      "fields": {
+        "qa": [
+          {
+            "id": "how_are_aes_reported",
+            "question": "How are adverse events reported (workflow, forms, timing, responsible roles)?",
+            "answer": "Adverse events (AEs) in the clinical trial are reported through a detailed process involving multiple stakeholders. If the AE is fatal or life-threatening, the cause of death, autopsy findings, and death certificate are required. The Sponsor must provide regulatory authorities and all participating investigators with details of any serious adverse events (SAEs) within 14 calendar days of observation. The Principal Investigator is required to provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. This report must contain a full description of the event and any sequelae. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations. The report of the SAE, after due analysis, must be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the SAE. The study center must transmit the SAE form through an email to safety@catawbaresearch.com, drugsafety@aleorderm.com and Aleor study manager. The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. When appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related Serious Adverse Events.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed workflow for reporting adverse events, including the roles of the Sponsor, Principal Investigator, CRO, Aleor's Drug Safety Department, and regulatory authorities. It also outlines the timelines for reporting and follow-up.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "Aleor's Drug Safety Department (drugsafety@aleorderm.com) and sponsor representative (hemanth@orbicular.co.in) must receive any follow-up within 24 hours of receipt by CRO",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event"
+            ]
+          },
+          {
+            "id": "what_is_ae_definition",
+            "question": "What is the study-specific definition and scope of an Adverse Event (AE)?",
+            "answer": "An Adverse Event (AE) in this study is defined as any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product and which does not necessarily have a causal relationship with this treatment. The intensity or severity of an AE is characterized as Mild (an AE that is easily tolerated), Moderate (an AE sufficiently discomforting to interfere with daily activity), or Severe (an AE that prevents normal daily activities). The relationship to the study medication is characterized as Not Related (any AE that is clearly not related to use of the study drug) or Possible (the association of the AE with the study drug is unknown; however, a relationship between drug and event cannot be ruled out). The Principal Investigator must immediately report to the CRO all study drug discontinuations due to adverse events. The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed definition of an Adverse Event (AE), its severity levels, its relationship to the study medication, and the reporting procedures and timelines for both AEs and Serious Adverse Events (SAEs).",
+            "sources": [
+              "Cause of death (whether or not the death was related to study drug)",
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study.",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event.",
+              "The intensity or severity of an adverse event (AE) is characterized as: Mild: an AE that is easily tolerated, Moderate: an AE sufficiently discomforting to interfere with daily activity, Severe: an AE that prevents normal daily activities",
+              "The relationship is characterized as: Not Related: This applies to any AE that is clearly not related to use of the study drug. - Possible: This means the association of the AE with the study drug is unknown; however, a relationship between drug and event cannot be ruled out."
+            ]
+          },
+          {
+            "id": "what_aes_are_considered",
+            "question": "What adverse events are considered in this study (types, exclusions, unsolicited vs prespecified)?",
+            "answer": "The study considers serious adverse events (SAEs) that are fatal or life-threatening. These include details about the cause of death and whether it is related to the study drug, autopsy findings, and death certificates. The Sponsor must provide details of any SAEs to regulatory authorities and investigators within 14 days. The Principal Investigator must provide a follow-up report within 5 days of reporting the event. Subjects who have had an SAE must be followed clinically until all parameters have returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to them. All SAEs must be reported to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations. The report of the SAE, after due analysis, shall be forwarded by the investigator to various authorities within fourteen days of the occurrence. The study center must transmit the SAE form through an email. The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. The Principal Investigator or the Principal Investigator's Designee must provide the Aleor's Drug Safety Department and Sponsor Representative with detailed information about the SAE.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information about the types of adverse events considered in the study, the reporting process, and the roles and responsibilities of various parties involved.",
+            "sources": [
+              "Cause of death (whether or not the death was related to study drug)",
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "The Investigator must also report follow-up information if it becomes known to the Investigator",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event",
+              "The Principal Investigator or the Principal Investigator's Designee must be prepared to provide the Aleor's Drug Safety Department and Sponsor Representative with the following information"
+            ]
+          },
+          {
+            "id": "which_identifiers_required_for_ae_form",
+            "question": "Which identifiers must be captured on the AE form (e.g., STUDYID, SITEID, SUBJID)?",
+            "answer": "The context does not provide specific information on which identifiers must be captured on the AE form. However, it does mention that any adverse events will be documented, and that the Sponsor must provide applicable regulatory authorities and all participating investigators with details for any serious adverse events, observed during the conduct of the study. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. This report must contain a full description of the event and any sequelae.",
+            "confidence": 0.5,
+            "rationale": "The context does not provide explicit details on the identifiers required on the AE form. However, it does mention the process of documenting and reporting adverse events, which implies that some form of identification would be necessary.",
+            "sources": [
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. The written report must contain a full description of the event and any sequelae.",
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study."
+            ]
+          },
+          {
+            "id": "is_any_ae_indicator_used",
+            "question": "Is an 'Any Adverse Event' indicator (AEYN) required and how is it recorded?",
+            "answer": "Yes, an 'Any Adverse Event' indicator (AEYN) is required. It is recorded by the Principal Investigator and must contain the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. The written report must contain a full description of the event and any sequelae. The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on how adverse events are to be recorded and reported in the clinical trial. It specifies the roles of the Principal Investigator and the timelines for reporting.",
+            "sources": [
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event.",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event."
+            ]
+          },
+          {
+            "id": "are_categories_or_subcategories_used",
+            "question": "Are AE categories or subcategories used (AECAT/AESCAT), and how are they defined?",
+            "answer": "The clinical trial protocol does not explicitly mention the use of AE categories or subcategories (AECAT/AESCAT). However, it does provide definitions for the severity of an adverse event (AE) and the relationship of the AE to the study medication. The severity of an AE is characterized as mild (easily tolerated), moderate (interferes with daily activity), or severe (prevents normal daily activities). The relationship to the study medication is characterized as not related (clearly not related to use of the study drug) or possible (the association of the AE with the study drug is unknown; however, a relationship between drug and event cannot be ruled out). The Principal Investigator is responsible for reporting all study drug discontinuations due to adverse events to the CRO (Catawba Research).",
+            "confidence": 0.9,
+            "rationale": "The protocol provides definitions for the severity of an AE and the relationship of the AE to the study medication, but does not explicitly mention AE categories or subcategories. The Principal Investigator's role in reporting AEs is also outlined.",
+            "sources": [
+              "Assessment of Severity",
+              "Relationship to Study Medication",
+              "The Principal Investigator must immediately report to the CRO (Catawba Research), by telephone and follow-up in writing, all study drug discontinuations due to adverse events."
+            ]
+          },
+          {
+            "id": "is_sponsor_record_id_required",
+            "question": "Is a sponsor-defined record identifier (AESPID) required, and for what purpose?",
+            "answer": "The context provided does not specify whether a sponsor-defined record identifier (AESPID) is required or for what purpose it would be used.",
+            "confidence": 1.0,
+            "rationale": "The context does not mention or define AESPID, nor does it provide information on its requirement or purpose in the clinical trial protocol.",
+            "sources": []
+          },
+          {
+            "id": "how_to_collect_reported_term_and_code",
+            "question": "How should the reported AE term (AETERM) be collected, and how is it coded (e.g., to AEDECOD)?",
+            "answer": "The reported AE term (AETERM) should be collected through a detailed report from the Principal Investigator. This report should include the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome. The intensity or severity of an adverse event (AE) is characterized as mild, moderate, or severe. The relationship to the study medication is characterized as not related or possible. The Principal Investigator must immediately report to the CRO all study drug discontinuations due to adverse events. If the AE was fatal or life-threatening, additional information such as the cause of death and autopsy findings (if available) should be provided. The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. The written report must contain a full description of the event and any sequelae. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed instructions on how the AE term should be collected and reported, including timelines, responsible roles, and specific information to be included in the report.",
+            "sources": [
+              "Cause of death (whether or not the death was related to study drug)",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event.",
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study.",
+              "date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "The Principal Investigator must immediately report to the CRO (Catawba Research), by telephone and follow-up in writing, all study drug discontinuations due to adverse events.",
+              "Assessment of Severity",
+              "Relationship to Study Medication"
+            ]
+          },
+          {
+            "id": "when_are_aes_collected",
+            "question": "When are AEs collected (start and end of collection window, including follow-up)?",
+            "answer": "not specified",
+            "confidence": 0.0,
+            "rationale": "parse_error",
+            "sources": []
+          },
+          {
+            "id": "whom_to_report_aes",
+            "question": "To whom should adverse events be reported (contacts, roles, escalation)?",
+            "answer": "Adverse events should be reported to several entities. The Sponsor must provide details of any serious adverse events to applicable regulatory authorities and all participating investigators within 14 calendar days. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations. The investigator must forward the report of the serious adverse event to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event. The study center must transmit the SAE form through an email to safety@catawbaresearch.com, drugsafety@aleorderm.com and Aleor study manager (hemanth@orbicular.co.in). The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. When appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related Serious Adverse Events.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on who should be notified in the event of an adverse event, the timelines for reporting, and the methods of communication.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "Aleor's Drug Safety Department (drugsafety@aleorderm.com) and sponsor representative (hemanth@orbicular.co.in) must receive any follow-up within 24 hours of receipt by CRO",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event",
+              "The study center must transmit the SAE form through an email to safety@catawbaresearch.com, drugsafety@aleorderm.com and Aleor study manager (hemanth@orbicular.co.in)",
+              "The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event",
+              "When appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "which_sae_criteria_apply",
+            "question": "Which seriousness criteria define SAEs for this study?",
+            "answer": "For this study, a Serious Adverse Event (SAE) is defined as an Adverse Event (AE) that is fatal or life-threatening. The Sponsor must provide applicable regulatory authorities and all participating investigators with details for any SAEs observed during the conduct of the study within 14 calendar days. The Principal Investigator must provide a follow-up written report to the Contract Research Organization (CRO), Medical Monitor (MM), and Sponsor within 5 calendar days of reporting the event. This report must contain a full description of the event and any sequelae. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information about the seriousness criteria that define SAEs for this study, including the definition of an SAE, the timelines for reporting, and the roles of the Sponsor, Principal Investigator, and CRO.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study.",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event.",
+              "The Investigator must also report follow-up information if it becomes known to the Investigator.",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations."
+            ]
+          },
+          {
+            "id": "intensity_severity_of_ae",
+            "question": "What is the intensity/severity grading for AEs (e.g., CTCAE) and how is it interpreted?",
+            "answer": "The intensity or severity of an adverse event (AE) in this clinical trial is graded as mild, moderate, or severe. A mild AE is one that is easily tolerated by the subject. A moderate AE is discomforting enough to interfere with the subject's daily activities. A severe AE is one that prevents the subject from carrying out their normal daily activities. The Investigator's Global Assessment (IGA) Scale for Acne Vulgaris is used to grade the severity of acne, with grades ranging from 0 (clear skin with no inflammatory or non-inflammatory lesions) to 4 (severe acne with many non-inflammatory and some inflammatory lesions, but no more than a few nodular lesions). The eCRF allows for reporting of lesion worsening beyond Grade 4 with treatment. Subjects who worsen beyond Grade 4 are described in the safety evaluation. Nodules and cysts are reported separately and not included in the inflammatory or non-inflammatory lesion counts.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed description of the grading system for the severity of adverse events and acne vulgaris in this clinical trial.",
+            "sources": [
+              "Assessment of Severity",
+              "Table 2: Investigator's Global Assessment (IGA) Scale for Acne Vulgaris",
+              "The eCRF will allow for reporting by investigators of lesion worsening beyond Grade 4 with treatment"
+            ]
+          },
+          {
+            "id": "which_coding_dictionary",
+            "question": "Which coding dictionary and version are used for AE coding?",
+            "answer": "The clinical trial protocol does not specify which coding dictionary and version are used for Adverse Event (AE) coding.",
+            "confidence": 0.95,
+            "rationale": "The provided context does not include any information about the coding dictionary or version used for Adverse Event (AE) coding in the clinical trial protocol. The document mentions Adverse Events and Serious Adverse Events, but it does not provide details about the coding system used for these events.",
+            "sources": []
+          },
+          {
+            "id": "how_to_handle_prespecified_vs_spontaneous",
+            "question": "How should prespecified versus spontaneous AEs be handled and reported?",
+            "answer": "Prespecified and spontaneous Adverse Events (AEs) should be handled and reported promptly and meticulously. The Sponsor must provide applicable regulatory authorities and all participating investigators with details for any serious adverse events within 14 calendar days. The Principal Investigator must provide a follow-up written report to the Contract Research Organization (CRO)/Medical Monitor (MM)/Sponsor within 5 calendar days of reporting the event. This report must contain a full description of the event and any sequelae. Subjects who have had a Serious Adverse Event (SAE) must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations. The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event. The study center must transmit the SAE form through an email to designated addresses. The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. When appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related Serious Adverse Events.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed procedures and timelines for handling and reporting of adverse events during a clinical trial. It specifies the roles of the Sponsor, Principal Investigator, CRO, and other parties, as well as the communication channels to be used.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "The Investigator must also report follow-up information if it becomes known to the Investigator",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event",
+              "The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event"
+            ]
+          },
+          {
+            "id": "how_to_capture_timing",
+            "question": "How should AE start/end date and time and ongoing status be captured?",
+            "answer": "not specified",
+            "confidence": 0.0,
+            "rationale": "parse_error",
+            "sources": []
+          },
+          {
+            "id": "which_anatomical_qualifiers",
+            "question": "Which anatomical qualifiers should be captured (location, laterality, directionality, portion/total)?",
+            "answer": "The protocol does not specify which anatomical qualifiers should be captured.",
+            "confidence": 1.0,
+            "rationale": "The provided context does not provide any information on the need to capture anatomical qualifiers such as location, laterality, directionality, portion/total. The protocol primarily discusses the study visit schedule, the use of alternate/supplemental/rescue medicines, and the assessment of the subject's facial acne vulgaris using the Investigator's Global Assessment (IGA) and the Lesion Counts.",
+            "sources": []
+          },
+          {
+            "id": "which_actions_outcomes",
+            "question": "Which actions and outcomes should be captured for AEs (treatment changes, outcomes, discontinuations)?",
+            "answer": "For adverse events (AEs), the actions and outcomes that should be captured include the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome. If the AE was fatal or life-threatening, the cause of death (whether or not the death was related to the study drug), autopsy findings (if available), and the death certificate should be captured. The Principal Investigator must immediately report to the CRO all study drug discontinuations due to adverse events. Subjects who have had a serious adverse event (SAE) must be followed clinically until all parameters have either returned to normal or are stabilized. The Principal Investigator must strive to follow the Subject until the adverse event has resolved, becomes clinically insignificant, is stabilized or the Subject is lost to follow-up.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed instructions on what actions and outcomes should be captured for AEs, including specific requirements for fatal or life-threatening AEs, and the responsibilities of the Principal Investigator in reporting and following up on these events.",
+            "sources": [
+              "Cause of death (whether or not the death was related to study drug)",
+              "Autopsy findings (if available)",
+              "Death Certificate",
+              "date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome",
+              "The Principal Investigator must immediately report to the CRO (Catawba Research), by telephone and follow-up in writing, all study drug discontinuations due to adverse events",
+              "Subjects who have had an SAE must be followed clinically until all parameters (including laboratory) have either returned to normal or are stabilized",
+              "The Principal Investigator must strive to follow the Subject until the adverse event has resolved, becomes clinically insignificant, is stabilized or the Subject is lost to followup."
+            ]
+          },
+          {
+            "id": "relationship_to_study_medication",
+            "question": "How should relationships to study and non-study treatments be assessed and recorded?",
+            "answer": "Relationships to study and non-study treatments should be assessed and recorded based on the occurrence of adverse events (AEs) and serious adverse events (SAEs). The Principal Investigator is responsible for providing a full description of the event and any sequelae in a written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. The report should include the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the Investigational Product and the degree of severity, the seriousness, date of resolution and the outcome. The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any SAEs. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on how relationships to study and non-study treatments should be assessed and recorded, including the roles of the Principal Investigator and the Sponsor, and the timelines for reporting adverse events.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "Aleor's Drug Safety Department (drugsafety@aleorderm.com) and sponsor representative (hemanth@orbicular.co.in) must receive any follow-up within 24 hours of receipt by CRO",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations"
+            ]
+          },
+          {
+            "id": "which_aesi",
+            "question": "Which Adverse Events of Special Interest (AESI) apply, if any?",
+            "answer": "The Adverse Events of Special Interest (AESI) in this clinical trial protocol are those that are fatal or life-threatening, and any Serious Adverse Events (SAEs). The protocol requires that the Sponsor must provide applicable regulatory authorities and all participating investigators with details for any SAEs observed during the study within 14 calendar days. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. All SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations.",
+            "confidence": 1.0,
+            "rationale": "The protocol explicitly mentions that fatal or life-threatening events and Serious Adverse Events (SAEs) are of special interest and outlines specific procedures for reporting and follow-up.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events, observed during the conduct of the study.",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event.",
+              "Subjects who have had an SAE must be followed clinically until all parameters (including laboratory) have either returned to normal or are stabilized.",
+              "The Investigator must also report follow-up information if it becomes known to the Investigator.",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations."
+            ]
+          },
+          {
+            "id": "what_are_saes",
+            "question": "What are Serious Adverse Events (SAEs) in this study? Provide the full definition and inclusions/exclusions.",
+            "answer": "In this study, Serious Adverse Events (SAEs) are defined as any adverse event or suspected adverse reaction that is considered 'serious' in the view of either the investigator or the sponsor. The protocol does not provide a full definition or specific inclusions/exclusions for SAEs. However, it does outline the procedures for reporting SAEs. The Sponsor must provide applicable regulatory authorities and all participating investigators with details of any SAEs observed during the study within 14 calendar days. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event. This report must contain a full description of the event and any sequelae. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to them. Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations.",
+            "confidence": 0.8,
+            "rationale": "The protocol does not provide a full definition or specific inclusions/exclusions for SAEs, but it does outline the procedures for reporting SAEs and the timelines for doing so.",
+            "sources": [
+              "10.3 Serious Adverse Events",
+              "Reporting procedures for SAEs"
+            ]
+          },
+          {
+            "id": "how_to_report_saes",
+            "question": "How should Serious Adverse Events be handled and reported (process, timelines, contacts, follow-up)?",
+            "answer": "Serious Adverse Events (SAEs) should be handled and reported by the Sponsor, Principal Investigator, and CRO. The Sponsor must provide applicable regulatory authorities and all participating investigators with details for any SAEs within 14 calendar days. The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event, containing a full description of the event and any sequelae. Subjects who have had an SAE must be followed clinically until all parameters have either returned to normal or are stabilized. The Investigator must also report follow-up information if it becomes known to the Investigator. Aleor's Drug Safety Department and sponsor representative must receive any follow-up within 24 hours of receipt by CRO. All SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations. The report of the SAE, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the SAE. The study center must transmit the SAE form through an email to safety@catawbaresearch.com, drugsafety@aleorderm.com and Aleor study manager. The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. When appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related SAEs.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information about the process, timelines, contacts, and follow-up for handling and reporting Serious Adverse Events (SAEs) in a clinical trial.",
+            "sources": [
+              "The Sponsor must provide applicable regulatory authorities and all participating investigators within 14 calendar days with details for any serious adverse events",
+              "The Principal Investigator must provide a follow-up written report to the CRO/MM/Sponsor within 5 calendar days of reporting the event",
+              "The Investigator must also report follow-up information if it becomes known to the Investigator",
+              "Reports of all SAEs must be communicated as soon as possible to the appropriate Institutional Review Board (IRB) or Independent Ethics Committee (IEC) and/or reported in accordance with local laws and regulations",
+              "The report of the serious adverse event, after due analysis, shall be forwarded by the investigator to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of the occurrence of the serious adverse event",
+              "The study center must transmit the SAE form through an email to safety@catawbaresearch.com, drugsafety@aleorderm.com and Aleor study manager",
+              "The CRO must notify the Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event"
+            ]
+          }
+        ]
+      },
+      "confidence": 0.8642857142857142,
+      "source_sections": [
+        "ae_qna"
+      ],
+      "agent_reasoning": "generic_qna_completed"
+    }
+  }
+}

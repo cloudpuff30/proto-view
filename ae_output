@@ -1,0 +1,229 @@
+{
+            "id": "how_are_aes_reported",
+            "question": "How are adverse events reported (workflow, forms, timing, responsible roles)?",
+            "answer": "Adverse events are defined as any untoward medical occurrence in a subject administered a medicinal product, regardless of severity or causal relationship with the treatment. These events can be observed by an investigator or study coordinator, or reported by the subject, and can be related or not related to the study drug. All adverse events must be documented on subject records, with details including date of onset, description, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and outcome. Severe irritation that requires treatment will be reported as an adverse event. The investigator is responsible for notifying the clinical research organization and sponsor promptly of any inspections scheduled by regulatory authorities, and promptly forwarding copies of inspection reports to the sponsor. Any modifications to the protocol must be submitted to and have documented approval from the sponsor and the IRB/IEC prior to implementation, with the exception of amendments initiated to eliminate apparent immediate hazards to a subject or subjects. In such cases, the principal investigator must notify the sponsor immediately and the IRB/IEC within 5 working days after implementation.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on the definition, documentation, and reporting of adverse events, as well as the roles and responsibilities of the investigator and the protocol for modifications.",
+            "sources": [
+              "5.6 Adverse Events",
+              "12.7 Modifications to the Protocol"
+            ]
+          },
+          {
+            "id": "what_is_ae_definition",
+            "question": "What is the study-specific definition and scope of an Adverse Event (AE)?",
+            "answer": "In this study, an Adverse Event (AE) is defined as any untoward medical occurrence, including signs, symptoms, or abnormal laboratory findings, in a subject administered a medicinal product, regardless of its severity. This does not necessarily have to have a causal relationship with the treatment. AEs can be observed by an Investigator or Study Coordinator or reported by the Subject, and can be related or not related to the study drug. All AEs must be documented on Subject records with details such as date of onset, description of the AE, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and the outcome. A Serious Adverse Event (SAE) is considered as such if it results in outcomes such as death, a life-threatening event, in-subject hospitalization or prolongation of existing hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, or any other important medical event. Any SAE, whether deemed drug-related or not, must be reported by the Investigator to the CRO, Central Licencing Authority, Sponsor, and Ethics Committee within 24 hours.",
+            "confidence": 1.0,
+            "rationale": "The definition and scope of Adverse Events (AEs) and Serious Adverse Events (SAEs) are clearly outlined in the provided context.",
+            "sources": [
+              "5.6 Adverse Events",
+              "10.3 Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "what_aes_are_considered",
+            "question": "What adverse events are considered in this study (types, exclusions, unsolicited vs prespecified)?",
+            "answer": "In this study, adverse events are considered as any untoward medical occurrence (sign, symptom or abnormal laboratory finding) regardless of severity in a subject administered a medicinal product. This includes events observed by an investigator or study coordinator or reported by the subject, whether related to the study drug or not. Details such as date of onset, description, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution and the outcome must be documented. Serious adverse events are those that result in death, a life-threatening event, in-subject hospitalization or prolongation of existing hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, or any other important medical event. Any serious adverse event must be reported by the investigator to the CRO, Central Licensing Authority, Sponsor, and Ethics Committee within 24 hours of becoming aware of its occurrence. If the investigator fails to report any serious adverse event within the stipulated period, they must provide a reason for the delay. The report of the serious adverse event, after due analysis, must be forwarded by the investigator to the relevant authorities within fourteen days of the occurrence.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed description of what constitutes an adverse event and a serious adverse event in the study, as well as the procedures for documenting and reporting these events.",
+            "sources": [
+              "5.6 Adverse Events",
+              "10.3 Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "which_identifiers_required_for_ae_form",
+            "question": "Which identifiers must be captured on the AE form (e.g., STUDYID, SITEID, SUBJID)?",
+            "answer": "The protocol does not explicitly specify which identifiers must be captured on the AE form. However, it does mention that all adverse events should be documented on Subject records with details such as date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome. Furthermore, all information requested in the eCRFs needs to be supplied, including subject identification, date(s), assessment values, etc. The Investigator is required to verify that all of the requested information is accurately recorded in the eCRFs.",
+            "confidence": 0.8,
+            "rationale": "The protocol mentions the need for detailed documentation of adverse events and the requirement for accurate recording of information in the eCRFs, but does not provide specific identifiers that must be captured on the AE form.",
+            "sources": [
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "The Investigator is required to verify that all of the requested information is accurately recorded in the eCRFs. All information requested in the eCRFs needs to be supplied, including subject identification, date(s), assessment values, etc., and any omission or discrepancy will require explanation."
+            ]
+          },
+          {
+            "id": "is_any_ae_indicator_used",
+            "question": "Is an 'Any Adverse Event' indicator (AEYN) required and how is it recorded?",
+            "answer": "Yes, an 'Any Adverse Event' indicator (AEYN) is required and it is recorded in the Subject records. All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, should be documented with details such as date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome. Serious Adverse Events are defined as any event that results in outcomes such as death, life-threatening adverse event, in-Subject hospitalization or prolongation of existing hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, or any 'other' important medical event.",
+            "confidence": 1.0,
+            "rationale": "The protocol explicitly states that all adverse events, whether related to the study drug or not, should be documented in the Subject records with detailed information. It also provides a definition for Serious Adverse Events.",
+            "sources": [
+              "5.6 Adverse Events",
+              "10.3 Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "are_categories_or_subcategories_used",
+            "question": "Are AE categories or subcategories used (AECAT/AESCAT), and how are they defined?",
+            "answer": "The clinical trial protocol does not explicitly mention the use of AE categories or subcategories (AECAT/AESCAT). However, it does provide a definition for an adverse event (AE). An AE is defined as any untoward medical occurrence (sign, symptom or abnormal laboratory finding) regardless of severity in a Subject or clinical-trial Subject administered a medicinal product and which does not necessarily have to have a causal relationship with this treatment. All AEs, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, with details such as date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+            "confidence": 0.8,
+            "rationale": "The protocol provides a detailed definition of an adverse event (AE) and the process for documenting it, but does not mention AE categories or subcategories (AECAT/AESCAT).",
+            "sources": [
+              "Adverse Events section"
+            ]
+          },
+          {
+            "id": "is_sponsor_record_id_required",
+            "question": "Is a sponsor-defined record identifier (AESPID) required, and for what purpose?",
+            "answer": "The clinical trial protocol does not specify the requirement for a sponsor-defined record identifier (AESPID).",
+            "confidence": 1.0,
+            "rationale": "The provided context does not contain any information or guidelines regarding the use or requirement of a sponsor-defined record identifier (AESPID).",
+            "sources": []
+          },
+          {
+            "id": "how_to_collect_reported_term_and_code",
+            "question": "How should the reported AE term (AETERM) be collected, and how is it coded (e.g., to AEDECOD)?",
+            "answer": "The reported AE term (AETERM) should be collected through documentation on Subject records. This documentation should include details such as the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product, the degree of severity, the seriousness, date of resolution, and the outcome. All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, should be documented. The coding of the AE term (AEDECOD) is not explicitly specified in the provided context. However, it is typically done using a standardized medical coding dictionary such as MedDRA (Medical Dictionary for Regulatory Activities), which is listed in the abbreviations but not explicitly linked to AE coding in the context.",
+            "confidence": 0.85,
+            "rationale": "The context provides detailed instructions on how adverse events should be documented, but does not provide specific instructions on how they should be coded. The mention of MedDRA in the abbreviations suggests that it might be used for AE coding, but this is not explicitly stated.",
+            "sources": [
+              "An adverse event is defined as any untoward medical occurrence (sign, symptom or abnormal laboratory finding) regardless of severity in a Subject or clinical-trial Subject administered a medicinal product and which does not necessarily have to have a causal relationship with this treatment. All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "LIST OF ABBREVIATIONS"
+            ]
+          },
+          {
+            "id": "when_are_aes_collected",
+            "question": "When are AEs collected (start and end of collection window, including follow-up)?",
+            "answer": "Adverse events (AEs) are collected throughout the duration of the clinical trial, starting from the administration of the first dose of the study drug and continuing until the end of the treatment period, which should not exceed 12 weeks. AEs are documented on subject records, with details such as date of onset, description of the AE, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and outcome. AEs can be observed by an Investigator or Study Coordinator or reported by the Subject, and they can be related or not related to the study drug. All dose modifications, which may be decided by the Investigator based on a documented phone consultation or an unscheduled visit, must be reported on the Study Medication Log & Dosing Compliance eCRF. If the blind is broken for any reason, the Catawba Research medical monitor should be contacted, the Sponsor must be notified, and the event of unblinding should be documented in the source notes.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information about the collection of adverse events (AEs) during the clinical trial, including the start and end of the collection window, the roles responsible for observing and reporting AEs, and the documentation process.",
+            "sources": [
+              "After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment will be reported as an adverse event.",
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "The treatment period should not be extended beyond 12 weeks due to missed doses or rest periods.",
+              "All dose modifications must be reported on the appropriate Study Medication Log & Dosing Compliance eCRF.",
+              "Whenever possible, the Catawba Research medical monitor should be contacted before breaking the blind for any subject. The Sponsor must be notified in the event the blind is broken. The event of unblinding shall be documented in the source notes."
+            ]
+          },
+          {
+            "id": "whom_to_report_aes",
+            "question": "To whom should adverse events be reported (contacts, roles, escalation)?",
+            "answer": "The protocol does not explicitly specify to whom adverse events should be reported. However, it does mention that the Principal Investigator is required to notify the Sponsor and the IRB/IEC of any protocol amendments, especially those initiated to eliminate apparent immediate hazards to a subject or subjects, within 5 working days after implementation. The Principal Investigator is also expected to submit a final report to the IRB/IEC and the Sponsor within one month of study completion or discontinuation. Therefore, it can be inferred that adverse events, which could be considered as 'immediate hazards', should be reported to the Sponsor and the IRB/IEC.",
+            "confidence": 0.7,
+            "rationale": "The protocol does not directly address the reporting of adverse events. However, based on the responsibilities assigned to the Principal Investigator in relation to protocol amendments and final report submission, it can be inferred that the Principal Investigator should report adverse events to the Sponsor and the IRB/IEC.",
+            "sources": [
+              "Such revisions must be submitted to and have documented approval from the Sponsor and the IRB/IEC prior to implementation.",
+              "The Principal Investigator is expected to submit a final report to the IRB/IEC and the Sponsor within one (1) month of study completion or discontinuation."
+            ]
+          },
+          {
+            "id": "which_sae_criteria_apply",
+            "question": "Which seriousness criteria define SAEs for this study?",
+            "answer": "The protocol does not provide specific seriousness criteria that define Serious Adverse Events (SAEs) for this study.",
+            "confidence": 1.0,
+            "rationale": "The provided context does not include any information or criteria that define what constitutes a Serious Adverse Event (SAE) in this particular study. While the protocol does mention adverse events and their documentation, it does not provide specific criteria for seriousness.",
+            "sources": [
+              "No specific section or page identifiable in the provided context"
+            ]
+          },
+          {
+            "id": "intensity_severity_of_ae",
+            "question": "What is the intensity/severity grading for AEs (e.g., CTCAE) and how is it interpreted?",
+            "answer": "The intensity or severity grading for Adverse Events (AEs) in this clinical trial is based on a scale from 0 to 4, as outlined in the Investigator's Global Assessment (IGA) Scale for Acne Vulgaris. Grade 0 represents clear skin with no inflammatory or non-inflammatory lesions, while Grade 4 represents severe conditions with many non-inflammatory lesions and some inflammatory lesions, but no more than a few nodular lesions. Subjects with a baseline irritation score of 3 (severe, marked/intense) are not enrolled in the trial. After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment is reported as an adverse event. All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, are documented on Subject records, with details including date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome. All reported adverse events and serious adverse events are recorded and reported as per section 10.0 Adverse Events.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed description of the grading system for adverse events, the process for reporting these events, and the criteria for documenting and assessing the severity of these events.",
+            "sources": [
+              "Subjects with a baseline irritation score of 3 (severe, marked/intense) will not be enrolled. After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment will be reported as an adverse event.",
+              "Table 2: Investigator's Global Assessment (IGA) Scale for Acne Vulgaris",
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "All reported adverse events and serious adverse events will be recorded and reported as per section 10.0 Adverse Events."
+            ]
+          },
+          {
+            "id": "which_coding_dictionary",
+            "question": "Which coding dictionary and version are used for AE coding?",
+            "answer": "The clinical trial protocol does not specify which coding dictionary and version are used for AE (Adverse Event) coding.",
+            "confidence": 1.0,
+            "rationale": "The provided context does not mention or provide information about the specific coding dictionary or version used for AE coding in this clinical trial protocol. This information might be included in other sections of the protocol not provided in the context.",
+            "sources": []
+          },
+          {
+            "id": "how_to_handle_prespecified_vs_spontaneous",
+            "question": "How should prespecified versus spontaneous AEs be handled and reported?",
+            "answer": "Prespecified and spontaneous adverse events (AEs) should be handled and reported by documenting them on the subject's records. This documentation should include details such as the date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product, the degree of severity, the seriousness, date of resolution and the outcome. The Investigator or Study Coordinator who observes the AE or the Subject who reports it are responsible for this documentation. In cases where the treatment regimen needs to be modified due to an AE, the Investigator should make this decision based on a documented phone consultation or at an unscheduled visit. All dose modifications must be reported on the Study Medication Log & Dosing Compliance eCRF. If the blind is broken due to an AE, the Catawba Research medical monitor should be contacted, the Sponsor must be notified, and the event of unblinding should be documented in the source notes.",
+            "confidence": 1.0,
+            "rationale": "The context provides clear instructions on how to handle and report adverse events, including the roles responsible for documentation and the details that need to be included in the documentation.",
+            "sources": [
+              "After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment will be reported as an adverse event.",
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "The Investigator may make this decision based upon a documented phone consultation or at an unscheduled visit. All dose modifications must be reported on the appropriate Study Medication Log & Dosing Compliance eCRF.",
+              "Whenever possible, the Catawba Research medical monitor should be contacted before breaking the blind for any subject. The Sponsor must be notified in the event the blind is broken. The event of unblinding shall be documented in the source notes."
+            ]
+          },
+          {
+            "id": "how_to_capture_timing",
+            "question": "How should AE start/end date and time and ongoing status be captured?",
+            "answer": "Adverse events (AEs) are defined as any untoward medical occurrence in a subject administered a medicinal product, regardless of severity or causal relationship with the treatment. AEs should be documented on subject records, with details such as date of onset, description, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and outcome. Both AEs observed by an Investigator or Study Coordinator and those reported by the subject should be documented, whether they are related to the study drug or not. Serious adverse events (SAEs) should be reported to the Central Licencing Authority, Head of the institution where the trial has been conducted (if applicable), the Chairperson of the ethics committee, Sponsor (Aleor) and CRO (Catawba Research) within fourteen days of occurrence. The CRO must notify Aleor's Study Manager and Drug Safety Department within 24 hours of the initial notification of the event. If appropriate, Aleor's Drug Safety Department will notify the U.S. Food and Drug Administration (FDA) and, if applicable, other agencies of drug related SAEs.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed instructions on how to capture and report adverse events and serious adverse events in the clinical trial.",
+            "sources": [
+              "section 5.6 Adverse Events",
+              "clause (ix)-section 35 of Part-B of Chapter-V of New Drugs & Clinical Trial Rules; 2019"
+            ]
+          },
+          {
+            "id": "which_anatomical_qualifiers",
+            "question": "Which anatomical qualifiers should be captured (location, laterality, directionality, portion/total)?",
+            "answer": "The protocol does not specify any anatomical qualifiers that should be captured such as location, laterality, directionality, portion/total.",
+            "confidence": 1.0,
+            "rationale": "The provided context does not include any information or requirements about capturing anatomical qualifiers. It mainly discusses the procedures for handling adverse events, treatment regimen, and COVID-19 symptom screening.",
+            "sources": []
+          },
+          {
+            "id": "which_actions_outcomes",
+            "question": "Which actions and outcomes should be captured for AEs (treatment changes, outcomes, discontinuations)?",
+            "answer": "For adverse events (AEs), the actions and outcomes that should be captured include treatment changes, outcomes, and discontinuations. Treatment changes may include the investigator instructing subjects to stop the application of treatment to reduce discomfort and allow local skin reactions to subside. Treatment should resume as soon as the reaction subsides sufficiently to allow reapplication, and all dose modifications must be reported on the Study Medication Log & Dosing Compliance eCRF. Subjects should not modify or resume the treatment regimen without consultation with the investigator. If a subject's condition worsens or lesions do not respond to treatment, they should be re-evaluated by the investigator and management reconsidered. In terms of outcomes, all adverse events should be documented on subject records, including details such as date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product, the degree of severity, the seriousness, date of resolution, and the outcome. If a subject is discontinued from the study due to an AE, this should also be documented.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed instructions on how to handle adverse events, including treatment changes, outcomes, and discontinuations.",
+            "sources": [
+              "After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment will be reported as an adverse event.",
+              "All dose modifications must be reported on the appropriate Study Medication Log & Dosing Compliance eCRF.",
+              "Subjects whose condition worsens or lesions do not respond to treatment should be re-evaluated by the Investigator and management reconsidered.",
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome.",
+              "If a Subject is discontinued from the study during an Unscheduled Visit, the Unscheduled Visit will be referred to as an Early Discontinuation Visit."
+            ]
+          },
+          {
+            "id": "relationship_to_study_medication",
+            "question": "How should relationships to study and non-study treatments be assessed and recorded?",
+            "answer": "Relationships to study and non-study treatments should be assessed and recorded based on the occurrence of adverse events. Adverse events are defined as any untoward medical occurrence in a subject administered a medicinal product, regardless of its severity or causal relationship with the treatment. All adverse events, whether observed by an investigator or study coordinator or reported by the subject, should be documented on subject records. This documentation should include details such as the date of onset, description of the event, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and the outcome. The relationship to the investigational product can be classified as 'probable' or 'definite' based on the Principal Investigator's clinical experience and the temporal relationship between the use of the study drug and the adverse event. Serious adverse events are those that result in outcomes such as death, life-threatening events, hospitalization, significant disability/incapacity, congenital anomaly/birth defect, or any other important medical event. All dose modifications must be reported on the Study Medication Log & Dosing Compliance eCRF.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on how relationships to study and non-study treatments should be assessed and recorded, primarily through the monitoring and documentation of adverse events and serious adverse events. It also outlines the roles of the investigator and subject in this process.",
+            "sources": [
+              "5.6 Adverse Events",
+              "10.3 Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "which_aesi",
+            "question": "Which Adverse Events of Special Interest (AESI) apply, if any?",
+            "answer": "The Adverse Events of Special Interest (AESI) in this clinical trial protocol include severe irritation that requires treatment, which will be reported as an adverse event. This is particularly relevant for subjects who experience local irritation reactions in the treatment area, which are common. Any modifications to the treatment regimen, including stopping the application of treatment or 'rest periods', must be reported on the Study Medication Log & Dosing Compliance eCRF. Additionally, subjects whose condition worsens or whose lesions do not respond to treatment should be re-evaluated by the Investigator. All adverse events, regardless of severity or relation to the study drug, must be documented on subject records with detailed information.",
+            "confidence": 1.0,
+            "rationale": "The protocol explicitly mentions severe irritation that requires treatment as an adverse event. It also outlines the process for documenting and reporting all adverse events, including those that may not be directly related to the study drug.",
+            "sources": [
+              "After baseline, severe irritation (i.e., grade 3, described as severe or marked/intense) that requires treatment will be reported as an adverse event.",
+              "All adverse events, whether observed by an Investigator or Study Coordinator or reported by the Subject, whether related to study drug or not related to study drug, shall be documented on Subject records, together with details, i.e. date of onset, description of the AE, the duration and intensity of each episode, the action taken, the relationship to the investigational product and the degree of severity, the seriousness, date of resolution and the outcome."
+            ]
+          },
+          {
+            "id": "what_are_saes",
+            "question": "What are Serious Adverse Events (SAEs) in this study? Provide the full definition and inclusions/exclusions.",
+            "answer": "In this study, Serious Adverse Events (SAEs) are defined as any Adverse Event or Suspected Adverse Reaction that, in the view of either the investigator or sponsor, results in any of the following outcomes: death; a life-threatening adverse event; in-Subject hospitalization or prolongation of existing hospitalization; a persistent or significant disability/incapacity; a congenital anomaly/birth defect; or any 'other' important medical event. Importantly, medical events that may not result in death, be life-threatening, or require hospitalization may still be considered SAEs if they may jeopardize the Subject and may require medical or surgical intervention to prevent one of the outcomes listed in this definition. Any additional adverse events, which the Principal Investigator considers significant, should also be reported as SAEs. All SAEs, whether deemed drug-related or not, must be reported by the Investigator to the CRO (Catawba Research), Central Licencing Authority, Sponsor (Aleor) and Ethics Committee within 24 hours.",
+            "confidence": 1.0,
+            "rationale": "The definition, outcomes, and reporting requirements for Serious Adverse Events (SAEs) are clearly outlined in the provided context.",
+            "sources": [
+              "Section 10.3 Serious Adverse Events"
+            ]
+          },
+          {
+            "id": "how_to_report_saes",
+            "question": "How should Serious Adverse Events be handled and reported (process, timelines, contacts, follow-up)?",
+            "answer": "Serious Adverse Events (SAEs) are defined as any untoward medical occurrence that results in outcomes such as death, a life-threatening event, in-subject hospitalization or prolongation of existing hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, or any other important medical event. These events may not necessarily result in death, be life-threatening, or require hospitalization, but may be considered SAEs when they may jeopardize the subject and may require medical or surgical intervention to prevent one of the outcomes listed in this definition. All adverse events, including SAEs, whether observed by an investigator or study coordinator or reported by the subject, should be documented on subject records, with details such as date of onset, description of the event, duration and intensity of each episode, action taken, relationship to the investigational product, degree of severity, seriousness, date of resolution, and outcome. The protocol does not explicitly specify the process and timelines for reporting SAEs, or the roles responsible for handling and reporting SAEs.",
+            "confidence": 0.85,
+            "rationale": "The protocol provides definitions for adverse events and serious adverse events, and states that these should be documented on subject records with detailed information. However, it does not provide specific instructions on the process, timelines, and responsible roles for handling and reporting serious adverse events.",
+            "sources": [
+              "5.6 Adverse Events",
+              "10.3 Serious Adverse Events"
+            ]
+          }

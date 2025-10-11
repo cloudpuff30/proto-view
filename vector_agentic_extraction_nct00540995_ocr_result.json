@@ -13,116 +13,516 @@
       "efficacy_endpoints",
       "inclusion_criteria",
       "exclusion_criteria",
-      "study_design"
+      "study_design",
+      "dosing_regimen",
+      "safety_monitoring",
+      "statistical_analysis",
+      "vital_signs",
+      "concomitant_medications",
+      "medical_history",
+      "laboratory_tests",
+      "pharmacokinetics",
+      "ecg"
     ],
     "extraction_approach": "parallel",
-    "overall_confidence": 0.85
+    "overall_confidence": 0.4915873015873016
   },
   "category_extractions": {
-    "efficacy_endpoints": {
+    "study_design": {
       "fields": {
-        "primary_efficacy_endpoint": "OS, RFS, EFS, TRM, and RR",
-        "secondary_endpoints": "Infection and acute- chronic- GVHD",
-        "response_criteria": "Morphologic complete remission (CR), Cytogenetic complete remission (CRc), Molecular complete remission (CRm), Morphologic partial remission (PR), Treatment Failure",
-        "endpoint_timing": "Periodically according to the treatment schedule",
-        "biomarker_endpoints": null
+        "study_type": null,
+        "randomization": null,
+        "blinding": null,
+        "control_group": null,
+        "study_phases": "Phase II"
       },
-      "confidence": 0.9,
+      "confidence": 0.2,
       "source_sections": [
-        "Analysis of Clinical Endpoints",
-        "Criteria for Evaluation: Chronic Myeloid Leukemia (CML)",
-        "Endpoint Definitions"
+        "10.3 Phase II Monitoring"
       ],
-      "agent_reasoning": "The primary and secondary efficacy endpoints are clearly stated in the text. The response criteria are also clearly defined with different categories of remission and treatment failure. The timing of endpoint assessment is mentioned as periodic according to the treatment schedule. However, there is no mention of biomarker-related efficacy endpoints."
-    },
-    "adverse_events": {
-      "fields": {
-        "primary_safety_endpoint": null,
-        "dose_limiting_toxicity": "Dose limiting toxicity (DLT) in a given patient is defined as: any grade 3 or 4 toxicity per the modified Bearman Scale (appendix X). Hematologic DLT is defined as: grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria.",
-        "adr_reporting": "Adverse events must be reported to the City of Hope DSMB and IRB according to definitions and guidelines at http://www.infosci.coh.org/gcrc/doc/dsmp.doc and http://resadmin.coh.org/doc/irb3810.doc which are defined below. SAE's will be monitored by the PMT. Less than serious adverse events will be reported only at the time of protocol continuation reports. All AE's occurring during the study will be recorded in the CRF. Grade 3, 4 toxicity will be reported to the IRB except Grade 3, 4 laboratory abnormalities which will be reported only if clinically significant.",
-        "safety_monitoring_frequency": "The frequency for the recording of toxicities are outlined in Appendix V and Appendix X.",
-        "stopping_rules": "Early Stopping Criteria: For each adverse outcome, stop if the cumulative number of patients reaches or exceeds the following limits: [Table of Early Stopping Criteria]"
-      },
-      "confidence": 0.9,
-      "source_sections": [
-        "16.0 DATA AND SAFETY MONITORING PLAN",
-        "7.1 Dose limiting toxicity (DLT)",
-        "C. Adverse Events",
-        "Early Stopping Criteria"
-      ],
-      "agent_reasoning": "The document provides clear definitions for dose limiting toxicity and the reporting of adverse drug reactions. It also outlines the frequency of safety monitoring and provides a table for early stopping criteria. However, it does not specify a primary safety endpoint."
+      "agent_reasoning": "Only the study phase is mentioned in the text."
     },
     "demographics": {
       "fields": {
-        "age_range": "older than 6 years and the upper age limit for this study is 55 years",
-        "gender": "All eligible patients from both genders",
-        "population_type": "patients with advanced hematological malignancies",
+        "age_range": null,
+        "gender": "Both genders",
+        "race": {
+          "American Indian or Alaskan Native": "<1%",
+          "Asian or Pacific Islander": "8%",
+          "Black, not of Hispanic Origin": "2%",
+          "Hispanic": "33%",
+          "White, not of Hispanic Origin": "55%",
+          "Other or unknown": "2%"
+        },
+        "ethnicity": null,
+        "population_type": "Patients with advanced hematological malignancies",
         "sample_size": null,
-        "health_status": "Patients must have an ejection fracture of greater than or equal to 50%, serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min, a bilirubin of less than or equal to 1.5, SGOT and SGPT less than 5 times the upper limit of normal, FEV1 and DLCO should be greater than 50% of predicted normal value, Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days"
+        "health_status": "Advanced hematological malignancies"
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "Page 40",
+        "Page 26"
+      ],
+      "agent_reasoning": "Gender and race distributions are provided. Health status and population type are mentioned but no age range, sample size or specific ethnicity information is given."
+    },
+    "efficacy_endpoints": {
+      "fields": {
+        "primary_efficacy_endpoint": null,
+        "secondary_endpoints": null,
+        "response_criteria": null,
+        "endpoint_timing": null,
+        "biomarker_endpoints": null
+      },
+      "confidence": 0.0,
+      "source_sections": [
+        "10.3 Phase II Monitoring",
+        "5.1.4 Patients must be older than 6 years and the upper age limit for this study is 55 years.",
+        "5.2 Exclusion Criteria"
+      ],
+      "agent_reasoning": "The provided context does not contain information on primary efficacy endpoint, secondary endpoints, response criteria, endpoint timing, or biomarker endpoints."
+    },
+    "safety_monitoring": {
+      "fields": {
+        "monitoring_frequency": null,
+        "safety_labs": null,
+        "clinical_assessments": [
+          "Toxicities will be recorded using two distinct grading systems; the modified Bearman Scale and the NCI CTCAE 3.0 Scale"
+        ],
+        "imaging_safety": [
+          "Prior to delivery of therapy, a mega voltage CT (MVCT) scan is performed on the Tomotherapy unit",
+          "At that point in time, a second MVCT is obtained thru the level of the kidneys",
+          "If deemed appropriate by the M.D., the physicist and/or radiation therapist, a third MVCT scan may be acquired through the pelvic region prior to treating through the pelvis"
+        ],
+        "monitoring_committee": null
+      },
+      "confidence": 0.6,
+      "source_sections": [
+        "10.3 Phase II Monitoring",
+        "6.5.4. Delivery of Treatment Fraction"
+      ],
+      "agent_reasoning": "Clinical assessments and imaging safety procedures are mentioned but no information on monitoring frequency, safety labs, or monitoring committee."
+    },
+    "statistical_analysis": {
+      "fields": {
+        "sample_size": null,
+        "power_calculation": null,
+        "primary_analysis": null,
+        "interim_analysis": "No interim analysis for efficacy during the phase II stage",
+        "significance_level": null
+      },
+      "confidence": 0.4,
+      "source_sections": [
+        "10.3 Phase II Monitoring"
+      ],
+      "agent_reasoning": "Only interim analysis information is provided"
+    },
+    "dosing_regimen": {
+      "fields": {
+        "starting_dose": "1200 cGy",
+        "dose_escalation": "1200 cGy=150 cGy x 8 doses, 1350 cGy=150 cGy x 9 doses, 1500 cGy=150 cGy x 10 doses, 1750 cGy=175 cGy x 10 doses, 2000 cGy=200 cGy x 10 doses",
+        "administration_route": null,
+        "dosing_frequency": "For patients receiving two fractions on the same day, there must be a minimum of six hours between fractions.",
+        "dose_modifications": "If 0/3 patients experience DLT, 3 patients will be treated at the next dose level. If DLT attributable to the study treatment is experienced in exactly 1/3 patients, 3 more patients (for a total of 6) will be treated at that dose level. If no additional DLT is observed at the expanded dose level (e.g., 1/6 with DLT), the dose will be escalated."
+      },
+      "confidence": 0.8,
+      "source_sections": [
+        "7.2 Dose Escalation Schedule: IMRT"
+      ],
+      "agent_reasoning": "Starting dose, dose escalation, dosing frequency and dose modifications were clearly stated. Administration route was not mentioned."
+    },
+    "vital_signs": {
+      "fields": {
+        "blood_pressure": null,
+        "pulse": null,
+        "temperature": null,
+        "respiratory_rate": null,
+        "oxygen_saturation": null,
+        "weight": null,
+        "height": null,
+        "bmi": null
+      },
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided context does not contain any information about the required vital signs."
+    },
+    "exclusion_criteria": {
+      "fields": {
+        "medical_exclusions": "Patients with documented acute myeloid leukemia not in first remission or second remission i.e. after failing remission induction therapy or in relapse or beyond second remission. Patients with chronic myeloid leukemia in blastic phase of the disease.",
+        "medication_exclusions": "Prior therapy, except for VP-16 and busulfan",
+        "lab_exclusions": "Ejection fracture of less than 50% by MUGA or echocardiogram",
+        "pregnancy_exclusions": null,
+        "other_exclusions": "Patients who have not reached their 6th birthday or have passed their 55th birthday. Patients without a HLA (A, B, C, DR) identical sibling or fully-matched unrelated donor who is willing to donate bone marrow or primed blood stem cells."
       },
       "confidence": 0.9,
       "source_sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "agent_reasoning": "The document provides clear exclusion criteria related to medical conditions, medications, lab values, and other factors. No pregnancy-related exclusions were mentioned."
+    },
+    "inclusion_criteria": {
+      "fields": {
+        "disease_requirements": "Patients have documented acute myeloid leukemia not in first remission or second remission i.e. after failing remission induction therapy or in relapse or beyond second remission OR Patients have chronic myeloid leukemia in blastic phase of the disease. Patients with refractory anemia with excess blasts and in transformation will be eligible.",
+        "age_requirements": "Patient must have reached their 6th birthday and must not have passed their 55th birthday.",
+        "performance_status": "Does the subject have an ejection fracture of greater than or equal to 50% by MUGA or echocardiogram?",
+        "prior_therapy": "Prior therapy with VP-16 and busulfan is allowed.",
+        "lab_requirements": "Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min. A bilirubin of less than or equal to 1.5. Patients should also have an SGOT and SGPT less than 5 times the upper limit of normal. Pulmonary function tests including DLCO will be performed. FEV1 and DLCO should be greater than 50% of predicted normal value."
+      },
+      "confidence": 1.0,
+      "source_sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
         "5.1.4",
         "5.1.5",
         "5.1.6",
         "5.1.7",
         "5.1.8",
-        "5.1.9",
-        "5.1.10",
-        "13.0 WOMEN AND MINORITIES GUIDELINES"
+        "5.1.9"
       ],
-      "agent_reasoning": "The document provides clear information about the age range and gender of the participants. It also describes the health status requirements for the participants, including specific medical conditions and test results. The population type is specified as patients with advanced hematological malignancies. However, the document does not provide a specific sample size."
+      "agent_reasoning": "All the information is clearly stated in the context."
     },
-    "inclusion_criteria": {
+    "concomitant_medications": {
       "fields": {
-        "disease_requirements": "Patients must have documented acute myeloid leukemia not in first remission or second remission i.e. after failing remission induction therapy or in relapse or beyond second remission. Patients with chronic myeloid leukemia in blastic phase of the disease are also eligible. Patients with refractory anemia with excess blasts and in transformation will be eligible.",
-        "age_requirements": "Patients must have reached their 6th birthday and must not have passed their 55th birthday.",
-        "performance_status": null,
-        "prior_therapy": "Prior therapy with VP-16 and busulfan is allowed. Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days.",
-        "lab_requirements": "Patients must have an ejection fracture of greater than or equal to 50%. Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min. A bilirubin of less than or equal to 1.5. Patients should also have an SGOT and SGPT less than 5 times the upper limit of normal. FEV1 and DLCO should be greater than 50% of predicted normal value."
+        "prohibited_medications": null,
+        "allowed_medications": null,
+        "medication_restrictions": null,
+        "washout_period": null,
+        "drug_interactions": null,
+        "rescue_medications": null,
+        "documentation_requirements": null,
+        "medication_timing": null
       },
-      "confidence": 0.9,
+      "confidence": 0.0,
       "source_sections": [
-        "Context from relevant document sections",
-        "Page 15"
+        "10.3 Phase II Monitoring",
+        "Page 25",
+        "Page 42"
       ],
-      "agent_reasoning": "The document provides clear information about the disease, age, prior therapy, and lab requirements for inclusion in the clinical trial. However, it does not provide specific information about the performance status requirements."
+      "agent_reasoning": "The provided text does not contain information about concomitant medications."
     },
-    "study_design": {
+    "pharmacokinetics": {
       "fields": {
-        "study_type": "Single center phase I/II trial",
-        "randomization": null,
-        "blinding": null,
-        "control_group": null,
-        "study_phases": "Phase I (dose escalation), Phase II (expanded enrollment at the MTD)"
+        "pk_sampling_schedule": null,
+        "pk_parameters": null,
+        "sample_collection": null,
+        "sample_processing": null,
+        "pk_analysis_methods": null,
+        "sparse_sampling": null,
+        "pk_objectives": null,
+        "drug_levels": null
       },
-      "confidence": 0.6,
-      "source_sections": [
-        "7.0 STUDY DESIGN AND RULES FOR DOSE ESCALATION",
-        "10.3 Phase II Monitoring"
-      ],
-      "agent_reasoning": "The study type is clearly stated as a single center phase I/II trial. The study phases are also clearly described as Phase I (dose escalation) and Phase II (expanded enrollment at the MTD). However, there is no clear information about randomization, blinding, or control group in the provided context."
+      "confidence": 0.0,
+      "source_sections": [],
+      "agent_reasoning": "The provided text does not contain any information related to pharmacokinetics."
     },
-    "exclusion_criteria": {
+    "ecg": {
       "fields": {
-        "medical_exclusions": "Patients with a psychological or medical condition that the treating physician deems unacceptable to proceed to allogeneic bone marrow transplant. Patients who have previously undergone a blood/marrow transplant and now have relapsed disease. Prior radiation therapy/exposure that prevents the patient from receiving IMRT.",
-        "medication_exclusions": null,
-        "lab_exclusions": "Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min. A bilirubin of less than or equal to 1.5. Patients should also have an SGOT and SGPT less than 5 times the upper limit of normal. Pulmonary function tests including DLCO will be performed. FEV1 and DLCO should be greater than 50% of predicted normal value.",
-        "pregnancy_exclusions": "Is the patient currently pregnant or nursing? Patient must not be pregnant or nursing because of the teratogenic potential of the drugs/radiation in this study. Women/men of reproductive potential must have agreed to use an effective contraceptive method.",
-        "other_exclusions": "Patients must be older than 6 years and the upper age limit for this study is 55 years. A cardiac evaluation with electrocardiogram and MUGA or echocardiogram is required for all patients. Patients must have an ejection fracture of greater than or equal to 50%."
+        "ecg_type": null,
+        "ecg_timing": null,
+        "ecg_parameters": null,
+        "qtc_monitoring": null,
+        "ecg_abnormalities": "EKG showing ischemic changes or abnormal rhythm and echocardiogram showing ejection fraction <50% or abnormal wall motion",
+        "triplicate_ecgs": null,
+        "central_reading": null,
+        "ecg_equipment": null
       },
-      "confidence": 0.9,
+      "confidence": 0.3,
       "source_sections": [
-        "5.2 Exclusion Criteria",
-        "5.1.4 Patients must be older than 6 years and the upper age limit for this study is 55 years",
-        "5.1.5 A cardiac evaluation with electrocardiogram and MUGA or echocardiogram is required for all patients",
-        "5.1.6 Patients must have a serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min",
-        "5.1.7 A bilirubin of less than or equal to 1.5",
-        "5.1.8 Pulmonary function tests including DLCO will be performed",
-        "5.1.9 Time from the end of last induction or reinduction attempt should be greater than or equal to 21 days",
-        "5.1.10 A signed (IRB approved) informed consent document is required"
+        "5.2.5"
       ],
-      "agent_reasoning": "The information was clearly stated in the document under the section of exclusion criteria. However, there was no clear mention of medication exclusions."
+      "agent_reasoning": "Only ECG abnormalities were mentioned."
+    },
+    "laboratory_tests": {
+      "fields": {
+        "hematology_tests": null,
+        "chemistry_tests": "Serum Creatinine, Creatinine Clearance, Bilirubin, SGOT, SGPT",
+        "coagulation_tests": null,
+        "urinalysis": null,
+        "serology_tests": null,
+        "reference_ranges": "Serum creatinine of less than or equal to 1.2 or creatinine clearance >80 ml/min, Bilirubin of less than or equal to 1.5, SGOT and SGPT less than 5 times the upper limit of normal",
+        "test_frequency": null,
+        "fasting_requirements": null,
+        "sample_handling": null
+      },
+      "confidence": 0.7,
+      "source_sections": [
+        "7",
+        "8",
+        "9"
+      ],
+      "agent_reasoning": "Chemistry tests and reference ranges are mentioned but other fields are not present in the context."
+    },
+    "medical_history": {
+      "fields": {
+        "prior_medical_conditions": "acute myeloid leukemia not in first remission or second remission i.e. after failing remission induction therapy or in relapse or beyond second remission; chronic myeloid leukemia in blastic phase of the disease",
+        "surgical_history": null,
+        "prior_therapy": "Prior therapy with VP-16 and busulfan",
+        "disease_history": "acute myeloid leukemia not in first remission or second remission; chronic myeloid leukemia in blastic phase of the disease",
+        "family_history": null,
+        "cancer_history": "acute myeloid leukemia not in first remission or second remission; chronic myeloid leukemia in blastic phase of the disease",
+        "cardiovascular_history": "ejection fracture of greater than or equal to 50% by MUGA or echocardiogram",
+        "psychiatric_history": null,
+        "substance_use": null
+      },
+      "confidence": 0.85,
+      "source_sections": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "agent_reasoning": "Extracted information about prior medical conditions, prior therapy, disease history, cancer history, and cardiovascular history from the provided context. No information about surgical history, family history, psychiatric history, or substance use was found."
+    },
+    "adverse_events": {
+      "fields": {
+        "qa": [
+          {
+            "id": "how_are_aes_reported",
+            "question": "How are adverse events reported (workflow, forms, timing, responsible roles)?",
+            "answer": "Adverse events in the clinical trial are reported by the Protocol Management Team (PMT), which includes the Principal Investigator (PI), Collaborating Investigator(s), CRA/protocol nurse, and statistician. They are responsible for monitoring the data and safety of the study. The PMT uses the phase I tracking log to monitor data and safety for dose escalation during phase I of the trial. The data and safety are reported to the City of Hope DSMB after each dose level. For phase II of the trial, data and safety are reported to the City of Hope DSMB annually. A serious adverse event (SAE) is defined as any expected or unexpected adverse event that results in outcomes such as death, a life-threatening event, in-patient hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, causes cancer, or is an overdose. The attribution of an adverse event is assigned by the Principal Investigator using the Adverse Event Report (COH AER) form.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information about the process of reporting adverse events, the roles involved, and the definitions of different types of adverse events.",
+            "sources": [
+              "Page 27: 16.0 DATA AND SAFETY MONITORING PLAN",
+              "Page 28: Serious Adverse Event, Unexpected Adverse Event, Expected Adverse Event, Attribution"
+            ]
+          },
+          {
+            "id": "what_is_ae_definition",
+            "question": "What is the study-specific definition and scope of an Adverse Event (AE)?",
+            "answer": "In this study, an Adverse Event (AE) is defined as any unfavorable and unintended sign, symptom, or disease temporally associated with the use of a medicinal product, whether or not considered related to the medicinal product. The study uses two distinct grading systems to record toxicities and adverse events: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. Generally, the modified Bearman Scale is used to define 'early stopping' events (toxicities) and Dose Limiting Toxicity (DLT) events, while the NCI CTCAE 3.0 Scale is used for reporting adverse events. The only exception is for hematologic toxicities, for which the CTCAE 3.0 Scale is used. Early stopping rules are incorporated into the study for excessive toxicity, with specific criteria outlined in a table of Early Stopping Criteria. For each adverse outcome, the study will stop if the cumulative number of patients reaches or exceeds the limits specified in the table. Dose Limiting Toxicity (DLT) in a patient is defined as any grade 3 or 4 toxicity per the modified Bearman Scale, or grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria.",
+            "confidence": 1.0,
+            "rationale": "The study protocol provides detailed definitions and criteria for adverse events and dose limiting toxicities, as well as the grading systems used to record and report these events. It also outlines the early stopping rules for excessive toxicity.",
+            "sources": [
+              "Phase II Monitoring",
+              "Dose limiting toxicity (DLT)",
+              "Early Stopping Criteria"
+            ]
+          },
+          {
+            "id": "what_aes_are_considered",
+            "question": "What adverse events are considered in this study (types, exclusions, unsolicited vs prespecified)?",
+            "answer": "The study considers various types of adverse events, including cardiac, bladder, renal, pulmonary, hepatic, CNS, stomatitis, and GI toxicities. These are graded using two distinct systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The Bearman Scale is generally used to define 'early stopping' events, while the NCI CTCAE 3.0 Scale is used for reporting adverse events. However, an exception is made for hematologic toxicities, which are graded using the CTCAE 3.0 Scale. The study does not specify any exclusions for adverse events. The protocol does not explicitly differentiate between unsolicited and prespecified adverse events.",
+            "confidence": 0.9,
+            "rationale": "The context provides detailed information about the types of adverse events considered in the study and the grading systems used. However, it does not provide specific information about exclusions or the distinction between unsolicited and prespecified adverse events.",
+            "sources": [
+              "Early stopping rules are incorporated into the phase II portion of the study for excessive toxicity.",
+              "Toxicities will be recorded using two distinct grading systems; the modified Bearman Scale and the NCI CTCAE 3.0 Scale.",
+              "The only exception relates to how hematologic toxicities are graded and incorporated into the early stopping criteria. For hematologic toxicities the CTCAE 3.0 Scale will be used.",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "which_identifiers_required_for_ae_form",
+            "question": "Which identifiers must be captured on the AE form (e.g., STUDYID, SITEID, SUBJID)?",
+            "answer": "The context does not provide specific information on which identifiers must be captured on the AE form.",
+            "confidence": 1.0,
+            "rationale": "The provided context discusses the study design, data management, ethical considerations, and safety monitoring plan, but does not mention any specific identifiers that need to be captured on the AE form.",
+            "sources": []
+          },
+          {
+            "id": "is_any_ae_indicator_used",
+            "question": "Is an 'Any Adverse Event' indicator (AEYN) required and how is it recorded?",
+            "answer": "The protocol does not explicitly state whether an 'Any Adverse Event' indicator (AEYN) is required. However, it does mention that toxicities, which can be considered as adverse events, will be recorded using two distinct grading systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale is used to define 'early stopping' events (toxicities), and the NCI CTCAE 3.0 Scale is used for reporting adverse events. Hematologic toxicities are an exception and are graded using the CTCAE 3.0 Scale. The protocol also includes early stopping rules for excessive toxicity, indicating that monitoring and recording of adverse events is a critical part of the study.",
+            "confidence": 0.85,
+            "rationale": "The protocol does not explicitly mention an 'Any Adverse Event' indicator (AEYN), but it does discuss recording and monitoring of toxicities, which can be considered as adverse events. The inclusion of early stopping rules for excessive toxicity also suggests that adverse events are closely monitored.",
+            "sources": [
+              "Toxicities will be recorded using two distinct grading systems; the modified Bearman Scale and the NCI CTCAE 3.0 Scale.",
+              "Early stopping rules are incorporated into the phase II portion of the study for excessive toxicity.",
+              "The only exception relates to how hematologic toxicities are graded and incorporated into the early stopping criteria. For hematologic toxicities the CTCAE 3.0 Scale will be used."
+            ]
+          },
+          {
+            "id": "are_categories_or_subcategories_used",
+            "question": "Are AE categories or subcategories used (AECAT/AESCAT), and how are they defined?",
+            "answer": "The protocol does not explicitly mention the use of AE categories or subcategories (AECAT/AESCAT). However, it does mention the use of two distinct grading systems for recording toxicities and adverse events: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale is generally used to define 'early stopping' events (toxicities), while the NCI CTCAE 3.0 Scale is used for reporting adverse events. An exception is made for hematologic toxicities, which are graded using the CTCAE 3.0 Scale. The protocol provides a table defining different grades of various types of toxicities, such as cardiac, bladder, renal, pulmonary, hepatic, CNS, stomatitis, and GI toxicities.",
+            "confidence": 1.0,
+            "rationale": "The protocol mentions the use of two grading systems for recording toxicities and adverse events, but does not explicitly mention AE categories or subcategories. It also provides a table defining different grades of various types of toxicities.",
+            "sources": [
+              "Phase II Monitoring",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "is_sponsor_record_id_required",
+            "question": "Is a sponsor-defined record identifier (AESPID) required, and for what purpose?",
+            "answer": "The clinical trial protocol does not specify a requirement for a sponsor-defined record identifier (AESPID).",
+            "confidence": 1.0,
+            "rationale": "The protocol does not mention the term AESPID or provide information about a sponsor-defined record identifier.",
+            "sources": []
+          },
+          {
+            "id": "how_to_collect_reported_term_and_code",
+            "question": "How should the reported AE term (AETERM) be collected, and how is it coded (e.g., to AEDECOD)?",
+            "answer": "Adverse events (AEs) in this clinical trial are collected and recorded using two distinct grading systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale is generally used to define 'early stopping' events (toxicities) and Dose Limiting Toxicity (DLT) events. The NCI CTCAE 3.0 Scale is used for reporting adverse events and grading hematologic toxicities. An exception is made for hematologic toxicities and veno-occlusive disease (VOD), where the CTCAE 3.0 and 2.0 Scales are used respectively. To be evaluable for toxicity, a patient must start treatment and be observed for at least 30 days following the completion of the transplant procedure or have experienced DLT. All patients who are not evaluable for toxicity will be replaced. No dose escalation will occur until DLT evaluations are complete for all patients on a dose level. The protocol does not specify how the reported AE term (AETERM) is coded to AEDECOD.",
+            "confidence": 0.85,
+            "rationale": "The protocol provides detailed information on how adverse events are recorded and graded, but does not provide specific instructions on how the AE term is coded to AEDECOD.",
+            "sources": [
+              "Page 20",
+              "Page 25",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "when_are_aes_collected",
+            "question": "When are AEs collected (start and end of collection window, including follow-up)?",
+            "answer": "The context provided does not specify when Adverse Events (AEs) are collected, including the start and end of the collection window, and any follow-up periods. It also does not provide information on the responsible roles for AE collection, key rules, definitions, timelines, or any exceptions related to AE collection.",
+            "confidence": 1.0,
+            "rationale": "The provided context does not contain information related to the collection of Adverse Events (AEs) in a clinical trial. It primarily discusses patient eligibility requirements, statistical considerations, and early stopping criteria for the trial, but does not mention AE collection.",
+            "sources": []
+          },
+          {
+            "id": "whom_to_report_aes",
+            "question": "To whom should adverse events be reported (contacts, roles, escalation)?",
+            "answer": "Adverse events should be reported to the Protocol Management Team (PMT), which consists of the Principal Investigator (PI), Collaborating Investigator(s), CRA/protocol nurse, and statistician. They are responsible for monitoring the data and safety of the study, including the implementation of the stopping rules for safety and efficacy. The PMT will monitor data and safety for dose escalation during phase I of the trial and will report data and safety to the City of Hope DSMB after each dose level. For phase II, data and safety will be reported to the City of Hope DSMB annually. The severity of the adverse event is assessed by the PI, who considers the clinical information, the medical history of the subject, and past experience with the research agent/intervention. This is recorded using the Adverse Event Report (COH AER) form.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on who is responsible for monitoring and reporting adverse events, as well as the process and tools used for this purpose.",
+            "sources": [
+              "16.0 DATA AND SAFETY MONITORING PLAN",
+              "Page 27",
+              "Page 28"
+            ]
+          },
+          {
+            "id": "which_sae_criteria_apply",
+            "question": "Which seriousness criteria define SAEs for this study?",
+            "answer": "The seriousness criteria that define Serious Adverse Events (SAEs) for this study are based on the grading of toxicities across several categories, including cardiac, bladder, renal, pulmonary, hepatic, CNS, stomatitis, and GI toxicities. Each category has three grades of severity, with Grade III generally representing the most severe cases. For example, in the case of cardiac toxicity, Grade III is defined as severe EKG abnormalities with no or only partial response to medical intervention, heart failure with no or only minor response to medical intervention, or a decrease in voltage by more than 50%. The study also has early stopping criteria based on the number of patients experiencing adverse outcomes. If the cumulative number of patients reaches or exceeds certain limits, the study will be stopped. These limits include the number of patients expired due to treatment-related causes and the number of patients with Grade III toxicities.",
+            "confidence": 1.0,
+            "rationale": "The study protocol provides detailed definitions of the seriousness criteria for SAEs, including the grading of toxicities and early stopping criteria.",
+            "sources": [
+              "Page 42: Grading of toxicities",
+              "Page 43: Early stopping criteria"
+            ]
+          },
+          {
+            "id": "intensity_severity_of_ae",
+            "question": "What is the intensity/severity grading for AEs (e.g., CTCAE) and how is it interpreted?",
+            "answer": "The intensity or severity grading for Adverse Events (AEs) in this clinical trial is interpreted using two distinct grading systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale is generally used to define or grade 'early stopping' events or toxicities, while the NCI CTCAE 3.0 Scale is used for reporting adverse events. An exception to this rule is the grading of hematologic toxicities, which uses the CTCAE 3.0 Scale. The grading system is divided into three categories: Grade I, Grade II, and Grade III, each representing increasing severity of the adverse event. For example, in the case of cardiac toxicity, Grade I represents mild EKG abnormality not requiring medical intervention, Grade II represents moderate EKG abnormalities requiring and responding to medical intervention, and Grade III represents severe EKG abnormalities with no or only partial response to medical intervention.",
+            "confidence": 1.0,
+            "rationale": "The context provides a detailed explanation of the grading system used for adverse events in the clinical trial, including the specific scales used and the criteria for each grade.",
+            "sources": [
+              "Phase II Monitoring",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "which_coding_dictionary",
+            "question": "Which coding dictionary and version are used for AE coding?",
+            "answer": "The coding dictionary used for Adverse Event (AE) coding in this clinical trial is the NCI CTCAE 3.0 Scale. This scale is used for reporting adverse events. The only exception to this is for hematologic toxicities and dose limiting toxicity (DLT) events, for which the CTCAE 3.0 Scale is also used. For capturing veno-occlusive disease (VOD), the CTCAE 2.0 Scale is used.",
+            "confidence": 1.0,
+            "rationale": "The protocol explicitly states the use of the NCI CTCAE 3.0 Scale for AE coding, with specific exceptions for hematologic toxicities, DLT events, and VOD.",
+            "sources": [
+              "Toxicities will be recorded using two distinct grading systems; the modified Bearman Scale and the NCI CTCAE 3.0 Scale. Generally, the modified Bearman Scale will be used to define (grade) 'early stopping' events (toxicities), and the NCI CTCAE 3.0 Scale will be used for reporting adverse events. The only exception relates to how hematologic toxicities are graded and incorporated into the early stopping criteria. For hematologic toxicities the CTCAE 3.0 Scale will be used.",
+              "Toxicities will be recorded using two distinct grading systems; the modified Bearman Scale and the NCI CTCAE 3.0 Scale. Generally, the modified Bearman Scale will be used to define DLT events and the CTCAE 3.0 Scale will be used for reporting adverse events. The only exceptions relate to defining hematologic DLT events, for this the CTCAE 3.0 Scale will be used, and for capturing veno-occlusive disease (VOD), for this the CTCAE 2.0 Scale will be used."
+            ]
+          },
+          {
+            "id": "how_to_handle_prespecified_vs_spontaneous",
+            "question": "How should prespecified versus spontaneous AEs be handled and reported?",
+            "answer": "The protocol does not provide explicit instructions on how to handle and report prespecified versus spontaneous adverse events (AEs). However, it does mention that toxicities will be recorded using two distinct grading systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The Bearman Scale is generally used to define 'early stopping' events (toxicities), while the NCI CTCAE 3.0 Scale is used for reporting adverse events. The only exception is for hematologic toxicities, which are graded using the CTCAE 3.0 Scale. The protocol also includes early stopping rules for excessive toxicity, with specific criteria outlined in a table. If the cumulative number of patients experiencing an adverse outcome reaches or exceeds the limits specified in the table, the study is to be stopped.",
+            "confidence": 0.8,
+            "rationale": "The protocol does not explicitly differentiate between prespecified and spontaneous AEs, but it does provide guidelines for recording toxicities and stopping the study in case of excessive toxicity. The lack of explicit instructions for handling and reporting prespecified versus spontaneous AEs suggests that they may be treated similarly.",
+            "sources": [
+              "Phase II Monitoring",
+              "Early Stopping Criteria",
+              "Table of Early Stopping Criteria",
+              "Note: The stopping rules are not statistically based; expected treatment related mortality should not be exceeded 25%.",
+              "Note: For hematologic toxicities: Any grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria should be counted toward the early stopping rule."
+            ]
+          },
+          {
+            "id": "how_to_capture_timing",
+            "question": "How should AE start/end date and time and ongoing status be captured?",
+            "answer": "The context provided does not include specific information on how the AE start/end date and time and ongoing status should be captured in a clinical trial protocol. It primarily focuses on patient eligibility criteria and grading of toxicity.",
+            "confidence": 0.6,
+            "rationale": "The context provided includes tables and questions related to patient eligibility for a clinical trial, including serum creatinine levels, bilirubin levels, SGOT and SGPT levels, FEV1 and DLCO values, and the time from the end of the last induction or reinduction attempt. It also includes a grading scale for various types of toxicity, including cardiac, bladder, renal, pulmonary, hepatic, CNS, stomatitis, and GI toxicity. However, it does not provide specific information on how to capture the start and end dates and times of adverse events (AEs) or their ongoing status.",
+            "sources": [
+              "Not specified in the provided context"
+            ]
+          },
+          {
+            "id": "which_anatomical_qualifiers",
+            "question": "Which anatomical qualifiers should be captured (location, laterality, directionality, portion/total)?",
+            "answer": "The clinical trial protocol does not specify any anatomical qualifiers that should be captured such as location, laterality, directionality, portion/total. The protocol primarily focuses on grading toxicities and collecting data related to these toxicities. These toxicities are graded based on severity and response to medical intervention, and are not associated with specific anatomical qualifiers.",
+            "confidence": 1.0,
+            "rationale": "The context provided does not mention any specific anatomical qualifiers that need to be captured. The focus is on grading toxicities and collecting data related to these toxicities.",
+            "sources": [
+              "Page 42",
+              "Page 43",
+              "Page 20"
+            ]
+          },
+          {
+            "id": "which_actions_outcomes",
+            "question": "Which actions and outcomes should be captured for AEs (treatment changes, outcomes, discontinuations)?",
+            "answer": "The protocol does not provide explicit instructions on which actions and outcomes should be captured for Adverse Events (AEs). However, it does mention that toxicities, which could be considered as AEs, will be recorded using two distinct grading systems: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The Bearman Scale is used to define 'early stopping' events, while the NCI CTCAE 3.0 Scale is used for reporting adverse events. The only exception is for hematologic toxicities, for which the CTCAE 3.0 Scale will be used. The protocol also includes a table with detailed descriptions of different grades of toxicities, which could be used to guide the recording and reporting of AEs. However, the protocol does not specify who is responsible for capturing these actions and outcomes, nor does it provide a timeline for when these actions and outcomes should be captured.",
+            "confidence": 0.7,
+            "rationale": "The protocol mentions the use of two grading scales for recording and reporting toxicities, but does not provide explicit instructions on which actions and outcomes should be captured for AEs. The protocol also does not specify who is responsible for capturing these actions and outcomes, or provide a timeline for when these actions and outcomes should be captured.",
+            "sources": [
+              "Phase II Monitoring",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "relationship_to_study_medication",
+            "question": "How should relationships to study and non-study treatments be assessed and recorded?",
+            "answer": "Relationships to study and non-study treatments should be assessed and recorded through the monitoring of toxicities and adverse events. Two grading systems will be used to record toxicities: the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale will be used to define 'early stopping' events (toxicities), while the NCI CTCAE 3.0 Scale will be used for reporting adverse events. An exception to this is for hematologic toxicities, which will be graded using the CTCAE 3.0 Scale. Early stopping rules are incorporated into the phase II portion of the study for excessive toxicity. For each adverse outcome, the study will stop if the cumulative number of patients reaches or exceeds the limits outlined in the Early Stopping Criteria table. These limits are not statistically based and expected treatment-related mortality should not exceed 25%. For hematologic toxicities, any grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria should be counted toward the early stopping rule.",
+            "confidence": 1.0,
+            "rationale": "The context provides detailed information on how relationships to study and non-study treatments should be assessed and recorded, including the use of two grading systems, the incorporation of early stopping rules, and specific criteria for stopping the study.",
+            "sources": [
+              "Phase II Monitoring",
+              "Early Stopping Criteria",
+              "Note: The stopping rules are not statistically based; expected treatment related mortality should not be exceeded 25%",
+              "Note: For hematologic toxicities: Any grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria should be counted toward the early stopping rule."
+            ]
+          },
+          {
+            "id": "which_aesi",
+            "question": "Which Adverse Events of Special Interest (AESI) apply, if any?",
+            "answer": "The Adverse Events of Special Interest (AESI) in this clinical trial protocol are those that are graded using the modified Bearman Scale and the NCI CTCAE 3.0 Scale. The modified Bearman Scale is used to define 'early stopping' events or toxicities, while the NCI CTCAE 3.0 Scale is used for reporting adverse events. The exception to this is hematologic toxicities, which are graded using the CTCAE 3.0 Scale and incorporated into the early stopping criteria. The toxicities of interest include cardiac, bladder, renal, pulmonary, hepatic, CNS, stomatitis, and GI toxicities, each of which are graded on a scale of I to III based on severity and the need for medical intervention.",
+            "confidence": 1.0,
+            "rationale": "The clinical trial protocol explicitly outlines the grading systems used for defining and reporting adverse events, as well as the specific toxicities that are of interest. The grading systems and toxicities are detailed in the provided table.",
+            "sources": [
+              "Phase II Monitoring",
+              "Page 42"
+            ]
+          },
+          {
+            "id": "what_are_saes",
+            "question": "What are Serious Adverse Events (SAEs) in this study? Provide the full definition and inclusions/exclusions.",
+            "answer": "Serious Adverse Events (SAEs) in this study are not explicitly defined in the provided context. However, the context does provide information on adverse outcomes that would lead to the early stopping of the study. These include patients expiring due to treatment-related causes, patients with grade 3 toxicities that require an evaluation for safety per the Bearman Scale, and any grade 4 neutropenia associated with fever or infection and lasting beyond three weeks, or grade 4 neutropenia lasting for more than 28 days per CTCAE 3.0 toxicity criteria. The study also provides a table of early stopping criteria based on the number of patients treated at the Maximum Tolerated Dose (MTD) and the probability that the early stopping rule will be invoked given a failure rate of 10%, 15%, or 20%. The context does not provide any explicit inclusions or exclusions for SAEs.",
+            "confidence": 0.7,
+            "rationale": "The context does not provide a direct definition or explicit inclusions/exclusions for Serious Adverse Events (SAEs). However, it does provide information on adverse outcomes that would lead to the early stopping of the study, which may be considered as SAEs.",
+            "sources": [
+              "Early Stopping Criteria",
+              "Page 25"
+            ]
+          },
+          {
+            "id": "how_to_report_saes",
+            "question": "How should Serious Adverse Events be handled and reported (process, timelines, contacts, follow-up)?",
+            "answer": "Serious Adverse Events (SAEs) are defined as any expected or unexpected adverse event that results in outcomes such as death, a life-threatening event, in-patient hospitalization (not required as part of the treatment) or prolongation of existing hospitalization, a persistent or significant disability/incapacity, a congenital anomaly/birth defect, causes cancer, or is an overdose. The Protocol Management Team (PMT) is responsible for monitoring the data and safety of the study, including the implementation of the stopping rules for safety and efficacy. The PMT consists of the Principal Investigator, Collaborating Investigator(s), CRA/protocol nurse, and statistician. For phase I of the trial, monitoring by the PMT will be done using the phase I tracking log, with the objective to monitor data and safety for dose escalation. Data and safety will be reported to the City of Hope DSMB after each dose level, and the PMT will decide before patients are enrolled on the phase II portion of the trial. For phase II of the trial, data and safety will be reported to the City of Hope DSMB annually. The attribution of an AE is assigned by the Principal Investigator after considering the clinical information, the medical history of the subject, and past experience with the research agent/intervention.",
+            "confidence": 1.0,
+            "rationale": "The context provides a clear definition of Serious Adverse Events and outlines the process for monitoring and reporting these events. It also identifies the roles responsible for this process.",
+            "sources": [
+              "Page 27: 16.0 DATA AND SAFETY MONITORING PLAN",
+              "Page 28: Serious Adverse Event"
+            ]
+          }
+        ]
+      },
+      "confidence": 0.9238095238095237,
+      "source_sections": [
+        "ae_qna"
+      ],
+      "agent_reasoning": "generic_qna_completed"
     }
   }
 }

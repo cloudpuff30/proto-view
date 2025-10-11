@@ -1,5 +1,7 @@
 import numpy as np
 import faiss
+import os
+import json
 from typing import List, Dict, Any, Tuple
 from langchain_openai import OpenAIEmbeddings
 from config import OPENAI_API_KEY, EMBEDDING_MODEL, EMBEDDING_DIMENSION
@@ -137,3 +139,44 @@ class VectorDatabase:
             "embedding_dimension": EMBEDDING_DIMENSION,
             "index_type": "FlatIP"
         }
+
+    def save(self, directory_path: str) -> None:
+        """Persist the FAISS index and chunk metadata to local disk.
+
+        Files created inside directory_path:
+        - index.faiss: serialized FAISS index
+        - chunks.json: list of chunk dicts (without embeddings)
+        - meta.json: basic metadata
+        """
+        os.makedirs(directory_path, exist_ok=True)
+
+        index_path = os.path.join(directory_path, "index.faiss")
+        chunks_path = os.path.join(directory_path, "chunks.json")
+        meta_path = os.path.join(directory_path, "meta.json")
+
+        faiss.write_index(self.index, index_path)
+
+        with open(chunks_path, "w", encoding="utf-8") as f:
+            json.dump(self.chunks, f, ensure_ascii=False)
+
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "embedding_dimension": EMBEDDING_DIMENSION,
+                "index_type": "FlatIP",
+                "total_chunks": len(self.chunks)
+            }, f, ensure_ascii=False)
+
+    def load(self, directory_path: str) -> None:
+        """Load the FAISS index and chunk metadata from local disk."""
+        index_path = os.path.join(directory_path, "index.faiss")
+        chunks_path = os.path.join(directory_path, "chunks.json")
+
+        if not os.path.exists(index_path) or not os.path.exists(chunks_path):
+            raise FileNotFoundError("Persisted vector database not found: expected index.faiss and chunks.json")
+
+        self.index = faiss.read_index(index_path)
+
+        with open(chunks_path, "r", encoding="utf-8") as f:
+            self.chunks = json.load(f)
+
+        self.embeddings = []

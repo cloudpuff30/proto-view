@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import HumanMessage
 
 # Import parent directory modules
 sys.path.append('..')
@@ -34,30 +34,465 @@ class ExtractionCategory(Enum):
     DOSING_REGIMEN = "dosing_regimen"
     SAFETY_MONITORING = "safety_monitoring"
     STATISTICAL_ANALYSIS = "statistical_analysis"
-    BIOMARKERS = "biomarkers"
-    CRF_HEADER_INFORMATION = "crf_header_information"
-    CRF_SAFETY_MODULES = "crf_safety_modules"
-    CRF_EFFICACY_MODULES = "crf_efficacy_modules"
-    CRF_DESIGN_PROCESS = "crf_design_process"
-    CRF_TEMPLATE_LIBRARY = "crf_template_library"
-    CRF_REVIEW_APPROVAL = "crf_review_approval"
-    CRF_DEMOGRAPHIC_MODULE = "crf_demographic_module"
-    CRF_ADVERSE_EVENTS_MODULE = "crf_adverse_events_module"
-    CRF_MEDICAL_HISTORY_MODULE = "crf_medical_history_module"
-    CRF_PHYSICAL_EXAMINATION_MODULE = "crf_physical_examination_module"
-    CRF_VITAL_SIGNS_MODULE = "crf_vital_signs_module"
-    CRF_CONCOMITANT_MEDICATIONS_MODULE = "crf_concomitant_medications_module"
-    CRF_DEATH_MODULE = "crf_death_module"
-    CRF_INCLUSION_EXCLUSION_MODULE = "crf_inclusion_exclusion_module"
-    CRF_LABORATORY_TESTS_MODULE = "crf_laboratory_tests_module"
-    CRF_ECG_MODULE = "crf_ecg_module"
-    CRF_IMAGING_STUDIES_MODULE = "crf_imaging_studies_module"
-    CRF_BIOMARKER_COLLECTION_MODULE = "crf_biomarker_collection_module"
-    CRF_PHARMACOKINETICS_MODULE = "crf_pharmacokinetics_module"
-    CRF_EFFICACY_ASSESSMENTS_MODULE = "crf_efficacy_assessments_module"
-    CRF_RESPONSE_EVALUATION_MODULE = "crf_response_evaluation_module"
-    CRF_FOLLOW_UP_SURVIVAL_MODULE = "crf_follow_up_survival_module"
+    VITAL_SIGNS = "vital_signs"
+    CONCOMITANT_MEDICATIONS = "concomitant_medications"
+    MEDICAL_HISTORY = "medical_history"
+    LABORATORY_TESTS = "laboratory_tests"
+    PHARMACOKINETICS = "pharmacokinetics"
+    ECG = "ecg"
 
+
+class AdverseEventsAgent:
+    """Generic Q&A-based agent focused on Adverse Events policy and collection rules."""
+    
+    def __init__(self):
+        self.llm = ChatOpenAI(
+            openai_api_key=OPENAI_API_KEY,
+            model=EXTRACTION_MODEL,
+            temperature=0.2,
+            max_tokens=900
+        )
+        # A compact, generic set of questions (what/when/which/how) without hardcoded subfields
+        self.generic_questions = [
+            {
+                "id": "how_are_aes_reported",
+                "question": "How are adverse events reported (workflow, forms, timing, responsible roles)?",
+                "search_queries": [
+                    "adverse event reporting workflow process forms timeline",
+                    "AE reporting procedures investigator responsibilities"
+                ]
+            },
+            {
+                "id": "what_is_ae_definition",
+                "question": "What is the study-specific definition and scope of an Adverse Event (AE)?",
+                "search_queries": [
+                    "adverse event definition AE definition scope",
+                    "safety events definition toxicity definition"
+                ]
+            },
+            {
+                "id": "what_aes_are_considered",
+                "question": "What adverse events are considered in this study (types, exclusions, unsolicited vs prespecified)?",
+                "search_queries": [
+                    "types of adverse events considered unsolicited prespecified",
+                    "inclusion of efficacy-related events non-serious AEs"
+                ]
+            },
+            {
+                "id": "which_identifiers_required_for_ae_form",
+                "question": "Which identifiers must be captured on the AE form (e.g., STUDYID, SITEID, SUBJID)?",
+                "search_queries": [
+                    "STUDYID SITEID SUBJID identifiers required AE form",
+                    "subject identifier site identifier study identifier adverse events"
+                ]
+            },
+            {
+                "id": "is_any_ae_indicator_used",
+                "question": "Is an 'Any Adverse Event' indicator (AEYN) required and how is it recorded?",
+                "search_queries": [
+                    "AEYN any adverse event indicator collection rule",
+                    "adverse event yes no indicator whether any events occurred"
+                ]
+            },
+            {
+                "id": "are_categories_or_subcategories_used",
+                "question": "Are AE categories or subcategories used (AECAT/AESCAT), and how are they defined?",
+                "search_queries": [
+                    "AECAT AESCAT categories subcategories adverse event categorization",
+                    "sponsor defined categories for adverse events"
+                ]
+            },
+            {
+                "id": "is_sponsor_record_id_required",
+                "question": "Is a sponsor-defined record identifier (AESPID) required, and for what purpose?",
+                "search_queries": [
+                    "AESPID sponsor-defined record identifier linking records",
+                    "sponsor record id adverse event form"
+                ]
+            },
+            {
+                "id": "how_to_collect_reported_term_and_code",
+                "question": "How should the reported AE term (AETERM) be collected, and how is it coded (e.g., to AEDECOD)?",
+                "search_queries": [
+                    "AETERM reported term coding AEDECOD MedDRA",
+                    "reported term collection guidance adverse event term"
+                ]
+            },
+            {
+                "id": "when_are_aes_collected",
+                "question": "When are AEs collected (start and end of collection window, including follow-up)?",
+                "search_queries": [
+                    "AE collection period timeframe reporting window follow-up",
+                    "from consent to X days post treatment AE timeframe"
+                ]
+            },
+            {
+                "id": "whom_to_report_aes",
+                "question": "To whom should adverse events be reported (contacts, roles, escalation)?",
+                "search_queries": [
+                    "SAE reporting contact safety contact investigator to notify",
+                    "report AEs to sponsor CRO medical monitor contact"
+                ]
+            },
+            {
+                "id": "which_sae_criteria_apply",
+                "question": "Which seriousness criteria define SAEs for this study?",
+                "search_queries": [
+                    "serious adverse event SAE criteria death hospitalization life-threatening disability congenital anomaly intervention overdose cancer",
+                    "AESER AESDTH AESHOSP AESLIFE AESDISAB AESCONG AESINTV AESMIE AESCAN AESOD"
+                ]
+            },
+            {
+                "id": "intensity_severity_of_ae",
+                "question": "What is the intensity/severity grading for AEs (e.g., CTCAE) and how is it interpreted?",
+                "search_queries": [
+                    "severity grade toxicity grading CTCAE AESEV AETOXGR",
+                    "grading scale CTCAE version severity definitions"
+                ]
+            },
+            {
+                "id": "which_coding_dictionary",
+                "question": "Which coding dictionary and version are used for AE coding?",
+                "search_queries": [
+                    "MedDRA coding dictionary version adverse event coding",
+                    "coding dictionary AEDECOD MedDRA version"
+                ]
+            },
+            {
+                "id": "how_to_handle_prespecified_vs_spontaneous",
+                "question": "How should prespecified versus spontaneous AEs be handled and reported?",
+                "search_queries": [
+                    "prespecified AE AEOCCUR AEPRESP occurrence guidance",
+                    "prespecified versus spontaneous adverse events reporting"
+                ]
+            },
+            {
+                "id": "how_to_capture_timing",
+                "question": "How should AE start/end date and time and ongoing status be captured?",
+                "search_queries": [
+                    "start end date time AESTDAT AEENDAT AESTTIM AEENDTIM AEONGO ongoing",
+                    "time of onset time of resolution AE timing capture"
+                ]
+            },
+            {
+                "id": "which_anatomical_qualifiers",
+                "question": "Which anatomical qualifiers should be captured (location, laterality, directionality, portion/total)?",
+                "search_queries": [
+                    "AELOC AELAT AEDIR AEPORTOT anatomical qualifiers for adverse events",
+                    "location laterality direction portion total AE recording"
+                ]
+            },
+            {
+                "id": "which_actions_outcomes",
+                "question": "Which actions and outcomes should be captured for AEs (treatment changes, outcomes, discontinuations)?",
+                "search_queries": [
+                    "actions taken AEACN AEACNDEV AEACNNOYN AEACNOTH",
+                    "outcome AEOUT discontinuation due to AE AEDIS"
+                ]
+            },
+            {
+                "id": "relationship_to_study_medication",
+                "question": "How should relationships to study and non-study treatments be assessed and recorded?",
+                "search_queries": [
+                    "relationship to study treatment AEREL nonstudy AERELNST AERLNSYN",
+                    "causality assessment adverse events guidance"
+                ]
+            },
+            {
+                "id": "which_aesi",
+                "question": "Which Adverse Events of Special Interest (AESI) apply, if any?",
+                "search_queries": [
+                    "adverse event of special interest AESI list",
+                    "special interest events safety monitoring"
+                ]
+            },
+            {
+                "id": "what_are_saes",
+                "question": "What are Serious Adverse Events (SAEs) in this study? Provide the full definition and inclusions/exclusions.",
+                "search_queries": [
+                    "definition of serious adverse event full criteria",
+                    "SAE definition hospitalization life-threatening death disability congenital anomaly"
+                ]
+            },
+            {
+                "id": "how_to_report_saes",
+                "question": "How should Serious Adverse Events be handled and reported (process, timelines, contacts, follow-up)?",
+                "search_queries": [
+                    "SAE reporting process immediate reporting timelines 24 hours 7 days",
+                    "serious adverse event report procedure contact details"
+                ]
+            }
+        ]
+
+    def _create_qna_prompt(self, context: str, question: str) -> str:
+        prompt = f"""You are assisting with clinical trial protocol interpretation.
+Question: {question}
+
+Using ONLY the CONTEXT below, provide a detailed, long-form answer. Include key rules, definitions, timelines, responsible roles, and any exceptions. Prefer quoting short phrases and include citations to sections/pages when identifiable. If not specified, state explicitly what is not specified.
+
+CONTEXT:
+{context[:2500]}
+
+CRITICAL:
+1. Provide a comprehensive answer (multiple sentences, bullets allowed) with clear structure.
+2. Return STRICT JSON only, no markdown outside JSON.
+3. JSON must include: answer (string, can be long), confidence (0.0-1.0), rationale (brief), sources (array of short quoted snippets or section/page identifiers).
+
+Required JSON format:
+{{"answer": "", "confidence": 0.0, "rationale": "", "sources": []}}
+"""
+        return prompt
+
+    def _parse_json(self, raw: str) -> Dict[str, Any]:
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            m = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', raw, re.DOTALL)
+            if m:
+                try:
+                    return json.loads(m.group(1))
+                except json.JSONDecodeError:
+                    pass
+            m2 = re.search(r'\{.*\}', raw, re.DOTALL)
+            if m2:
+                try:
+                    return json.loads(m2.group(0))
+                except json.JSONDecodeError:
+                    pass
+        return {"answer": "not specified", "confidence": 0.0, "rationale": "parse_error", "sources": []}
+
+    def extract_from_vector_db(self, vector_db: 'VectorDatabase') -> 'ExtractionResult':
+        qa_results: List[Dict[str, Any]] = []
+        confidences: List[float] = []
+
+        for q in self.generic_questions:
+            context = vector_db.get_relevant_context(q["search_queries"], max_chunks_per_query=4, similarity_threshold=0.15)
+            if not context.strip():
+                qa_results.append({
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": "not specified",
+                    "confidence": 0.0,
+                    "rationale": "no_relevant_context",
+                    "sources": []
+                })
+                continue
+
+            prompt = self._create_qna_prompt(context, q["question"])
+            try:
+                response = self.llm.invoke([HumanMessage(content=prompt)])
+                data = self._parse_json(response.content.strip())
+                ans = {
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": data.get("answer", "not specified"),
+                    "confidence": float(data.get("confidence", 0.0) or 0.0),
+                    "rationale": data.get("rationale", ""),
+                    "sources": data.get("sources", []) or []
+                }
+                confidences.append(ans["confidence"])
+                qa_results.append(ans)
+            except Exception as e:
+                qa_results.append({
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": "not specified",
+                    "confidence": 0.0,
+                    "rationale": f"llm_error: {str(e)}",
+                    "sources": []
+                })
+
+        overall_conf = sum(confidences) / len(confidences) if confidences else 0.0
+        fields: Dict[str, Any] = {"qa": qa_results}
+        return ExtractionResult(
+            category=ExtractionCategory.ADVERSE_EVENTS,
+            fields=fields,
+            confidence=overall_conf,
+            source_sections=["ae_qna"],
+            agent_reasoning="generic_qna_completed"
+        )
+
+
+class ConcomitantMedicationsAgent:
+    """Generic Q&A-based agent focused on Concomitant Medications policy and collection rules."""
+    
+    def __init__(self):
+        self.llm = ChatOpenAI(
+            openai_api_key=OPENAI_API_KEY,
+            model=EXTRACTION_MODEL,
+            temperature=0.2,
+            max_tokens=900
+        )
+        self.generic_questions = [
+            {
+                "id": "what_is_conmed_scope",
+                "question": "What is the definition and scope of concomitant medications for this study (what counts, inclusions/exclusions)?",
+                "search_queries": [
+                    "concomitant medications definition scope included excluded",
+                    "concomitant therapy allowed prohibited"
+                ]
+            },
+            {
+                "id": "prohibited_allowed_medications",
+                "question": "Which medications are prohibited or restricted, and which are allowed during the study?",
+                "search_queries": [
+                    "prohibited medications allowed medications restrictions during study",
+                    "concomitant therapy prohibited allowed list"
+                ]
+            },
+            {
+                "id": "timing_and_washout",
+                "question": "What timing rules and washout periods apply to concomitant medications relative to study treatment?",
+                "search_queries": [
+                    "washout period required prior medications timing relative to study drug",
+                    "medication timing restrictions before after dosing"
+                ]
+            },
+            {
+                "id": "drug_interactions",
+                "question": "What known or potential drug interactions must be considered and how should they be managed?",
+                "search_queries": [
+                    "drug interactions concomitant medications interactions management",
+                    "CYP interactions QT prolongation contraindicated combinations"
+                ]
+            },
+            {
+                "id": "rescue_supportive_medications",
+                "question": "Which rescue or supportive medications are permitted and under what conditions?",
+                "search_queries": [
+                    "rescue medications supportive medications permitted conditions",
+                    "allowed supportive care guidance"
+                ]
+            },
+            {
+                "id": "documentation_requirements",
+                "question": "How should concomitant medications be documented (fields, level of detail, start/stop, indication)?",
+                "search_queries": [
+                    "documentation requirements concomitant medications start stop dose route indication",
+                    "recording instructions concomitant medication eCRF"
+                ]
+            },
+            {
+                "id": "changes_reporting",
+                "question": "How should changes in concomitant medications be reported (dose changes, discontinuations, reasons)?",
+                "search_queries": [
+                    "changes reporting dose modification discontinuation reason for change",
+                    "record amendments to concomitant meds"
+                ]
+            },
+            {
+                "id": "otc_herbal_vaccines",
+                "question": "What guidance exists for over-the-counter drugs, herbal supplements, and vaccinations during the study?",
+                "search_queries": [
+                    "over the counter OTC herbal supplements vaccination guidance",
+                    "immunizations vaccine restrictions during study"
+                ]
+            },
+            {
+                "id": "pregnancy_contraception_interactions",
+                "question": "Are there contraception requirements or pregnancy test implications due to drug interactions?",
+                "search_queries": [
+                    "contraception requirements drug interactions hormonal contraception efficacy",
+                    "pregnancy testing concomitant medication guidance"
+                ]
+            },
+            {
+                "id": "ae_related_conmeds",
+                "question": "How should concomitant medications taken due to adverse events be captured and linked?",
+                "search_queries": [
+                    "concomitant treatments due to adverse events capture linkage",
+                    "AECONTRT relationship to AE recording"
+                ]
+            }
+        ]
+    
+    def _create_qna_prompt(self, context: str, question: str) -> str:
+        prompt = f"""You are assisting with clinical trial protocol interpretation.
+Question: {question}
+
+Using ONLY the CONTEXT below, provide a detailed, long-form answer. Include specific rules, lists, timing, exceptions, and documentation instructions. Prefer quoting short phrases and include citations to sections/pages when identifiable. If not specified, state explicitly what is not specified.
+
+CONTEXT:
+{context[:2500]}
+
+CRITICAL:
+1. Provide a comprehensive answer (multiple sentences, bullets allowed) with clear structure.
+2. Return STRICT JSON only, no markdown outside JSON.
+3. JSON must include: answer (string, can be long), confidence (0.0-1.0), rationale (brief), sources (array of short quoted snippets or section/page identifiers).
+
+Required JSON format:
+{{"answer": "", "confidence": 0.0, "rationale": "", "sources": []}}
+"""
+        return prompt
+
+    def _parse_json(self, raw: str) -> Dict[str, Any]:
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            m = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', raw, re.DOTALL)
+            if m:
+                try:
+                    return json.loads(m.group(1))
+                except json.JSONDecodeError:
+                    pass
+            m2 = re.search(r'\{.*\}', raw, re.DOTALL)
+            if m2:
+                try:
+                    return json.loads(m2.group(0))
+                except json.JSONDecodeError:
+                    pass
+        return {"answer": "not specified", "confidence": 0.0, "rationale": "parse_error", "sources": []}
+
+    def extract_from_vector_db(self, vector_db: 'VectorDatabase') -> 'ExtractionResult':
+        qa_results: List[Dict[str, Any]] = []
+        confidences: List[float] = []
+
+        for q in self.generic_questions:
+            context = vector_db.get_relevant_context(q["search_queries"], max_chunks_per_query=4, similarity_threshold=0.15)
+            if not context.strip():
+                qa_results.append({
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": "not specified",
+                    "confidence": 0.0,
+                    "rationale": "no_relevant_context",
+                    "sources": []
+                })
+                continue
+
+            prompt = self._create_qna_prompt(context, q["question"])
+            try:
+                response = self.llm.invoke([HumanMessage(content=prompt)])
+                data = self._parse_json(response.content.strip())
+                ans = {
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": data.get("answer", "not specified"),
+                    "confidence": float(data.get("confidence", 0.0) or 0.0),
+                    "rationale": data.get("rationale", ""),
+                    "sources": data.get("sources", []) or []
+                }
+                confidences.append(ans["confidence"])
+                qa_results.append(ans)
+            except Exception as e:
+                qa_results.append({
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": "not specified",
+                    "confidence": 0.0,
+                    "rationale": f"llm_error: {str(e)}",
+                    "sources": []
+                })
+
+        overall_conf = sum(confidences) / len(confidences) if confidences else 0.0
+        fields: Dict[str, Any] = {"qa": qa_results}
+        return ExtractionResult(
+            category=ExtractionCategory.CONCOMITANT_MEDICATIONS,
+            fields=fields,
+            confidence=overall_conf,
+            source_sections=["conmed_qna"],
+            agent_reasoning="generic_qna_completed"
+        )
 
 @dataclass
 class ExtractionResult:
@@ -78,7 +513,7 @@ class VectorSpecialistAgent:
             openai_api_key=OPENAI_API_KEY,
             model=EXTRACTION_MODEL,
             temperature=0.2,
-            max_tokens=1000  # Increased to reduce truncation issues
+            max_tokens=700
         )
         
         # Define extraction schemas
@@ -94,16 +529,11 @@ class VectorSpecialistAgent:
             ExtractionCategory.DEMOGRAPHICS: {
                 "age_range": "Age range or age requirements (e.g., '18-65 years')",
                 "gender": "Gender requirements or restrictions",
+                "race": "Race requirements or distributions",
+                "ethnicity": "Ethnicity requirements or distributions",
                 "population_type": "Target population description",
                 "sample_size": "Planned enrollment or sample size",
                 "health_status": "Required health status or condition"
-            },
-            ExtractionCategory.ADVERSE_EVENTS: {
-                "primary_safety_endpoint": "Primary safety outcome measure",
-                "dose_limiting_toxicity": "Definition of dose-limiting toxicity (DLT)",
-                "adr_reporting": "Adverse drug reaction reporting timeline",
-                "safety_monitoring_frequency": "Frequency of safety assessments",
-                "stopping_rules": "Safety stopping rules or criteria"
             },
             ExtractionCategory.EFFICACY_ENDPOINTS: {
                 "primary_efficacy_endpoint": "Primary efficacy outcome measure",
@@ -154,202 +584,60 @@ class VectorSpecialistAgent:
                 "interim_analysis": "Interim analysis plan",
                 "significance_level": "Statistical significance level"
             },
-            ExtractionCategory.BIOMARKERS: {
-                "biomarker_types": "Types of biomarkers assessed",
-                "collection_timing": "When biomarker samples are collected",
-                "analytical_methods": "Biomarker analytical methods",
-                "biomarker_endpoints": "Biomarker-related endpoints",
-                "correlative_studies": "Correlative biomarker studies"
+            ExtractionCategory.VITAL_SIGNS: {
+                "blood_pressure": "Blood pressure measurements and requirements (e.g., '120/80 mmHg')",
+                "pulse": "Pulse/heart rate measurements (e.g., '72 bpm')",
+                "temperature": "Body temperature measurements (e.g., '37°C' or '98.6°F')",
+                "respiratory_rate": "Respiratory rate measurements (e.g., '16 breaths/min')",
+                "oxygen_saturation": "Oxygen saturation/SpO2 measurements (e.g., '95-100%')",
+                "weight": "Body weight measurements",
+                "height": "Height measurements",
+                "bmi": "Body Mass Index requirements or calculations"
             },
             
-            # CRF Development Process Schemas (based on details.txt requirements)
-            ExtractionCategory.CRF_HEADER_INFORMATION: {
-                "study_number": "Study identification number on CRF",
-                "site_centre_number": "Site or centre number identification",
-                "subject_identification": "Subject identification number format and requirements",
-                "page_numbering": "CRF page numbering system",
-                "case_book_structure": "How CRF pages are organized into case books",
-                "visit_identification": "Visit identification and tracking on CRFs"
+            ExtractionCategory.MEDICAL_HISTORY: {
+                "prior_medical_conditions": "Relevant prior medical conditions or diagnoses",
+                "surgical_history": "Required surgical history documentation",
+                "prior_therapy": "Previous treatments or therapies relevant to the study",
+                "disease_history": "History of the disease under study",
+                "family_history": "Family medical history requirements",
+                "cancer_history": "Prior cancer history (if applicable)",
+                "cardiovascular_history": "Cardiovascular disease history",
+                "psychiatric_history": "Psychiatric or neurological history requirements",
+                "substance_use": "Substance use history (alcohol, tobacco, drugs, caffeine)"
             },
-            
-            ExtractionCategory.CRF_SAFETY_MODULES: {
-                "demographic_module": "Demographic data collection requirements",
-                "adverse_events_module": "Adverse events reporting and tracking",
-                "medical_history_module": "Medical history data collection",
-                "physical_examination_module": "Physical examination findings documentation",
-                "vital_signs_module": "Vital signs measurement and recording",
-                "concomitant_medications_module": "Concomitant medications tracking",
-                "death_module": "Death reporting and documentation",
-                "inclusion_exclusion_module": "Inclusion/exclusion criteria verification",
-                "standard_modules": "Standard CRF modules that can be customized per protocol"
+            ExtractionCategory.LABORATORY_TESTS: {
+                "hematology_tests": "Hematology tests required (CBC, differential, etc.)",
+                "chemistry_tests": "Blood chemistry tests (electrolytes, liver function, renal function)",
+                "coagulation_tests": "Coagulation tests (PT, INR, aPTT, etc.)",
+                "urinalysis": "Urinalysis requirements",
+                "serology_tests": "Serology/infectious disease testing (HIV, Hepatitis, etc.)",
+                "reference_ranges": "Normal reference ranges or abnormal values",
+                "test_frequency": "Frequency and timing of laboratory assessments",
+                "fasting_requirements": "Fasting or special preparation requirements",
+                "sample_handling": "Sample collection, processing, and storage requirements"
             },
-            
-            ExtractionCategory.CRF_EFFICACY_MODULES: {
-                "primary_endpoints": "Primary efficacy endpoints data collection",
-                "secondary_endpoints": "Secondary efficacy endpoints data collection",
-                "quality_of_life": "Quality of life (QOL) questionnaires and assessments",
-                "diagnostic_tests": "Required diagnostic tests (labs, ECG, etc.)",
-                "baseline_measurements": "Baseline measurements for efficacy assessment",
-                "efficacy_assessments": "Key efficacy assessment procedures and timing",
-                "biomarker_collection": "Biomarker sample collection for efficacy analysis"
+            ExtractionCategory.PHARMACOKINETICS: {
+                "pk_sampling_schedule": "Pharmacokinetic blood sampling schedule and timepoints",
+                "pk_parameters": "PK parameters to be measured (Cmax, AUC, Tmax, half-life, etc.)",
+                "sample_collection": "PK sample collection procedures and volumes",
+                "sample_processing": "Sample processing and storage requirements",
+                "pk_analysis_methods": "Analytical methods for PK analysis",
+                "sparse_sampling": "Sparse or population PK sampling strategy",
+                "pk_objectives": "Primary and secondary PK objectives",
+                "drug_levels": "Target drug concentration levels or thresholds"
             },
-            
-            ExtractionCategory.CRF_DESIGN_PROCESS: {
-                "design_team_structure": "CRF design team composition and roles",
-                "design_workflow": "Step-by-step CRF design process",
-                "stakeholder_involvement": "Involvement of data managers, statisticians, monitors, etc.",
-                "protocol_analysis": "Analysis of protocol objectives and endpoints",
-                "schedule_assessment": "Review of schedule of assessments",
-                "key_data_points": "Identification of all key safety and efficacy data points"
-            },
-            
-            ExtractionCategory.CRF_TEMPLATE_LIBRARY: {
-                "internal_templates": "Internal CRF forms and template library",
-                "edc_templates": "EDC CRF forms and template library",
-                "sponsor_requirements": "Sponsor-specific CRF template requirements",
-                "therapeutic_area_templates": "Templates for specific therapeutic areas",
-                "standard_modules_library": "Library of standard CRF modules",
-                "template_customization": "How templates are customized per protocol"
-            },
-            
-            ExtractionCategory.CRF_REVIEW_APPROVAL: {
-                "review_team_composition": "Review and approval team structure",
-                "stakeholder_review_process": "Review process involving all stakeholders",
-                "comment_incorporation": "Process for incorporating stakeholder comments",
-                "draft_version_iterations": "Iterative review and update process",
-                "sponsor_review_process": "Sponsor review and approval process",
-                "final_approval_workflow": "Final CRF approval workflow and sign-off"
-            },
-            
-            # Individual CRF Module Schemas
-            ExtractionCategory.CRF_DEMOGRAPHIC_MODULE: {
-                "demographic_fields": "Specific demographic fields collected (age, gender, race, etc.)",
-                "address_information": "Address and contact information requirements",
-                "identification_fields": "Patient identification fields (initials, DOB, etc.)",
-                "eligibility_demographics": "Demographic criteria for study eligibility",
-                "stratification_factors": "Demographic factors used for stratification"
-            },
-            
-            ExtractionCategory.CRF_ADVERSE_EVENTS_MODULE: {
-                "ae_reporting_fields": "Fields for adverse event reporting",
-                "severity_grading": "Adverse event severity grading system",
-                "causality_assessment": "Relationship to study treatment assessment",
-                "reporting_timelines": "Timelines for adverse event reporting",
-                "serious_ae_criteria": "Criteria for serious adverse events"
-            },
-            
-            ExtractionCategory.CRF_MEDICAL_HISTORY_MODULE: {
-                "medical_history_fields": "Medical history data collection fields",
-                "prior_therapy_tracking": "Previous therapy and treatment history",
-                "surgical_history": "Surgical history documentation",
-                "concurrent_conditions": "Concurrent medical conditions tracking",
-                "family_history": "Family medical history requirements"
-            },
-            
-            ExtractionCategory.CRF_PHYSICAL_EXAMINATION_MODULE: {
-                "examination_components": "Components of physical examination",
-                "abnormal_findings": "Documentation of abnormal findings",
-                "examination_frequency": "Frequency of physical examinations",
-                "targeted_assessments": "Disease-specific physical assessments",
-                "examination_standards": "Standardized examination procedures"
-            },
-            
-            ExtractionCategory.CRF_VITAL_SIGNS_MODULE: {
-                "vital_signs_parameters": "Vital signs parameters measured",
-                "measurement_procedures": "Procedures for vital signs measurement",
-                "normal_ranges": "Normal ranges and reference values",
-                "measurement_frequency": "Frequency of vital signs assessment",
-                "equipment_requirements": "Equipment requirements for measurements"
-            },
-            
-            ExtractionCategory.CRF_CONCOMITANT_MEDICATIONS_MODULE: {
-                "medication_tracking": "Concomitant medication tracking requirements",
-                "prohibited_medications": "Prohibited medications and restrictions",
-                "dosing_information": "Dosing and administration details",
-                "medication_timing": "Timing relative to study treatment",
-                "drug_interactions": "Potential drug interaction monitoring"
-            },
-            
-            ExtractionCategory.CRF_DEATH_MODULE: {
-                "death_reporting": "Death reporting requirements and procedures",
-                "cause_of_death": "Cause of death determination",
-                "autopsy_requirements": "Autopsy requirements if applicable",
-                "death_timeline": "Timeline for death reporting",
-                "related_assessments": "Assessments related to patient death"
-            },
-            
-            ExtractionCategory.CRF_INCLUSION_EXCLUSION_MODULE: {
-                "inclusion_checklist": "Inclusion criteria checklist and verification",
-                "exclusion_checklist": "Exclusion criteria checklist and verification",
-                "eligibility_documentation": "Documentation requirements for eligibility",
-                "screening_procedures": "Screening procedures and assessments",
-                "eligibility_timeline": "Timeline for eligibility assessment"
-            },
-            
-            # Additional Assessment and Procedure CRF Module Schemas
-            ExtractionCategory.CRF_LABORATORY_TESTS_MODULE: {
-                "laboratory_parameters": "Laboratory parameters and tests required",
-                "sample_collection": "Sample collection procedures and timing",
-                "reference_ranges": "Normal reference ranges and values",
-                "lab_frequency": "Frequency of laboratory assessments",
-                "special_tests": "Special or disease-specific laboratory tests"
-            },
-            
-            ExtractionCategory.CRF_ECG_MODULE: {
-                "ecg_procedures": "ECG recording procedures and standards",
-                "ecg_parameters": "ECG parameters measured (QT, QRS, etc.)",
+            ExtractionCategory.ECG: {
+                "ecg_type": "Type of ECG (12-lead, Holter, telemetry, etc.)",
                 "ecg_timing": "Timing and frequency of ECG recordings",
-                "ecg_interpretation": "ECG interpretation and review requirements",
-                "ecg_abnormalities": "Documentation of ECG abnormalities"
-            },
-            
-            ExtractionCategory.CRF_IMAGING_STUDIES_MODULE: {
-                "imaging_modalities": "Types of imaging studies required",
-                "imaging_frequency": "Frequency and timing of imaging",
-                "image_assessment": "Image assessment and measurement procedures",
-                "imaging_standards": "Imaging standards and protocols",
-                "image_review": "Image review and interpretation procedures"
-            },
-            
-            ExtractionCategory.CRF_BIOMARKER_COLLECTION_MODULE: {
-                "biomarker_types": "Types of biomarkers collected",
-                "collection_procedures": "Biomarker sample collection procedures",
-                "storage_requirements": "Sample storage and handling requirements",
-                "analysis_methods": "Biomarker analysis and assay methods",
-                "collection_timing": "Timing of biomarker sample collection"
-            },
-            
-            ExtractionCategory.CRF_PHARMACOKINETICS_MODULE: {
-                "pk_sampling": "Pharmacokinetic sampling schedule and procedures",
-                "pk_parameters": "PK parameters measured and calculated",
-                "sample_handling": "PK sample handling and processing",
-                "pk_analysis": "Pharmacokinetic analysis methods",
-                "pk_timing": "Timing of PK sample collection"
-            },
-            
-            ExtractionCategory.CRF_EFFICACY_ASSESSMENTS_MODULE: {
-                "assessment_methods": "Efficacy assessment methods and criteria",
-                "response_criteria": "Response evaluation criteria (RECIST, etc.)",
-                "assessment_timing": "Timing and frequency of efficacy assessments",
-                "measurement_procedures": "Tumor measurement and evaluation procedures",
-                "assessment_standards": "Standardized efficacy assessment protocols"
-            },
-            
-            ExtractionCategory.CRF_RESPONSE_EVALUATION_MODULE: {
-                "response_categories": "Response categories and definitions",
-                "progression_criteria": "Disease progression criteria",
-                "response_confirmation": "Response confirmation requirements",
-                "evaluation_schedule": "Response evaluation schedule and timing",
-                "assessment_documentation": "Response assessment documentation requirements"
-            },
-            
-            ExtractionCategory.CRF_FOLLOW_UP_SURVIVAL_MODULE: {
-                "follow_up_schedule": "Follow-up visit schedule and procedures",
-                "survival_endpoints": "Survival endpoints and definitions",
-                "follow_up_assessments": "Assessments performed during follow-up",
-                "contact_procedures": "Patient contact and tracking procedures",
-                "data_collection": "Follow-up data collection requirements"
+                "ecg_parameters": "ECG parameters measured (QT, QTc, QRS, PR interval, heart rate)",
+                "qtc_monitoring": "QTc interval monitoring requirements and thresholds",
+                "ecg_abnormalities": "Definition of clinically significant ECG abnormalities",
+                "triplicate_ecgs": "Requirements for triplicate or repeat ECGs",
+                "central_reading": "Central ECG reading or interpretation requirements",
+                "ecg_equipment": "ECG equipment specifications or requirements"
             }
+            
         }
         
         return schemas.get(self.category, {})
@@ -365,13 +653,7 @@ class VectorSpecialistAgent:
                 "sample size number patients",
                 "demographics characteristics"
             ],
-            ExtractionCategory.ADVERSE_EVENTS: [
-                "adverse events safety toxicity",
-                "dose limiting toxicity DLT",
-                "adverse drug reaction reporting",
-                "safety monitoring assessments",
-                "stopping rules safety criteria"
-            ],
+            
             ExtractionCategory.EFFICACY_ENDPOINTS: [
                 "primary endpoint efficacy outcome",
                 "secondary endpoints outcomes",
@@ -421,196 +703,43 @@ class VectorSpecialistAgent:
                 "interim analysis planned",
                 "significance level alpha"
             ],
-            ExtractionCategory.BIOMARKERS: [
-                "biomarker biomarkers correlative",
-                "molecular markers assays",
-                "biomarker collection timing",
-                "correlative studies samples",
-                "biomarker endpoints analysis"
-            ],
-            ExtractionCategory.CRF_HEADER_INFORMATION: [
-                "study number site centre subject identification",
-                "CRF header patient identification",
-                "case book CRF pages visit",
-                "study ID site number subject number",
-                "header information key identifying",
-                "patient case book identification"
+            ExtractionCategory.VITAL_SIGNS: [
+                "vital signs blood pressure pulse",
+                "temperature heart rate respiratory",
+                "weight height BMI measurements",
+                "oxygen saturation SpO2",
+                "physiologic vital measurements"
             ],
             
-            ExtractionCategory.CRF_SAFETY_MODULES: [
-                "safety modules demographic adverse events",
-                "medical history physical examination vital signs",
-                "concomitant medications death inclusion exclusion",
-                "standard CRF modules safety analysis",
-                "demographic adverse events medical history",
-                "safety related modules standard templates"
+            ExtractionCategory.MEDICAL_HISTORY: [
+                "medical history prior conditions",
+                "surgical history prior therapy",
+                "disease history family history",
+                "cardiovascular psychiatric history",
+                "cancer history substance use alcohol tobacco caffeine"
             ],
-            
-            ExtractionCategory.CRF_EFFICACY_MODULES: [
-                "efficacy modules primary secondary endpoints",
-                "quality of life QOL questionnaires",
-                "diagnostic tests labs ECG baseline",
-                "efficacy endpoints measurements",
-                "primary secondary efficacy data",
-                "baseline measurements efficacy assessment"
+            ExtractionCategory.LABORATORY_TESTS: [
+                "laboratory tests CBC hematology chemistry",
+                "blood tests liver function renal function",
+                "urinalysis coagulation PT INR",
+                "serology HIV hepatitis testing",
+                "lab frequency reference ranges fasting"
             ],
-            
-            ExtractionCategory.CRF_DESIGN_PROCESS: [
-                "CRF design team data manager",
-                "protocol objectives endpoints design",
-                "schedule assessments key data points",
-                "CRF preparation designer workflow",
-                "stakeholders statisticians monitors",
-                "design process protocol analysis"
+            ExtractionCategory.PHARMACOKINETICS: [
+                "pharmacokinetic PK sampling schedule",
+                "Cmax AUC Tmax half-life PK parameters",
+                "PK blood samples collection timepoints",
+                "drug concentration levels analysis",
+                "sparse sampling population PK"
             ],
-            
-            ExtractionCategory.CRF_TEMPLATE_LIBRARY: [
-                "template library CRF forms EDC",
-                "standard templates therapeutic area",
-                "sponsor requirements CRF templates",
-                "internal template library customization",
-                "CRF templates standardized modules",
-                "template library uniformity design"
-            ],
-            
-            ExtractionCategory.CRF_REVIEW_APPROVAL: [
-                "review approval team data manager",
-                "stakeholder review comments incorporation",
-                "draft version CRF review process",
-                "sponsor review approval final",
-                "statisticians database designer monitors",
-                "final approved CRF workflow"
-            ],
-            
-            # Individual CRF Module Search Queries
-            ExtractionCategory.CRF_DEMOGRAPHIC_MODULE: [
-                "demographic data address zip sex race",
-                "participant demographics eligibility checklist",
-                "age gender ethnicity initials DOB",
-                "demographic fields stratification parameters",
-                "patient identification demographics"
-            ],
-            
-            ExtractionCategory.CRF_ADVERSE_EVENTS_MODULE: [
-                "adverse events grading toxicity scale",
-                "AE reporting serious adverse events",
-                "safety monitoring adverse event forms",
-                "toxicity grading CTCAE adverse",
-                "serious adverse events SAE reporting"
-            ],
-            
-            ExtractionCategory.CRF_MEDICAL_HISTORY_MODULE: [
-                "medical history prior therapy past",
-                "surgical history medical conditions",
-                "on-study form prior therapy",
-                "past medical surgical history",
-                "medical history documentation"
-            ],
-            
-            ExtractionCategory.CRF_PHYSICAL_EXAMINATION_MODULE: [
-                "physical examination findings documentation",
-                "physical exam assessment abnormal",
-                "examination components procedures",
-                "clinical examination physical findings",
-                "physical assessment examination"
-            ],
-            
-            ExtractionCategory.CRF_VITAL_SIGNS_MODULE: [
-                "vital signs measurement recording",
-                "blood pressure pulse temperature",
-                "height weight vital signs",
-                "vital sign assessments procedures",
-                "physiologic measurements vital"
-            ],
-            
-            ExtractionCategory.CRF_CONCOMITANT_MEDICATIONS_MODULE: [
-                "concomitant medications prohibited drugs",
-                "concurrent therapy medications",
-                "drug administration concomitant",
-                "medication tracking concurrent",
-                "prohibited medications restrictions"
-            ],
-            
-            ExtractionCategory.CRF_DEATH_MODULE: [
-                "death reporting procedures cause",
-                "patient death documentation",
-                "mortality death assessment",
-                "death related assessments",
-                "off study death form"
-            ],
-            
-            ExtractionCategory.CRF_INCLUSION_EXCLUSION_MODULE: [
-                "inclusion exclusion criteria checklist",
-                "eligibility screening requirements",
-                "eligibility checklist parameters",
-                "screening procedures eligibility",
-                "inclusion exclusion verification"
-            ],
-            
-            # Additional Assessment and Procedure CRF Module Search Queries
-            ExtractionCategory.CRF_LABORATORY_TESTS_MODULE: [
-                "laboratory tests lab assessments",
-                "blood chemistry hematology CBC",
-                "lab values reference ranges",
-                "laboratory parameters testing",
-                "clinical laboratory assessments"
-            ],
-            
-            ExtractionCategory.CRF_ECG_MODULE: [
-                "ECG electrocardiogram recording",
-                "QT QRS interval cardiac",
-                "12-lead ECG assessment",
-                "electrocardiographic monitoring",
-                "cardiac rhythm assessment"
-            ],
-            
-            ExtractionCategory.CRF_IMAGING_STUDIES_MODULE: [
-                "imaging studies CT MRI",
-                "radiological assessment scans",
-                "tumor imaging assessment",
-                "imaging evaluation procedures",
-                "radiologic studies imaging"
-            ],
-            
-            ExtractionCategory.CRF_BIOMARKER_COLLECTION_MODULE: [
-                "biomarker collection sampling",
-                "biomarker analysis specimens",
-                "correlative studies biomarkers",
-                "biomarker sample collection",
-                "molecular marker assessment"
-            ],
-            
-            ExtractionCategory.CRF_PHARMACOKINETICS_MODULE: [
-                "pharmacokinetic PK sampling",
-                "PK analysis blood samples",
-                "drug concentration levels",
-                "pharmacokinetic assessment",
-                "PK parameters analysis"
-            ],
-            
-            ExtractionCategory.CRF_EFFICACY_ASSESSMENTS_MODULE: [
-                "efficacy assessment evaluation",
-                "tumor response assessment",
-                "efficacy endpoints evaluation",
-                "response evaluation criteria",
-                "tumor measurement assessment"
-            ],
-            
-            ExtractionCategory.CRF_RESPONSE_EVALUATION_MODULE: [
-                "response evaluation RECIST",
-                "tumor response criteria",
-                "disease progression assessment",
-                "response confirmation evaluation",
-                "response assessment documentation"
-            ],
-            
-            ExtractionCategory.CRF_FOLLOW_UP_SURVIVAL_MODULE: [
-                "follow-up survival assessment",
-                "survival data collection",
-                "follow-up visit procedures",
-                "survival endpoints tracking",
-                "long-term follow-up"
+            ExtractionCategory.ECG: [
+                "ECG electrocardiogram 12-lead",
+                "QT QTc interval monitoring",
+                "ECG timing frequency triplicate",
+                "QRS PR interval heart rate",
+                "ECG abnormalities central reading"
             ]
+            
         }
         
         return query_map.get(self.category, [self.category.value.replace('_', ' ')])
@@ -622,8 +751,8 @@ class VectorSpecialistAgent:
         search_queries = self.search_queries
         relevant_context = vector_db.get_relevant_context(
             search_queries, 
-            max_chunks_per_query=3,  # Fewer chunks to stay within context limits
-            similarity_threshold=0.2
+            max_chunks_per_query=2,
+            similarity_threshold=0.25
         )
         
         if not relevant_context.strip():
@@ -874,7 +1003,7 @@ Fields to extract:
 {json.dumps(self.schemas, indent=2)}
 
 Context from relevant document sections:
-{context[:3000]}
+{context[:1500]}
 
 CRITICAL INSTRUCTIONS:
 1. Extract each field if clearly present in the context
@@ -898,9 +1027,14 @@ class VectorAgenticCoordinator:
         self.document_processor = DocumentProcessor()
         self.vector_db = VectorDatabase()
         self.specialist_agents = {}
+        self.ae_qna_agent = AdverseEventsAgent()
+        self.conmed_qna_agent = ConcomitantMedicationsAgent()
         
         # Initialize specialist agents
         for category in ExtractionCategory:
+            if category in (ExtractionCategory.ADVERSE_EVENTS, ExtractionCategory.CONCOMITANT_MEDICATIONS):
+                # Use generic AE/ConMed Q&A agents instead of hardcoded schema
+                continue
             self.specialist_agents[category] = VectorSpecialistAgent(category)
     
     def process_document(self, document_content: str, selected_categories: List[str] = None) -> Dict[str, Any]:
@@ -926,15 +1060,20 @@ class VectorAgenticCoordinator:
             extraction_results = self._parallel_extraction(categories_to_extract)
         else:
             for category in categories_to_extract:
-                agent = self.specialist_agents[category]
-                result = agent.extract_from_vector_db(self.vector_db)
+                if category == ExtractionCategory.ADVERSE_EVENTS:
+                    result = self.ae_qna_agent.extract_from_vector_db(self.vector_db)
+                elif category == ExtractionCategory.CONCOMITANT_MEDICATIONS:
+                    result = self.conmed_qna_agent.extract_from_vector_db(self.vector_db)
+                else:
+                    agent = self.specialist_agents[category]
+                    result = agent.extract_from_vector_db(self.vector_db)
                 extraction_results[category.value] = {
                     "fields": result.fields,
                     "confidence": result.confidence,
                     "source_sections": result.source_sections,
                     "agent_reasoning": result.agent_reasoning
                 }
-        
+                
         final_results = {
             "extraction_metadata": {
                 "system_type": "vector_agentic",
@@ -960,33 +1099,12 @@ class VectorAgenticCoordinator:
             ExtractionCategory.STUDY_DESIGN: ["study design randomized"],
             ExtractionCategory.DOSING_REGIMEN: ["dose dosing administration"],
             ExtractionCategory.STATISTICAL_ANALYSIS: ["statistical analysis sample"],
-            ExtractionCategory.BIOMARKERS: ["biomarker correlative"],
-            ExtractionCategory.CRF_HEADER_INFORMATION: ["study number site subject identification"],
-            ExtractionCategory.CRF_SAFETY_MODULES: ["case report form CRF adverse events"],
-            ExtractionCategory.CRF_EFFICACY_MODULES: ["CRF efficacy assessment baseline"],
-            ExtractionCategory.CRF_DESIGN_PROCESS: ["CRF design data manager"],
-            ExtractionCategory.CRF_TEMPLATE_LIBRARY: ["CRF template standard forms"],
-            ExtractionCategory.CRF_REVIEW_APPROVAL: ["CRF review approval process"],
-            
-            # Individual CRF Module Auto-Detection
-            ExtractionCategory.CRF_DEMOGRAPHIC_MODULE: ["demographic data eligibility"],
-            ExtractionCategory.CRF_ADVERSE_EVENTS_MODULE: ["adverse events AE reporting"],
-            ExtractionCategory.CRF_MEDICAL_HISTORY_MODULE: ["medical history prior therapy"],
-            ExtractionCategory.CRF_PHYSICAL_EXAMINATION_MODULE: ["physical examination findings"],
-            ExtractionCategory.CRF_VITAL_SIGNS_MODULE: ["vital signs measurement"],
-            ExtractionCategory.CRF_CONCOMITANT_MEDICATIONS_MODULE: ["concomitant medications"],
-            ExtractionCategory.CRF_DEATH_MODULE: ["death reporting"],
-            ExtractionCategory.CRF_INCLUSION_EXCLUSION_MODULE: ["inclusion exclusion criteria"],
-            
-            # Additional Assessment and Procedure CRF Module Auto-Detection
-            ExtractionCategory.CRF_LABORATORY_TESTS_MODULE: ["laboratory tests lab assessments"],
-            ExtractionCategory.CRF_ECG_MODULE: ["ECG electrocardiogram"],
-            ExtractionCategory.CRF_IMAGING_STUDIES_MODULE: ["imaging studies CT"],
-            ExtractionCategory.CRF_BIOMARKER_COLLECTION_MODULE: ["biomarker collection"],
-            ExtractionCategory.CRF_PHARMACOKINETICS_MODULE: ["pharmacokinetic PK"],
-            ExtractionCategory.CRF_EFFICACY_ASSESSMENTS_MODULE: ["efficacy assessment"],
-            ExtractionCategory.CRF_RESPONSE_EVALUATION_MODULE: ["response evaluation RECIST"],
-            ExtractionCategory.CRF_FOLLOW_UP_SURVIVAL_MODULE: ["follow-up survival"]
+            ExtractionCategory.VITAL_SIGNS: ["vital signs blood pressure pulse temperature"],
+            ExtractionCategory.CONCOMITANT_MEDICATIONS: ["concomitant medications prohibited drugs"],
+            ExtractionCategory.MEDICAL_HISTORY: ["medical history prior conditions"],
+            ExtractionCategory.LABORATORY_TESTS: ["laboratory tests CBC hematology chemistry"],
+            ExtractionCategory.PHARMACOKINETICS: ["pharmacokinetic PK sampling"],
+            ExtractionCategory.ECG: ["ECG electrocardiogram QT QTc"]
         }
         
         for category, queries in test_queries.items():
@@ -1003,24 +1121,10 @@ class VectorAgenticCoordinator:
         if not relevant_categories:
             relevant_categories = [
                 ExtractionCategory.DEMOGRAPHICS,
+                ExtractionCategory.ADVERSE_EVENTS,
                 ExtractionCategory.EFFICACY_ENDPOINTS,
-                ExtractionCategory.STUDY_DESIGN,
-                ExtractionCategory.CRF_SAFETY_MODULES,
-                ExtractionCategory.CRF_HEADER_INFORMATION
+                ExtractionCategory.STUDY_DESIGN
             ]
-        
-        crf_categories = [
-            ExtractionCategory.CRF_SAFETY_MODULES,
-            ExtractionCategory.CRF_HEADER_INFORMATION,
-            ExtractionCategory.CRF_EFFICACY_MODULES
-        ]
-        
-        crf_found = any(cat in relevant_categories for cat in crf_categories)
-        if not crf_found:
-            crf_results = self.vector_db.search("case report form CRF data submission", top_k=2)
-            if crf_results and any(score > 0.08 for _, score in crf_results):
-                new_crf_categories = [cat for cat in crf_categories if cat not in relevant_categories]
-                relevant_categories.extend(new_crf_categories)
         
         return relevant_categories
     
@@ -1028,13 +1132,15 @@ class VectorAgenticCoordinator:
         results = {}
         
         with ThreadPoolExecutor(max_workers=min(len(categories), 8)) as executor:
-            future_to_category = {
-                executor.submit(
-                    self.specialist_agents[category].extract_from_vector_db,
-                    self.vector_db
-                ): category
-                for category in categories
-            }
+            future_to_category = {}
+            for category in categories:
+                if category == ExtractionCategory.ADVERSE_EVENTS:
+                    future = executor.submit(self.ae_qna_agent.extract_from_vector_db, self.vector_db)
+                elif category == ExtractionCategory.CONCOMITANT_MEDICATIONS:
+                    future = executor.submit(self.conmed_qna_agent.extract_from_vector_db, self.vector_db)
+                else:
+                    future = executor.submit(self.specialist_agents[category].extract_from_vector_db, self.vector_db)
+                future_to_category[future] = category
             
             for future in as_completed(future_to_category):
                 category = future_to_category[future]

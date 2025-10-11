@@ -594,7 +594,16 @@ class VectorSpecialistAgent:
                 "height": "Height measurements",
                 "bmi": "Body Mass Index requirements or calculations"
             },
-            
+            ExtractionCategory.CONCOMITANT_MEDICATIONS: {
+                "prohibited_medications": "Medications that are prohibited or restricted during the study",
+                "allowed_medications": "Medications that are permitted during the study",
+                "medication_restrictions": "Restrictions on timing, dosing, or use of concomitant medications",
+                "washout_period": "Required washout period for prior medications",
+                "drug_interactions": "Known or potential drug interactions to monitor",
+                "rescue_medications": "Allowed rescue or supportive medications",
+                "documentation_requirements": "Requirements for documenting concomitant medication use",
+                "medication_timing": "Timing restrictions relative to study drug administration"
+            },
             ExtractionCategory.MEDICAL_HISTORY: {
                 "prior_medical_conditions": "Relevant prior medical conditions or diagnoses",
                 "surgical_history": "Required surgical history documentation",
@@ -710,7 +719,13 @@ class VectorSpecialistAgent:
                 "oxygen saturation SpO2",
                 "physiologic vital measurements"
             ],
-            
+            ExtractionCategory.CONCOMITANT_MEDICATIONS: [
+                "concomitant medications prohibited allowed",
+                "concurrent therapy medications drugs",
+                "medication restrictions washout period",
+                "drug interactions rescue medications",
+                "prior medications concomitant use"
+            ],
             ExtractionCategory.MEDICAL_HISTORY: [
                 "medical history prior conditions",
                 "surgical history prior therapy",
